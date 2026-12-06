@@ -28,11 +28,11 @@ The framework watches SSH and other exposed services in an isolated two-VM lab. 
 
 | Folder | Content |
 |---|---|
-| `scripts/` | Classifier pipeline of the frozen protocol (features, labels, selection, external tests, ensemble) |
+| `scripts/` | Classifier pipelines: `01`–`04` from the semester; `05`–`16`, `fv2.py` and `fetch_resume.py` from GP1 (diagnostics, frozen protocol, external tests, ensemble) |
 | `models/` | Frozen models; `model_E_v2.joblib` is the deployed one |
-| `data/processed/` | Laboratory sessions and features |
+| `data/processed/` | Laboratory sessions and features (`lab_v2_*` for GP1, `sessions.csv` and `labeled.csv` from the semester) |
 | `reports/` | Diagnostics, protocol results (`v2/`) and GP1 measurements (`gp1/`) |
-| `docs/` | Pre-registration and its amendments, task card, runbook, open issues and documented weaknesses |
+| `docs/` | Pre-registration and its amendments, participant task card, evaluation metrics, model switch record, open issues and documented weaknesses |
 | `orchestrator/` | Live engine: ingestion, classification, policy, actions, decoy manager, redirector, MTD, state database, tests |
 | `decoys/` | Decoy images (ssh, sql, web), network isolation scripts and services, host identity and Cowrie patches |
 | `llm/` | Language-model comparison, selection rules and content generation |
@@ -61,7 +61,7 @@ The framework is built for the lab described in the report: an Ubuntu 22.04 defe
 - **Tests:** `orchestrator/run_tests.sh`, plus the test files next to each decoy image.
 - **Full health check:** `bash tools/acdf_audit.sh quick` or `full`.
 
-Python packages in the main environment: numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, LightGBM 4.7.0, docker 7.1.0 and PyYAML 6.0.2. Content generation uses a separate environment with llama-cpp-python 0.3.34.
+Python 3.10. The main environment is described by `requirements.txt` (numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, LightGBM 4.7.0, docker 7.1.0, PyYAML 6.0.2). Content generation uses a separate environment, `requirements-llm.txt` (llama-cpp-python 0.3.34).
 
 ## Reproducibility
 

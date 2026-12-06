@@ -1,4 +1,3 @@
-
 lure: {user: app_rw, password: "Spring2024!", db_host: db01.internal, mail_host: mail.internal,
        app_url: "http://portal.internal"}
 
