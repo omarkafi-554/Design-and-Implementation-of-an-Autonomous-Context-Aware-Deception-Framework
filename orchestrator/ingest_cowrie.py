@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""ingest_cowrie.py - live reader of Cowrie's JSON log (Algorithm 2.9, event source 1).
-
-Every new line of cowrie.json becomes one event on the orchestrator queue:
-    ("COWRIE_EVENT", epoch_seconds, event_dict)
-Only the event types the orchestrator needs are passed on; a malformed line is counted and
-skipped, it never stops the reader.
-
-Demo (prints events as they arrive; Ctrl+C to stop):
-    python3 orchestrator/ingest_cowrie.py
-    python3 orchestrator/ingest_cowrie.py --from-start      # replay the current file first
-"""
 import argparse
 import json
 import os
@@ -31,7 +20,6 @@ class CowrieReader:
         self.n_events, self.n_bad, self.n_skipped = 0, 0, 0
 
     def parse(self, line):
-        """One JSON line -> event tuple, or None (empty, malformed or not needed)."""
         if not line.strip():
             return None
         try:

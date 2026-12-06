@@ -1,0 +1,100 @@
+{
+ "entries": [
+  {
+   "ts": "2026-11-03 00:15:30",
+   "user": "n.saleh",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the Sales CRM system."
+  },
+  {
+   "ts": "2026-11-03 00:22:10",
+   "user": "s.wright",
+   "action": "CREATE",
+   "detail": "A new lead record was created for potential client Acme Corp."
+  },
+  {
+   "ts": "2026-11-03 01:05:45",
+   "user": "o.khoury",
+   "action": "UPDATE",
+   "detail": "Deal stage updated from Prospect to Qualified for the Johnson account."
+  },
+  {
+   "ts": "2026-11-03 02:40:01",
+   "user": "j.haddad",
+   "action": "LOGIN",
+   "detail": "User j.haddad accessed the system for sales tracking."
+  },
+  {
+   "ts": "2026-11-03 03:11:55",
+   "user": "a.green",
+   "action": "EXPORT",
+   "detail": "Export of all active leads for the weekly report."
+  },
+  {
+   "ts": "2026-11-03 04:58:20",
+   "user": "m.khoury",
+   "action": "DELETE",
+   "detail": "Lead record for obsolete contact Smith Inc. was permanently deleted."
+  },
+  {
+   "ts": "2026-11-03 05:30:00",
+   "user": "r.scott",
+   "action": "UPDATE",
+   "detail": "Contact details for client Beta Solutions were updated."
+  },
+  {
+   "ts": "2026-11-03 06:15:15",
+   "user": "n.saleh",
+   "action": "LOGOUT",
+   "detail": "User n.saleh logged out of the application."
+  },
+  {
+   "ts": "2026-11-04 00:05:00",
+   "user": "s.wright",
+   "action": "LOGIN",
+   "detail": "User s.wright initiated a new session."
+  },
+  {
+   "ts": "2026-11-04 01:35:40",
+   "user": "j.mansour",
+   "action": "CREATE",
+   "detail": "A new deal was created for potential partner Global Tech."
+  },
+  {
+   "ts": "2026-11-04 03:01:10",
+   "user": "o.khoury",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset request processed for user j.haddad."
+  },
+  {
+   "ts": "2026-11-04 04:25:50",
+   "user": "j.haddad",
+   "action": "LOGIN",
+   "detail": "User j.haddad logged back into the CRM."
+  },
+  {
+   "ts": "2026-11-04 05:55:33",
+   "user": "a.green",
+   "action": "UPDATE",
+   "detail": "The status of deal ID 101 was changed to Closed Won."
+  },
+  {
+   "ts": "2026-11-05 01:00:00",
+   "user": "m.khoury",
+   "action": "LOGIN",
+   "detail": "User m.khoury accessed the system."
+  },
+  {
+   "ts": "2026-11-05 02:10:55",
+   "user": "r.scott",
+   "action": "EXPORT",
+   "detail": "Export of all leads generated in the last quarter."
+  },
+  {
+   "ts": "2026-11-05 03:45:12",
+   "user": "n.saleh",
+   "action": "LOGOUT",
+   "detail": "User n.saleh ended their session."
+  }
+ ]
+}

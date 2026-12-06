@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""test_state_db.py - STATE-DB checks on a temporary database (the real acdf.db is untouched).
-Run:  python3 orchestrator/tests/test_state_db.py   (or with pytest)"""
 import os
 import sqlite3
 import sys
 import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from state_db import StateDB  # noqa: E402
+from state_db import StateDB
 
 
 def fresh_db():
@@ -35,7 +33,7 @@ def test_three_decisions_replay_in_order():
 
 def test_decision_and_session_are_atomic():
     db = fresh_db()
-    try:   # action = None violates NOT NULL -> the session upsert must be rolled back too
+    try:
         db.log_decision("COWRIE_EVENT", None, "10.0.0.8", "s9", session={"verdict": "Human"})
         raise AssertionError("insert should have failed")
     except sqlite3.IntegrityError:

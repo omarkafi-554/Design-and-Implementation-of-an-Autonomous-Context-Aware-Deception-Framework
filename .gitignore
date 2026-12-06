@@ -49,3 +49,17 @@ reports/external/external_sessions.csv
 reports/v2/external_confirmatory/campaign_sessions.csv
 reports/v2/external_confirmatory_exact/campaign_sessions.csv
 reports/diagnostics/template_sessions.csv
+
+# ---- publish copy: runtime state, backups, language-model files ----
+.venv-llm/
+*.gguf
+*.db-shm
+*.db-wal
+*.db-journal
+.orchestrator.lock
+mtd_state.json
+*.bak
+*.bak-*
+content/llm_templates_backup_*/
+__pycache__/
+*.pyc

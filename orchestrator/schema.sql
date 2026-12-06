@@ -1,4 +1,3 @@
--- schema.sql - Algorithm 2.17 STATE-DB (SQLite). Times are epoch seconds (UTC).
 CREATE TABLE IF NOT EXISTS sessions (
   session_id    TEXT PRIMARY KEY,
   src_ip        TEXT,

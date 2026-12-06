@@ -1,18 +1,4 @@
 #!/usr/bin/env python3
-"""ingest_zeek.py - live reader of Zeek's conn.log (Algorithm 2.9, event source 2).
-
-This Zeek writes its logs in the default TSV format: comment lines start with '#', the
-'#fields' line names the columns, values are separated by TAB, '-' means empty.
-The column names are taken from the '#fields' line of the file itself (read again after
-every hourly rotation), so the reader does not depend on a fixed column order.
-Zeek's configuration is not changed.
-
-Every connection record becomes one event:  ("ZEEK_CONN", epoch_seconds, record_dict)
-Filtering (watched ports, REJ / S0) is done later by probe_watcher.py (Week 4).
-
-Demo (Ctrl+C to stop):
-    python3 orchestrator/ingest_zeek.py
-"""
 import argparse
 import queue
 import threading
@@ -20,18 +6,22 @@ import threading
 from tail import Tail
 
 DEFAULT_PATH = "/opt/zeek/spool/zeek/conn.log"
+FAST_PATH = "/opt/zeek/spool/zeek/probe_fast.log"
+FAST_KEEP = ("ts", "uid", "id.orig_h", "id.orig_p", "id.resp_h", "id.resp_p", "stage")
 KEEP = ("ts", "uid", "id.orig_h", "id.orig_p", "id.resp_h", "id.resp_p", "proto",
         "service", "duration", "conn_state", "history")
 INTS = ("id.orig_p", "id.resp_p")
 
 
 class ZeekConnReader:
+    KIND, KEEP = "ZEEK_CONN", KEEP
+
     def __init__(self, q, path=DEFAULT_PATH, from_start=False):
         self.q, self.path = q, path
         self.fields, self.sep = None, "\t"
         self.n_events, self.n_bad = 0, 0
-        self._read_header()                           # learn the columns of the current file
-        self.tail = Tail(path, from_start=from_start)  # then follow only new records
+        self._read_header()
+        self.tail = Tail(path, from_start=from_start)
 
     def _read_header(self):
         try:
@@ -58,7 +48,7 @@ class ZeekConnReader:
             self.n_bad += 1
             return None
         rec = dict(zip(self.fields, vals))
-        out = {k: (None if rec.get(k) in ("-", "(empty)", None) else rec[k]) for k in KEEP}
+        out = {k: (None if rec.get(k) in ("-", "(empty)", None) else rec[k]) for k in self.KEEP}
         try:
             out["ts"] = float(out["ts"])
             for k in INTS:
@@ -66,7 +56,7 @@ class ZeekConnReader:
         except (TypeError, ValueError):
             self.n_bad += 1
             return None
-        return ("ZEEK_CONN", out["ts"], out)
+        return (self.KIND, out["ts"], out)
 
     def run(self, stop=None):
         for line in self.tail.lines(stop):
@@ -77,6 +67,18 @@ class ZeekConnReader:
 
     def start(self, stop):
         t = threading.Thread(target=self.run, args=(stop,), name="zeek-reader", daemon=True)
+        t.start()
+        return t
+
+
+class ProbeFastReader(ZeekConnReader):
+    KIND, KEEP = "ZEEK_FAST", FAST_KEEP
+
+    def __init__(self, q, path=FAST_PATH, from_start=False):
+        super().__init__(q, path, from_start)
+
+    def start(self, stop):
+        t = threading.Thread(target=self.run, args=(stop,), name="zeek-fast-reader", daemon=True)
         t.start()
         return t
 

@@ -1,0 +1,94 @@
+{
+ "entries": [
+  {
+   "ts": "2026-11-03 01:15:30",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "User a.mansour successfully logged into the IT Helpdesk system."
+  },
+  {
+   "ts": "2026-11-03 09:30:12",
+   "user": "m.wilson",
+   "action": "CREATE",
+   "detail": "A new support ticket was created for system access issues."
+  },
+  {
+   "ts": "2026-11-03 10:45:05",
+   "user": "n.adams",
+   "action": "UPDATE",
+   "detail": "Ticket TKT-001 status was updated to 'In Progress'."
+  },
+  {
+   "ts": "2026-11-03 14:01:40",
+   "user": "g.nasser",
+   "action": "LOGIN",
+   "detail": "User g.nasser logged into the helpdesk application."
+  },
+  {
+   "ts": "2026-11-03 15:22:18",
+   "user": "f.haddad",
+   "action": "CREATE",
+   "detail": "A new user record was added to the system database."
+  },
+  {
+   "ts": "2026-11-04 08:05:55",
+   "user": "m.scott",
+   "action": "LOGIN",
+   "detail": "User m.scott accessed the helpdesk dashboard."
+  },
+  {
+   "ts": "2026-11-04 09:10:20",
+   "user": "a.mansour",
+   "action": "DELETE",
+   "detail": "An old, closed ticket record was deleted from the system."
+  },
+  {
+   "ts": "2026-11-04 11:35:01",
+   "user": "p.clark",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for user m.wilson."
+  },
+  {
+   "ts": "2026-11-04 13:50:33",
+   "user": "n.adams",
+   "action": "EXPORT",
+   "detail": "Ticket history data was exported for external review."
+  },
+  {
+   "ts": "2026-11-04 16:00:00",
+   "user": "g.nasser",
+   "action": "LOGOUT",
+   "detail": "User g.nasser logged out of the application."
+  },
+  {
+   "ts": "2026-11-05 07:00:15",
+   "user": "f.haddad",
+   "action": "LOGIN",
+   "detail": "User f.haddad logged in to check assigned tickets."
+  },
+  {
+   "ts": "2026-11-05 10:15:45",
+   "user": "m.scott",
+   "action": "UPDATE",
+   "detail": "The contact information for user a.nasser was updated."
+  },
+  {
+   "ts": "2026-11-05 12:40:00",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "User a.mansour logged back into the system."
+  },
+  {
+   "ts": "2026-11-05 15:55:22",
+   "user": "p.clark",
+   "action": "CREATE",
+   "detail": "A new high-priority ticket was created for system downtime."
+  },
+  {
+   "ts": "2026-11-05 18:30:00",
+   "user": "m.wilson",
+   "action": "LOGOUT",
+   "detail": "User m.wilson successfully logged out of the helpdesk."
+  }
+ ]
+}

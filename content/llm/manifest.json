@@ -1,0 +1,271 @@
+{
+ "model": "gemma4-e2b",
+ "model_sha256": "923c4c86177d2ee173a7f5b4fa3d0ac65f5962ab15e6d6a5bc250aec4fd7bf7e",
+ "llama_cpp_python": "0.3.34",
+ "settings": {
+  "n_ctx": 4096,
+  "temperature": 0.7,
+  "top_p": 0.9
+ },
+ "generated_day": "2026-11-05",
+ "generated_at": "2026-11-05T18:20:37Z",
+ "items": [
+  {
+   "persona": "billing",
+   "artifact": "readme",
+   "prompt_sha256": "716aa1a8c362bcab872cfb833645272ea5de68538b9b108445353d91a37633c7",
+   "attempts": [
+    {
+     "seed": 7000,
+     "ok": true,
+     "problems": [],
+     "seconds": 27.44,
+     "tokens": 272,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "1e09df433b41371494ba9d676ab235131d9e33573c1a2556088de21853e9cc3a"
+  },
+  {
+   "persona": "billing",
+   "artifact": "applog",
+   "prompt_sha256": "a19a48fed6ad6a7298a0c51eafe5e682b2f678cdf72b9a0d2db402da22499575",
+   "attempts": [
+    {
+     "seed": 7010,
+     "ok": true,
+     "problems": [],
+     "seconds": 132.32,
+     "tokens": 1133,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "97c4c590644e5acb9caaeb1bb7d1f75daa34f95fba620aecaf2e02f03d4e31e9"
+  },
+  {
+   "persona": "billing",
+   "artifact": "audit",
+   "prompt_sha256": "60e4167151382d144b45e833f2b38f75a1ef00be44522b6b84a34823ff5cb330",
+   "attempts": [
+    {
+     "seed": 7020,
+     "ok": true,
+     "problems": [],
+     "seconds": 113.23,
+     "tokens": 859,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "374b14d9d3dc1f3124e7ba6640be504ffd06be2e2299b45279b3deb972b6fbc3"
+  },
+  {
+   "persona": "crm",
+   "artifact": "readme",
+   "prompt_sha256": "25ca252ceeed5982a47df8fba7615db495e03d1b75c3ef38f6d824231c7114a9",
+   "attempts": [
+    {
+     "seed": 7100,
+     "ok": true,
+     "problems": [],
+     "seconds": 28.56,
+     "tokens": 298,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "2941b403ddf35819f7961127312b8794253e27972c8346fc0f4f31911c44f643"
+  },
+  {
+   "persona": "crm",
+   "artifact": "applog",
+   "prompt_sha256": "bfb5e5269c2878d2aedf020d200b5933bd5bb876b644a34619937223f72f6b15",
+   "attempts": [
+    {
+     "seed": 7110,
+     "ok": true,
+     "problems": [],
+     "seconds": 146.99,
+     "tokens": 1215,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "2bb2b2f4fb7d29bfb1930904de7e141d3c40555d09b5ac5bd959a044dfd403e0"
+  },
+  {
+   "persona": "crm",
+   "artifact": "audit",
+   "prompt_sha256": "45db13f86885bfd6111416cf0f5c42326f101fbd6f337f55647e4733872567ec",
+   "attempts": [
+    {
+     "seed": 7120,
+     "ok": true,
+     "problems": [],
+     "seconds": 112.56,
+     "tokens": 868,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "c87434de23e81bb518162377aaebd7d51aa44e66bb24353dfcaa833fb5e42018"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "readme",
+   "prompt_sha256": "92b62f6c5e7a13e36bc1e3904fed58d4f760ea5868ef4f26b2a5412bb16a5130",
+   "attempts": [
+    {
+     "seed": 7200,
+     "ok": true,
+     "problems": [],
+     "seconds": 26.68,
+     "tokens": 289,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "23c03d3c992d97f155cf5c094f42996f908aa65a2b2e392c93cc484c7aad484d"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "applog",
+   "prompt_sha256": "451ea9fef32c4a965906e9b1e825b1e4c5aefd2f376539cc49e8314a42c06b0b",
+   "attempts": [
+    {
+     "seed": 7210,
+     "ok": true,
+     "problems": [],
+     "seconds": 136.17,
+     "tokens": 1160,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "1afa13fb36f0ac1ca4314321b9e8d688f6efd870186992836d2825060520b4dc"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "audit",
+   "prompt_sha256": "f3096d7279cd49e4cf7d825acba361772c6cd3c19d5241a6f8afdcde26c222f7",
+   "attempts": [
+    {
+     "seed": 7220,
+     "ok": true,
+     "problems": [],
+     "seconds": 108.24,
+     "tokens": 831,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "01473d52e4731f4eee1b563f41378ddf9320bc90e01480ad86d50f3aaaa3ada2"
+  },
+  {
+   "persona": "hr",
+   "artifact": "readme",
+   "prompt_sha256": "e6b92d704b923f8506fd58b33e2ee2bd7f6cb81166caf77da12f204a1f59a98e",
+   "attempts": [
+    {
+     "seed": 7300,
+     "ok": true,
+     "problems": [],
+     "seconds": 25.58,
+     "tokens": 282,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "a1acdc5b87501ec7c6088c770064aaa765a029222ebe9b935eedc0ac5100d495"
+  },
+  {
+   "persona": "hr",
+   "artifact": "applog",
+   "prompt_sha256": "0cfd0fbe28f9078892cad180005bd9db8cc1cb642c7a3dee033ec73bfc69e319",
+   "attempts": [
+    {
+     "seed": 7310,
+     "ok": true,
+     "problems": [],
+     "seconds": 134.51,
+     "tokens": 1145,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "a78bd155d25e41c66689a72fe5baa033e91a26fffcfdd5222ca618d8d0a44af6"
+  },
+  {
+   "persona": "hr",
+   "artifact": "audit",
+   "prompt_sha256": "ec41ca514449a0f917e2441f12774700beb3a98634fcbb98e519507dd8e81006",
+   "attempts": [
+    {
+     "seed": 7320,
+     "ok": true,
+     "problems": [],
+     "seconds": 98.73,
+     "tokens": 766,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "c47420b0727cd06946a7e57834a120082f37ed08b5d8c9360d26028f53b13d9a"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "readme",
+   "prompt_sha256": "b4a6e0ff898e7acf3da3bd54bb44a5fee8cc97366e9870ce5e92cd986a95a47d",
+   "attempts": [
+    {
+     "seed": 7400,
+     "ok": true,
+     "problems": [],
+     "seconds": 27.32,
+     "tokens": 300,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "f796c10e33bb1a1f369be9892c53ceff3ddb37b160d33b2c565e56fd0f3fb29c"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "applog",
+   "prompt_sha256": "5f5cdc4610a951b768c0dde85ec80414995e9d3428a35be238e4fc4feba089d2",
+   "attempts": [
+    {
+     "seed": 7410,
+     "ok": true,
+     "problems": [],
+     "seconds": 109.86,
+     "tokens": 934,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "25ab0dcfaaf049bc4db43b95d25116d03ddf23a302d60dc81b528d652505886b"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "audit",
+   "prompt_sha256": "49857683d9baed307825e0b9c621f612edf6d02eda59b319f5034bdbef0215af",
+   "attempts": [
+    {
+     "seed": 7420,
+     "ok": true,
+     "problems": [],
+     "seconds": 108.13,
+     "tokens": 830,
+     "finish": "stop"
+    }
+   ],
+   "source": "llm",
+   "sha256": "1dc124250dfe824ff0703af958e64daaab38ede18cd914c6dad719c0ef01d24f"
+  }
+ ],
+ "experiment": "7b",
+ "fallback_rate": 0.0
+}

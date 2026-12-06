@@ -1,0 +1,2 @@
+run_id,reason
+S4-03,"operator: the manual session was started from Kali's own address 192.168.71.129 during the 15 s gap before the prompt (7 lines, verdict Bot), so no session came from .62"

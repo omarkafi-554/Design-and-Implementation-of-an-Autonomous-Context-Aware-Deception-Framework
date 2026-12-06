@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -u
+ROOT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+SVC=acdf-orchestrator
+PY=$ROOT/.venv/bin/python
+HELPER=/usr/local/sbin/acdf-redirect
+FAIL=0
+ok()  { printf '  [ok]   %s\n' "$1"; }
+bad() { printf '  [FAIL] %s\n' "$1"; FAIL=1; }
+
+check() {
+    FAIL=0
+    echo "[*] pre-flight ($ROOT)"
+    [ -x "$PY" ] && ok "python venv" || bad "python venv missing: $PY"
+    systemctl is-active --quiet cowrie && ok "cowrie service active" \
+        || bad "cowrie not active -> sudo systemctl start cowrie"
+    pgrep -x zeek >/dev/null && ok "zeek running" || bad "zeek not running -> sudo /opt/zeek/bin/zeekctl deploy"
+    if [ -f /opt/zeek/spool/zeek/probe_fast.log ]; then ok "zeek probe_fast.log"
+    elif grep -qs "acdf-probe-fast" /opt/zeek/share/zeek/site/local.zeek; then
+        ok "zeek probe script loaded (probe_fast.log appears with the first probe)"
+    else bad "acdf-probe-fast.zeek not in /opt/zeek/share/zeek/site/local.zeek"; fi
+    docker info >/dev/null 2>&1 && ok "docker reachable" || bad "docker not reachable (is $USER in the docker group?)"
+    ip -4 -br addr show br-acdf 2>/dev/null | grep -q '172\.30\.0\.1/24' && ok "decoynet gateway 172.30.0.1 on br-acdf" \
+        || bad "br-acdf has no 172.30.0.1 (decoys unreachable) -> sudo systemctl restart docker"
+    nmcli -t -f DEVICE,STATE device 2>/dev/null | grep -q '^br-acdf:connected' \
+        && bad "NetworkManager manages br-acdf -> /etc/NetworkManager/conf.d/99-acdf-docker-unmanaged.conf" \
+        || ok "NetworkManager leaves docker bridges alone"
+    kv=$(sed -n 's/^kernel_version *= *//p' "$HOME/cowrie/etc/cowrie.cfg" 2>/dev/null | head -1)
+    [ "$kv" = "$(uname -r)" ] && ok "Cowrie kernel = host kernel ($kv)" \
+        || bad "Cowrie shows kernel ${kv:-?}, host runs $(uname -r) -> python3 decoys/identity/build_identity.py --stage cowrie && sudo systemctl restart cowrie"
+    if sudo -n "$HELPER" check-baseline >/dev/null 2>&1; then ok "redirect baseline (22->2222, ip_forward)"
+    else bad "redirect baseline -> sudo $HELPER check-baseline"; fi
+    [ -f "$ROOT/orchestrator/runtime.deploy.yaml" ] && ok "orchestrator/runtime.deploy.yaml" \
+        || bad "orchestrator/runtime.deploy.yaml missing"
+    [ -f "$ROOT/docs/asa_report.csv" ] && ok "attack surface report" || bad "docs/asa_report.csv missing"
+    if [ -f "$ROOT/content/llm/manifest.json" ]; then
+        ok "decoy content: $("$PY" -c "import json,sys; m=json.load(open(sys.argv[1])); print(m['model'], 'experiment', m.get('experiment', '7'), 'fallback', m['fallback_rate'])" "$ROOT/content/llm/manifest.json" 2>/dev/null)"
+    else bad "content/llm missing: decoys would use the built-in templates"; fi
+    local free; free=$(df -Pm "$ROOT" | awk 'NR==2 {print $4}')
+    [ "${free:-0}" -ge 2048 ] && ok "disk: ${free} MiB free" || bad "disk: only ${free} MiB free (evidence needs space)"
+    [ $FAIL -eq 0 ] && echo "[+] ready" || echo "[-] fix the FAIL lines first"
+    return $FAIL
+}
+
+case "${1:-}" in
+    check)   check ;;
+    start)   check || exit 1
+             sudo systemctl start "$SVC" && sleep 4
+             systemctl is-active --quiet "$SVC" && echo "[+] $SVC active" || { echo "[-] $SVC did not start:"; journalctl -u "$SVC" -t acdf -n 20 --no-pager -o cat; exit 1; } ;;
+    stop)    sudo systemctl stop "$SVC"; echo "[+] $SVC: $(systemctl is-active "$SVC")" ;;
+    restart) "$0" stop; "$0" start ;;
+    status)  echo "[*] $SVC: $(systemctl is-active "$SVC") (since $(systemctl show -p ActiveEnterTimestamp --value "$SVC"))"
+             echo "[*] containers:"; docker ps --filter name=acdf --format '    {{.Names}}  {{.Status}}'
+             echo "[*] redirect rules:"; sudo -n "$HELPER" list 2>/dev/null | sed 's/^/    /'
+             echo "[*] last lines:"; journalctl -u "$SVC" -t acdf -n 15 --no-pager -o cat | sed 's/^/    /' ;;
+    logs)    journalctl -u "$SVC" -t acdf -f -o cat ;;
+    run)     shift
+             systemctl is-active --quiet "$SVC" && { echo "[-] the service is running: acdf stop first"; exit 1; }
+             cd "$ROOT" && exec "$PY" orchestrator/orchestrator.py "$@" ;;
+    enable)  sudo systemctl enable "$SVC" ;;
+    disable) sudo systemctl disable "$SVC" ;;
+    *)       sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

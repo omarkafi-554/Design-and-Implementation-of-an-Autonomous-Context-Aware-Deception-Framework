@@ -1,0 +1,7 @@
+run_id,reason
+S2-02,3 decoys of other runs alive at its start (cap 3)
+S4-03,"operator: the manual session was started from Kali's own address 192.168.71.129 during the 15 s gap before the prompt (7 lines, verdict Bot), so no session came from .62"
+S4-07,3 decoys of other runs alive at its start (cap 3)
+S4-08,3 decoys of other runs alive at its start (cap 3)
+S4-09,3 decoys of other runs alive at its start (cap 3)
+S4-10,3 decoys of other runs alive at its start (cap 3)

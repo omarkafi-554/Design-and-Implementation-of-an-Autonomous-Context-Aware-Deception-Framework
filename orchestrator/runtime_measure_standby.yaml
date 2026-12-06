@@ -1,0 +1,21 @@
+host_ip: 192.168.71.128
+mode: deploy
+asa_report: docs/asa_report.csv
+
+probe:
+  watched:
+    3306: sql
+    8080: web
+    5432: null
+    6379: null
+  states: [REJ, S0]
+  window_s: 60
+
+policy:
+  theta_high: 1.0
+  per_ip_cap: 2
+  max_decoys: 3
+
+decoys:
+  standby: [sql]
+  test_retire_after_s: 20

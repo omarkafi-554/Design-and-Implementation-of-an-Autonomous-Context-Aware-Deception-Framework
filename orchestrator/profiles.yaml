@@ -1,0 +1,98 @@
+
+lure: {user: app_rw, password: "Spring2024!", db_host: db01.internal, mail_host: mail.internal,
+       app_url: "http://portal.internal"}
+
+base: {db: customers, keep_accounts: [backup]}
+
+personas:
+  crm:
+    app: Sales CRM
+    blurb: Pipeline reports are refreshed every night. Sales staff can sign in below.
+    db: crm
+    account: {user: crm_report, password: "Rep0rt#Crm24"}
+    live: {table: deals, rows: [1, 4]}
+    events:
+      - "[pipeline] deal stage updated by {u}"
+      - "[import] lead import finished: {n} new leads"
+      - "[mail] follow-up reminders sent: {n}"
+      - "[report] weekly pipeline report generated"
+    tables:
+      leads: {rows: 65, cols: {company: company, contact: name, email: email, phone: phone,
+                               source: "choice:web|web|referral|event|cold call", created_at: "date:-500:-1"}}
+      deals: {rows: 120, cols: {lead_id: "fk:leads", stage: "choice:qualified|proposal|negotiation|won|won|lost",
+                                value: "money:900:48000", close_date: "date:-200:90", owner: name}}
+
+  billing:
+    app: Billing Portal
+    blurb: Invoices and payment runs are processed overnight. Finance staff can sign in below.
+    db: billing
+    account: {user: fin_batch, password: "Batch!Run2025"}
+    live: {table: payments, rows: [2, 6]}
+    events:
+      - "[payments] payment batch processed: {n} payments"
+      - "[invoice] invoice INV-{id} sent to customer"
+      - "[export] accounting export finished in {n}s"
+      - "[auth] password changed for {u}"
+    tables:
+      accounts: {rows: 45, cols: {company: company, contact: name, email: email,
+                                  plan: "choice:basic|standard|standard|premium",
+                                  monthly_fee: "money:49:1900", created_at: "date:-1300:-10"}}
+      payments: {rows: 160, cols: {account_id: "fk:accounts", paid_at: "date:-365:0",
+                                   amount: "money:49:5700", method: "choice:card|card|wire|ach",
+                                   reference: "code:PAY-"}}
+
+  hr:
+    app: HR Self-Service
+    blurb: Leave requests and payslips are available after signing in with your staff account.
+    db: hr
+    account: {user: payroll_sync, password: "Payr0ll-Sync!"}
+    live: {table: leave_requests, rows: [1, 3]}
+    events:
+      - "[leave] leave request submitted by {u}"
+      - "[payroll] payroll sync finished: {n} records"
+      - "[auth] password changed for {u}"
+      - "[docs] payslip archive rebuilt"
+    tables:
+      employees: {rows: 55, cols: {full_name: name, email: email,
+                                   department: "choice:Finance|IT|Sales|Sales|Operations|HR|Support",
+                                   title: "choice:Analyst|Engineer|Manager|Specialist|Coordinator|Lead",
+                                   hired: "date:-2900:-30", salary: "money:38000:145000"}}
+      leave_requests: {rows: 90, cols: {employee_id: "fk:employees", start_date: "date:-120:60",
+                                        days: "int:1:15", status: "choice:approved|approved|pending|rejected"}}
+
+  inventory:
+    app: Inventory Management
+    blurb: Stock levels are synchronised with the warehouses every 15 minutes.
+    db: inventory
+    account: {user: wms_import, password: "Wms#Import22"}
+    live: {table: stock_moves, rows: [2, 7]}
+    events:
+      - "[sync] warehouse sync finished: {n} items updated"
+      - "[stock] low stock alert for SKU-{id}"
+      - "[import] supplier price list imported: {n} rows"
+      - "[report] daily stock report generated"
+    tables:
+      products: {rows: 70, cols: {sku: "code:SKU-", product_name: product,
+                                  category: "choice:Hardware|Hardware|Networking|Storage|Accessories",
+                                  unit_price: "money:3:1450"}}
+      stock_moves: {rows: 180, cols: {product_id: "fk:products", moved_at: "date:-90:0",
+                                      quantity: "int:-40:250", warehouse: "choice:WH-NORTH|WH-SOUTH|WH-EAST"}}
+
+  helpdesk:
+    app: IT Helpdesk
+    blurb: Open a ticket or follow up on an existing request after signing in.
+    db: helpdesk
+    account: {user: ticket_bot, password: "T1cket&Bot!"}
+    live: {table: tickets, rows: [1, 4]}
+    events:
+      - "[tickets] ticket #{id} opened by {u}"
+      - "[tickets] ticket #{id} resolved"
+      - "[mail] notification queue flushed: {n} mails"
+      - "[sla] SLA check finished: {n} tickets due"
+    tables:
+      users: {rows: 50, cols: {full_name: name, email: email,
+                               department: "choice:Finance|IT|Sales|Operations|HR|Support"}}
+      tickets: {rows: 150, cols: {user_id: "fk:users", opened: "date:-200:0",
+                                  priority: "choice:low|normal|normal|high|urgent",
+                                  status: "choice:open|in_progress|resolved|resolved|closed",
+                                  subject: "choice:VPN not connecting|Password reset|Printer offline|Laptop slow|Email quota exceeded|Access to shared drive|New monitor request|Software install"}}

@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""test_parity.py - the live module must reproduce the frozen results exactly.
-Fresh sessions p16-p20 from the raw Cowrie log -> live_classify, compared session by session
-with the frozen model. Expected: A3 -> 12/17 Human (reports/v2/fresh_A3.json).
-Read-only: writes nothing to data/, models/ or reports/."""
 import importlib.util
 import os
 import sys
@@ -12,8 +8,8 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "orchestrator"))
 sys.path.append(os.path.join(ROOT, "scripts"))
-import fv2  # noqa: E402
-from live_classify import Classifier  # noqa: E402
+import fv2
+from live_classify import Classifier
 
 
 def load_lab_module():
@@ -36,7 +32,7 @@ def run(clf_live, label):
         r = clf_live.classify(s["cmds"], s["login"])
         if frozen.needs_login:
             ref = frozen.clf.predict([[row[c] for c in frozen.features]])[0]
-        else:   # A3: rebuilt without a login time, exactly as 15_fresh_A3.py
+        else:
             lines, _, _ = fv2.input_lines(s["cmds"])
             f = fv2.json_prefix_features(lines, None, k)
             ref = frozen.clf.predict([[f[c] for c in frozen.features]])[0]

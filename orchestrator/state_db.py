@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""state_db.py - Algorithm 2.17 STATE-DB.
-
-Auditable, replayable history of every decision of the orchestrator.
-  * WAL journal (readers never block the writer) and foreign keys ON.
-  * log_decision() writes the session row and the decision row in ONE transaction:
-    either both are stored or neither.
-  * One lock: the orchestrator's threads may share one StateDB object.
-"""
 import json
 import os
 import sqlite3
@@ -32,13 +24,16 @@ class StateDB:
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA foreign_keys=ON")
         self.db.executescript(open(SCHEMA).read())
+        for f in (path, path + "-wal", path + "-shm"):
+            try:
+                os.chmod(f, 0o600)
+            except OSError:
+                pass
 
     def close(self):
         self.db.close()
 
-    # ---------------------------------------------------------------- internal
     def _tx(self, fn):
-        """Run fn(cursor) inside BEGIN ... COMMIT; ROLLBACK on any error."""
         with self.lock:
             cur = self.db.cursor()
             cur.execute("BEGIN IMMEDIATE")
@@ -61,18 +56,14 @@ class StateDB:
             cur.execute(f"UPDATE sessions SET {sets} WHERE session_id = ?",
                         (*fields.values(), session_id))
 
-    # ---------------------------------------------------------------- sessions
     def upsert_session(self, session_id, **fields):
         self._tx(lambda c: self._upsert_session(c, session_id, fields))
 
     def close_session(self, session_id, end=None):
         self.upsert_session(session_id, ended=end if end is not None else time.time())
 
-    # ---------------------------------------------------------------- decisions
     def log_decision(self, event_type, action, src_ip=None, session_id=None, reason=None,
                      latency_ms=None, ts=None, session=None):
-        """session: optional dict of session fields (verdict, p_human, ...) stored in the
-        same transaction as the decision."""
         ts = ts if ts is not None else time.time()
 
         def fn(cur):
@@ -84,7 +75,6 @@ class StateDB:
             return cur.lastrowid
         return self._tx(fn)
 
-    # ---------------------------------------------------------------- decoys and rules
     def add_decoy(self, decoy_id, svc, profile=None, container_id=None, addr=None, port=None,
                   attacker_ip=None, started=None, status="running"):
         self._tx(lambda c: c.execute(
@@ -97,6 +87,18 @@ class StateDB:
         self._tx(lambda c: c.execute(
             "UPDATE decoys SET stopped = ?, status = ? WHERE decoy_id = ?",
             (stopped if stopped is not None else time.time(), status, decoy_id)))
+
+    def set_decoy_status(self, decoy_id, status):
+        self._tx(lambda c: c.execute("UPDATE decoys SET status = ? WHERE decoy_id = ?",
+                                     (status, decoy_id)))
+
+    def assign_decoy(self, decoy_id, attacker_ip, profile=None):
+        def fn(c):
+            c.execute("UPDATE decoys SET attacker_ip = ?, status = 'running' WHERE decoy_id = ?",
+                      (attacker_ip, decoy_id))
+            if profile is not None:
+                c.execute("UPDATE decoys SET profile_json = ? WHERE decoy_id = ?", (_j(profile), decoy_id))
+        self._tx(fn)
 
     def add_rule(self, decoy_id, src_ip, dport, target, comment, added=None):
         return self._tx(lambda c: c.execute(
@@ -119,10 +121,7 @@ class StateDB:
             "INSERT INTO scans(ts, services_json) VALUES (?, ?)",
             (ts if ts is not None else time.time(), _j(services))).lastrowid)
 
-    # ---------------------------------------------------------------- replay
     def replay(self, t1, t2):
-        """Every decision between t1 and t2 in time order, with its session verdict, and the
-        decoys and rules created in that window."""
         with self.lock:
             dec = [dict(r) for r in self.db.execute(
                 "SELECT d.*, s.verdict, s.p_human, s.model_name, s.username "

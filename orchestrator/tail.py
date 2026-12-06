@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
-"""tail.py - follow a growing log file like `tail -F` (shared by the Cowrie and Zeek readers).
-
-  * Yields complete lines only: a line still being written (no trailing newline) is kept
-    in a buffer until its end arrives.
-  * Survives rotation: when the path points to a new file (different inode), the rest of
-    the old file is read first, then the new file is followed from its beginning.
-  * Survives truncation (file got shorter): reading restarts at the beginning.
-  * from_start=False (default) skips what is already in the file, so only new events count.
-"""
 import os
 import time
 from datetime import datetime
 
 
 def ts(v):
-    """Event time -> epoch seconds; identical to ts() in scripts/10_build_lab_v2.py."""
     try:
         return float(v)
     except (TypeError, ValueError):
@@ -32,7 +22,7 @@ class Tail:
         try:
             f = open(self.path, "r", encoding="utf-8", errors="replace")
         except FileNotFoundError:
-            self.f, self.ino = None, None          # not there yet: retry on the next poll
+            self.f, self.ino = None, None
             return
         if self.f:
             self.f.close()
@@ -44,7 +34,7 @@ class Tail:
         try:
             st = os.stat(self.path)
         except FileNotFoundError:
-            return False                            # rotation in progress: keep the old file
+            return False
         if st.st_ino != self.ino:
             return "rotated"
         if st.st_size < self.f.tell():
@@ -52,7 +42,6 @@ class Tail:
         return False
 
     def lines(self, stop=None):
-        """Generator of complete lines (without the newline). stop: threading.Event or None."""
         while stop is None or not stop.is_set():
             if self.f is None:
                 self._open(seek_end=False)
@@ -69,7 +58,7 @@ class Tail:
             change = self._rotated_or_truncated()
             if change == "rotated":
                 self.rotations += 1
-                self._open(seek_end=False)          # old file fully read above -> new from start
+                self._open(seek_end=False)
             elif change == "truncated":
                 self.f.seek(0)
                 self.buf = ""

@@ -1,23 +1,16 @@
 #!/usr/bin/env python3
-"""test_classify.py - checks of live_classify.Classifier with the REAL frozen models.
-
-The expected SHA-256 values are read from reports/v2/MODELS_SHA256.txt (the freeze record),
-not from config.yaml, so these tests also prove that config.yaml is not needed to trust a model.
-Every test writes its own temporary config; nothing in models/, reports/ or config.yaml changes.
-Run:  python3 orchestrator/tests/test_classify.py   (or with pytest)"""
 import os
 import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "orchestrator"))
-from live_classify import Classifier, fv2  # noqa: E402
+from live_classify import Classifier, fv2
 
 M = {n: os.path.join(ROOT, "models", f"model_{n}_v2.joblib") for n in ("A", "B", "A3")}
 
 
 def frozen_sha():
-    """{absolute model path: sha256} from the freeze record."""
     out = {}
     for line in open(os.path.join(ROOT, "reports", "v2", "MODELS_SHA256.txt")):
         parts = line.split()
@@ -65,7 +58,6 @@ def test_pending_below_k_is_uncertain():
 
 
 def test_artefact_lines_do_not_count():
-    # Cowrie logs `hostname` again for $(hostname) within 1 s: still only 2 real lines
     c = Classifier(cfg())
     r = c.classify([(1003.0, "echo $(hostname)"), (1003.2, "hostname"), (1007.0, "id")], LOGIN)
     assert r["verdict"] == "Uncertain" and r["n_lines"] == 2
@@ -75,7 +67,7 @@ def test_a3_matches_the_frozen_model_directly():
     c = Classifier(cfg())
     r = c.classify(SESSION, LOGIN)
     lines, _, _ = fv2.input_lines(SESSION)
-    f = fv2.json_prefix_features(lines, None, 3)          # A3: no login time
+    f = fv2.json_prefix_features(lines, None, 3)
     ref = int(c.json_model.clf.predict([[f[n] for n in c.json_model.features]])[0])
     assert r["model"] == "A3" and r["verdict"] == ("Human" if ref == 1 else "Bot")
     assert 0.0 <= r["p_human"] <= 1.0 and r["n_lines"] == 4

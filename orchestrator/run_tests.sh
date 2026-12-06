@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# run_tests.sh - run every orchestrator test file; exit code = number of failed files.
-# Usage (from anywhere):  bash ~/deception-framework/orchestrator/run_tests.sh
-cd "$(dirname "$0")/.." || exit 99            # project root: ~/deception-framework
+cd "$(dirname "$0")/.." || exit 99
 log=$(mktemp)
 fail=0
 for t in orchestrator/tests/test_*.py; do

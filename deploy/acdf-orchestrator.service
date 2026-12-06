@@ -1,0 +1,23 @@
+[Unit]
+Description=ACDF orchestrator (Autonomous Context-Aware Deception Framework)
+After=network-online.target docker.service cowrie.service
+Wants=network-online.target
+Requires=docker.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=omar
+Group=omar
+WorkingDirectory=/home/omar/deception-framework
+Environment=PYTHONUNBUFFERED=1
+SyslogIdentifier=acdf
+ExecStart=/home/omar/deception-framework/.venv/bin/python orchestrator/orchestrator.py --runtime orchestrator/runtime.deploy.yaml
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
