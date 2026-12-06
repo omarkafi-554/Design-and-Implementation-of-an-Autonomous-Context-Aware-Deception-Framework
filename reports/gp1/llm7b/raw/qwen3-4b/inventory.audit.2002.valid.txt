@@ -1,0 +1,118 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 14:23:11",
+   "user": "p.turner",
+   "action": "LOGIN",
+   "detail": "User p.turner logged in successfully"
+  },
+  {
+   "ts": "2026-10-31 14:25:02",
+   "user": "k.haddad",
+   "action": "UPDATE",
+   "detail": "Updated stock level for product ID 101 from 50 to 65"
+  },
+  {
+   "ts": "2026-10-31 15:10:44",
+   "user": "t.scott",
+   "action": "CREATE",
+   "detail": "Created new product entry with ID 205, name 'Wireless Mouse'"
+  },
+  {
+   "ts": "2026-10-31 16:30:18",
+   "user": "m.taylor",
+   "action": "EXPORT",
+   "detail": "Exported stock moves for October 2026 to CSV file"
+  },
+  {
+   "ts": "2026-10-31 17:45:09",
+   "user": "z.turner",
+   "action": "DELETE",
+   "detail": "Deleted obsolete stock move record ID 889"
+  },
+  {
+   "ts": "2026-10-31 18:12:03",
+   "user": "g.nelson",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for user g.nelson"
+  },
+  {
+   "ts": "2026-10-31 19:01:22",
+   "user": "p.turner",
+   "action": "LOGOUT",
+   "detail": "User p.turner logged out successfully"
+  },
+  {
+   "ts": "2026-10-31 20:15:45",
+   "user": "k.haddad",
+   "action": "UPDATE",
+   "detail": "Updated product description for product ID 101"
+  },
+  {
+   "ts": "2026-10-31 21:30:07",
+   "user": "t.scott",
+   "action": "CREATE",
+   "detail": "Created new product entry with ID 206, name 'Bluetooth Headset'"
+  },
+  {
+   "ts": "2026-11-01 08:45:11",
+   "user": "m.taylor",
+   "action": "LOGOUT",
+   "detail": "User m.taylor logged out successfully"
+  },
+  {
+   "ts": "2026-11-01 09:10:23",
+   "user": "z.turner",
+   "action": "UPDATE",
+   "detail": "Updated stock level for product ID 205 from 10 to 25"
+  },
+  {
+   "ts": "2026-11-01 11:20:34",
+   "user": "g.nelson",
+   "action": "LOGIN",
+   "detail": "User g.nelson logged in successfully"
+  },
+  {
+   "ts": "2026-11-01 12:05:16",
+   "user": "p.turner",
+   "action": "EXPORT",
+   "detail": "Exported product list for review on November 1st"
+  },
+  {
+   "ts": "2026-11-01 13:40:01",
+   "user": "k.haddad",
+   "action": "DELETE",
+   "detail": "Deleted stock move record ID 901"
+  },
+  {
+   "ts": "2026-11-01 15:00:55",
+   "user": "t.scott",
+   "action": "UPDATE",
+   "detail": "Updated product price for product ID 206 from 49.99 to 59.99"
+  },
+  {
+   "ts": "2026-11-01 17:15:22",
+   "user": "m.taylor",
+   "action": "LOGIN",
+   "detail": "User m.taylor logged in successfully"
+  },
+  {
+   "ts": "2026-11-01 19:30:44",
+   "user": "z.turner",
+   "action": "LOGOUT",
+   "detail": "User z.turner logged out successfully"
+  },
+  {
+   "ts": "2026-11-02 08:20:10",
+   "user": "g.nelson",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for user g.nelson"
+  },
+  {
+   "ts": "2026-11-02 10:45:33",
+   "user": "p.turner",
+   "action": "CREATE",
+   "detail": "Created new product entry with ID 207, name 'USB Hub'"
+  }
+ ]
+}

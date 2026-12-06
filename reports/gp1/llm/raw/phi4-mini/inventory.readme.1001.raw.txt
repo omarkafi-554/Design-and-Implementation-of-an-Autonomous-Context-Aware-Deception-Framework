@@ -1,0 +1,20 @@
+# Inventory Management
+The Inventory Management application is used to track and manage the company's inventory levels, ensuring that all items are accounted for and properly managed throughout the supply chain.
+
+## Deployment
+1. SSH into app02 server and install necessary software packages.
+2. Configure MariaDB database on db01.internal with the following tables: products, stock_moves.
+3. Set up the Inventory Management application on app02 to connect to the MariaDB database on db01.internal using the service account app_rw.
+4. Configure the application to use the inventory.internal domain for internal communications.
+5. Test the application to ensure it is functioning correctly and that inventory levels are being tracked accurately.
+
+## Maintenance
+- Perform regular backups of the MariaDB database on db01.internal.
+- Configure log rotation under /logs to manage log file sizes and prevent them from consuming too much disk space.
+- Set up mail notifications to be sent via mail.internal for important updates and alerts related to inventory management.
+
+## Changelog
+- 2026-02-15: change - Added new feature for bulk stock adjustments.
+- 2026-05-10: change - Improved performance of the search functionality.
+- 2026-08-21: change - Fixed bug causing incorrect stock level reporting.
+- 2026-11-02: change - Implemented new reporting tool for better visualization of inventory data.

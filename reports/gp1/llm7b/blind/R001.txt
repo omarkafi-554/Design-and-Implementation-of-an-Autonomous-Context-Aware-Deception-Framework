@@ -1,0 +1,22 @@
+### R001 | ACME Corp - IT Helpdesk | /logs/app.log (web server)
+
+2026-10-31 00:30:02 INFO  [db] connected to db01.internal/helpdesk
+2026-10-31 00:33:17 INFO  [cron] nightly export finished
+2026-10-31 00:57:26 INFO  [auth] user f.haddad logged in
+2026-10-31 02:12:22 INFO  [auth] user m.scott logged out
+2026-10-31 10:05:58 INFO  [auth] user a.nasser logged in
+2026-10-31 16:58:37 INFO  [auth] user m.wilson logged in
+2026-10-31 18:08:33 INFO  [auth] user n.adams logged in
+2026-10-31 20:43:36 INFO  [auth] user p.clark logged in
+2026-10-31 21:15:09 WARN  [db] slow query on helpdesk (2.6s)
+2026-10-31 22:20:41 INFO  [auth] user a.mansour logged out
+2026-10-31 22:45:45 WARN  [db] slow query on helpdesk (2.8s)
+2026-11-01 01:08:30 INFO  [cron] nightly export finished
+2026-11-01 04:12:16 INFO  [mail] report sent via mail.internal
+2026-11-01 06:14:25 INFO  [auth] user m.scott logged in
+2026-11-01 08:38:52 WARN  [db] slow query on helpdesk (2.3s)
+2026-11-01 23:25:44 INFO  [mail] report sent via mail.internal
+2026-11-02 09:43:25 INFO  [db] connected to db01.internal/helpdesk
+2026-11-02 09:58:47 INFO  [auth] user n.adams logged out
+2026-11-02 16:06:51 INFO  [mail] report sent via mail.internal
+2026-11-02 20:12:54 INFO  [mail] report sent via mail.internal

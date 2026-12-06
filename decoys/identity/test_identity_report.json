@@ -1,0 +1,200 @@
+{
+ "identity": "b00e0cd9e250b9976e09533a2b266b11fcb41feda723d9c8c7a406ef096af913",
+ "checks": [
+  {
+   "check": "1 version string = identity on all sides",
+   "ok": true,
+   "detail": "{'cowrie': 'SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18', 'decoy': 'SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18'}"
+  },
+  {
+   "check": "2 no pre-login banner",
+   "ok": true,
+   "detail": "{'cowrie': None, 'decoy': None}"
+  },
+  {
+   "check": "3 host keys = identity on all sides",
+   "ok": true,
+   "detail": "({'cowrie': {'ed25519': 'SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY', 'ecdsa': 'SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4', 'rsa': 'SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgNU'}, 'decoy': {'ed25519': 'SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY', 'ecdsa': 'SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4', 'rsa': 'SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgNU'"
+  },
+  {
+   "check": "4 same account works on the decoy, a wrong password does not",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "5 MOTD at login (release + host kernel)",
+   "ok": true,
+   "detail": "{'cowrie': 'een minimized by removing packages and content that are\\nnot required on a system that users do not log into.\\n\\nTo restore this content, you can run the \\'unminimize\\' command.\\ntest@app02:~$ echo \"@@\"host', 'decoy': 'een minimized by removing packages and content that are\\nnot required on a system that users do not log into.\\n\\nTo restore this content, you can run the \\'unminimize\\' "
+  },
+  {
+   "check": "6 hostname equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'app02', 'decoy': 'app02'}, 'app02')"
+  },
+  {
+   "check": "6 uname -r equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': '6.8.0-149-generic', 'decoy': '6.8.0-149-generic'}, '6.8.0-149-generic')"
+  },
+  {
+   "check": "6 uname -v equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': '#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC', 'decoy': '#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC'}, '#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC ')"
+  },
+  {
+   "check": "6 PRETTY_NAME equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'Ubuntu 22.04.5 LTS', 'decoy': 'Ubuntu 22.04.5 LTS'}, 'Ubuntu 22.04.5 LTS')"
+  },
+  {
+   "check": "6 ssh -V equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022', 'decoy': 'OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022'}, 'OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022')"
+  },
+  {
+   "check": "6 /proc/version equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'Linux version 6.8.0-149-generic (buildd@lcy02-amd64-103) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC', 'decoy': 'Linux version 6.8.0-149-generic (buildd@lcy02-amd64-103) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for U"
+  },
+  {
+   "check": "7 host key file = presented key; /home = admin, deploy, accounts (+ the login user)",
+   "ok": true,
+   "detail": "({'cowrie': ('SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY', 'admin deploy test'), 'decoy': ('SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY', 'admin deploy test')}, 'admin deploy test')"
+  },
+  {
+   "check": "7b /etc/passwd: decoy accounts, no Cowrie default user",
+   "ok": true,
+   "detail": "{'cowrie': ['_apt', 'admin', 'backup', 'bin', 'daemon', 'deploy', 'games', 'gnats', 'irc', 'list', 'lp', 'mail'], 'decoy': ['_apt', 'admin', 'backup', 'bin', 'daemon', 'deploy', 'games', 'gnats', 'irc', 'list', 'lp', 'mail']}"
+  },
+  {
+   "check": "8 id of the login account equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'uid=2668(test) gid=2668(test) groups=2668(test)', 'decoy': 'uid=2668(test) gid=2668(test) groups=2668(test)'}, 'uid=2668(test) gid=2668(test) groups=2668(test)')"
+  },
+  {
+   "check": "8 pwline of the login account equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'test:x:2668:2668::/home/test:/bin/bash', 'decoy': 'test:x:2668:2668::/home/test:/bin/bash'}, 'test:x:2668:2668::/home/test:/bin/bash')"
+  },
+  {
+   "check": "8 grline of the login account equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'test:x:2668:', 'decoy': 'test:x:2668:'}, 'test:x:2668:')"
+  },
+  {
+   "check": "8 homedir of the login account equal and as expected",
+   "ok": true,
+   "detail": "({'cowrie': 'drwx------ test test', 'decoy': 'drwx------ test test'}, 'drwx------ test test')"
+  },
+  {
+   "check": "10 mkdir behaves and answers the same (GNU coreutils)",
+   "ok": true,
+   "detail": "{'cowrie': (\"mkdir: cannot create directory '/tmp': File exists\\nmkdir: cannot create directory '/x/y': No such file or directory\\nmkdir: missing operand\\nTry 'mkdir --help' for more information.\\nmkdir: invalid option -- 'z'\\nTry 'mkdir --help' for more information.\", \"mkdir: created directory '/tmp/acdf_mk' mkdir: created directory '/tmp/acdf_mk/a' a b c\", ('drwx------', 'test', 'test'), 'mkdir "
+  },
+  {
+   "check": "9 login text (MOTD, no Last login) identical",
+   "ok": true,
+   "detail": "{'cowrie': ['This system has been minimized by removing packages and content that are', 'not required on a system that users do not log into.', '', \"To restore this content, you can run the 'unminimize' command.\"], 'decoy': ['This system has been minimized by removing packages and content that are', 'not required on a system that users do not log into.', '', \"To restore this content, you can run t"
+  }
+ ],
+ "sides": {
+  "cowrie": {
+   "port": 2222,
+   "version": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18",
+   "keys": {
+    "ed25519": "SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY",
+    "ecdsa": "SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4",
+    "rsa": "SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgNU"
+   },
+   "n": {
+    "hostname": "app02",
+    "uname -r": "6.8.0-149-generic",
+    "uname -v": "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC",
+    "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+    "ssh -V": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+    "/proc/version": "Linux version 6.8.0-149-generic (buildd@lcy02-amd64-103) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC",
+    "pub fp": "SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY",
+    "home": "admin deploy test",
+    "users": [
+     "_apt",
+     "admin",
+     "backup",
+     "bin",
+     "daemon",
+     "deploy",
+     "games",
+     "gnats",
+     "irc",
+     "list",
+     "lp",
+     "mail",
+     "man",
+     "news",
+     "nobody",
+     "proxy",
+     "root",
+     "sshd",
+     "sync",
+     "sys",
+     "test",
+     "uucp",
+     "www-data"
+    ],
+    "id": "uid=2668(test) gid=2668(test) groups=2668(test)",
+    "pwline": "test:x:2668:2668::/home/test:/bin/bash",
+    "grline": "test:x:2668:",
+    "homedir": "drwx------ test test"
+   }
+  },
+  "decoy": {
+   "port": 2298,
+   "version": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18",
+   "keys": {
+    "ed25519": "SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY",
+    "ecdsa": "SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4",
+    "rsa": "SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgNU"
+   },
+   "n": {
+    "hostname": "app02",
+    "uname -r": "6.8.0-149-generic",
+    "uname -v": "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC",
+    "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+    "ssh -V": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+    "/proc/version": "Linux version 6.8.0-149-generic (buildd@lcy02-amd64-103) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC",
+    "pub fp": "SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY",
+    "home": "admin deploy test",
+    "users": [
+     "_apt",
+     "admin",
+     "backup",
+     "bin",
+     "daemon",
+     "deploy",
+     "games",
+     "gnats",
+     "irc",
+     "list",
+     "lp",
+     "mail",
+     "man",
+     "news",
+     "nobody",
+     "proxy",
+     "root",
+     "sshd",
+     "sync",
+     "sys",
+     "test",
+     "uucp",
+     "www-data"
+    ],
+    "id": "uid=2668(test) gid=2668(test) groups=2668(test)",
+    "pwline": "test:x:2668:2668::/home/test:/bin/bash",
+    "grline": "test:x:2668:",
+    "homedir": "drwx------ test test"
+   }
+  }
+ },
+ "passed": 19,
+ "failed": 0
+}

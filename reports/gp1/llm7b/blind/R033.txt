@@ -1,0 +1,96 @@
+### R033 | ACME Corp - Inventory Management | audit_log table rows (database)
+
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 00:15:30",
+   "user": "p.turner",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the Inventory Management system."
+  },
+  {
+   "ts": "2026-10-31 00:22:10",
+   "user": "k.haddad",
+   "action": "CREATE",
+   "detail": "A new product record was successfully created in the products table."
+  },
+  {
+   "ts": "2026-10-31 01:05:45",
+   "user": "t.scott",
+   "action": "UPDATE",
+   "detail": "Stock quantity for product ID 101 was updated."
+  },
+  {
+   "ts": "2026-10-31 01:40:01",
+   "user": "m.taylor",
+   "action": "EXPORT",
+   "detail": "Inventory report for all active products was exported."
+  },
+  {
+   "ts": "2026-10-31 02:11:55",
+   "user": "z.turner",
+   "action": "LOGIN",
+   "detail": "User z.turner logged into the system."
+  },
+  {
+   "ts": "2026-10-31 02:35:12",
+   "user": "g.nelson",
+   "action": "DELETE",
+   "detail": "An obsolete product record was permanently deleted from the database."
+  },
+  {
+   "ts": "2026-10-31 03:01:08",
+   "user": "p.turner",
+   "action": "UPDATE",
+   "detail": "Stock levels for product ID 105 were adjusted due to a new shipment."
+  },
+  {
+   "ts": "2026-10-31 03:45:20",
+   "user": "k.haddad",
+   "action": "PASSWORD_RESET",
+   "detail": "Password for user t.scott was successfully reset."
+  },
+  {
+   "ts": "2026-10-31 04:10:15",
+   "user": "t.scott",
+   "action": "LOGIN",
+   "detail": "User t.scott logged into the Inventory Management system."
+  },
+  {
+   "ts": "2026-10-31 04:55:33",
+   "user": "m.taylor",
+   "action": "CREATE",
+   "detail": "A new stock move entry was recorded for product ID 101."
+  },
+  {
+   "ts": "2026-10-31 05:30:00",
+   "user": "g.nelson",
+   "action": "LOGOUT",
+   "detail": "User g.nelson logged out of the application."
+  },
+  {
+   "ts": "2026-10-31 06:15:18",
+   "user": "z.turner",
+   "action": "UPDATE",
+   "detail": "The price for product ID 102 was updated."
+  },
+  {
+   "ts": "2026-10-31 07:00:05",
+   "user": "p.turner",
+   "action": "LOGIN",
+   "detail": "User p.turner initiated a session."
+  },
+  {
+   "ts": "2026-10-31 08:25:40",
+   "user": "k.haddad",
+   "action": "EXPORT",
+   "detail": "A detailed stock movement report was exported."
+  },
+  {
+   "ts": "2026-10-31 10:00:00",
+   "user": "t.scott",
+   "action": "LOGOUT",
+   "detail": "User t.scott logged out of the system."
+  }
+ ]
+}

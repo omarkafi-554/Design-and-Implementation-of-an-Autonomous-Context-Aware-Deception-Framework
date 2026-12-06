@@ -1,0 +1,94 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 08:15:23",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "Logged in to IT Helpdesk."
+  },
+  {
+   "ts": "2026-10-30 08:16:00",
+   "user": "m.wilson",
+   "action": "EXPORT",
+   "detail": "Exported user data."
+  },
+  {
+   "ts": "2026-10-30 09:30:45",
+   "user": "n.adams",
+   "action": "UPDATE",
+   "detail": "Updated ticket status."
+  },
+  {
+   "ts": "2026-10-30 09:31:10",
+   "user": "a.mansour",
+   "action": "CREATE",
+   "detail": "Created new user account."
+  },
+  {
+   "ts": "2026-10-30 10:00:00",
+   "user": "g.nasser",
+   "action": "DELETE",
+   "detail": "Deleted old ticket."
+  },
+  {
+   "ts": "2026-10-30 10:15:42",
+   "user": "f.haddad",
+   "action": "UPDATE",
+   "detail": "Updated user password."
+  },
+  {
+   "ts": "2026-10-30 11:00:00",
+   "user": "m.scott",
+   "action": "PASSWORD_RESET",
+   "detail": "User requested password reset."
+  },
+  {
+   "ts": "2026-10-30 11:05:00",
+   "user": "p.clark",
+   "action": "LOGIN",
+   "detail": "Logged in to IT Helpdesk."
+  },
+  {
+   "ts": "2026-10-30 11:10:00",
+   "user": "a.mansour",
+   "action": "LOGOUT",
+   "detail": "Logged out of IT Helpdesk."
+  },
+  {
+   "ts": "2026-10-30 12:00:00",
+   "user": "m.wilson",
+   "action": "EXPORT",
+   "detail": "Exported ticket details."
+  },
+  {
+   "ts": "2026-10-30 12:15:00",
+   "user": "n.adams",
+   "action": "CREATE",
+   "detail": "Created new ticket."
+  },
+  {
+   "ts": "2026-10-30 13:00:00",
+   "user": "g.nasser",
+   "action": "UPDATE",
+   "detail": "Updated ticket priority."
+  },
+  {
+   "ts": "2026-10-30 13:10:00",
+   "user": "f.haddad",
+   "action": "DELETE",
+   "detail": "Deleted user account."
+  },
+  {
+   "ts": "2026-10-30 14:00:00",
+   "user": "m.scott",
+   "action": "PASSWORD_RESET",
+   "detail": "User requested password reset."
+  },
+  {
+   "ts": "2026-10-30 14:05:00",
+   "user": "p.clark",
+   "action": "LOGOUT",
+   "detail": "Logged out of IT Helpdesk."
+  }
+ ]
+}

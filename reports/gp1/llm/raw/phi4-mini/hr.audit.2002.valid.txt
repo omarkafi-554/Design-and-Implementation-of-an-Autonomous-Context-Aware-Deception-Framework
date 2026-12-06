@@ -1,0 +1,106 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 08:15:23",
+   "user": "g.allen",
+   "action": "LOGIN",
+   "detail": "Employee login attempt."
+  },
+  {
+   "ts": "2026-10-30 08:16:02",
+   "user": "g.allen",
+   "action": "UPDATE",
+   "detail": "Updated employee record."
+  },
+  {
+   "ts": "2026-10-30 08:17:45",
+   "user": "g.allen",
+   "action": "EXPORT",
+   "detail": "Exported leave requests."
+  },
+  {
+   "ts": "2026-10-30 09:03:11",
+   "user": "s.hall",
+   "action": "PASSWORD_RESET",
+   "detail": "Employee password reset."
+  },
+  {
+   "ts": "2026-10-30 09:04:56",
+   "user": "s.hall",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  },
+  {
+   "ts": "2026-10-30 10:27:33",
+   "user": "a.nasser",
+   "action": "DELETE",
+   "detail": "Deleted employee record."
+  },
+  {
+   "ts": "2026-10-30 11:00:12",
+   "user": "a.nasser",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  },
+  {
+   "ts": "2026-10-30 12:01:42",
+   "user": "a.haddad",
+   "action": "CREATE",
+   "detail": "Created new employee record."
+  },
+  {
+   "ts": "2026-10-30 12:02:37",
+   "user": "a.haddad",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  },
+  {
+   "ts": "2026-10-30 13:15:45",
+   "user": "j.brown",
+   "action": "PASSWORD_RESET",
+   "detail": "Employee password reset."
+  },
+  {
+   "ts": "2026-10-30 13:16:52",
+   "user": "j.brown",
+   "action": "LOGIN",
+   "detail": "Employee login attempt."
+  },
+  {
+   "ts": "2026-10-30 14:22:10",
+   "user": "f.carter",
+   "action": "EXPORT",
+   "detail": "Exported leave requests."
+  },
+  {
+   "ts": "2026-10-30 14:23:07",
+   "user": "f.carter",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  },
+  {
+   "ts": "2026-10-30 15:40:50",
+   "user": "f.brown",
+   "action": "UPDATE",
+   "detail": "Updated employee record."
+  },
+  {
+   "ts": "2026-10-30 15:41:55",
+   "user": "f.brown",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  },
+  {
+   "ts": "2026-10-30 16:55:33",
+   "user": "m.nelson",
+   "action": "DELETE",
+   "detail": "Deleted employee record."
+  },
+  {
+   "ts": "2026-10-30 17:01:12",
+   "user": "m.nelson",
+   "action": "LOGOUT",
+   "detail": "Employee logout."
+  }
+ ]
+}

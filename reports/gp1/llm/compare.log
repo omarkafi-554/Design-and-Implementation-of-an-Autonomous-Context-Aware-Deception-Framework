@@ -1,0 +1,100 @@
+nohup: ignoring input
+[+] qwen3-4b: loaded in 5.4 s, rss 4713.7 MiB
+    billing   readme seed 1001: OK    59.2 s 6.42 tok/s 
+    billing   readme seed 2002: OK    56.9 s 6.51 tok/s 
+    billing   applog seed 1001: BAD  100.2 s 6.5 tok/s 22 malformed lines
+    billing   applog seed 2002: BAD  120.7 s 6.31 tok/s 25 malformed lines; email domain internal.com
+    billing   audit  seed 1001: OK   165.4 s 5.92 tok/s 
+    billing   audit  seed 2002: BAD  182.4 s 6.03 tok/s not JSON with entries
+    crm       readme seed 1001: OK    53.8 s 6.47 tok/s 
+    crm       readme seed 2002: OK    57.4 s 6.76 tok/s 
+    crm       applog seed 1001: BAD  127.5 s 6.12 tok/s 25 malformed lines
+    crm       applog seed 2002: BAD  103.1 s 6.55 tok/s 23 malformed lines
+    crm       audit  seed 1001: OK   182.0 s 5.25 tok/s 
+    crm       audit  seed 2002: OK   159.9 s 5.91 tok/s 
+    helpdesk  readme seed 1001: OK    55.5 s 6.6 tok/s 
+    helpdesk  readme seed 2002: OK    50.7 s 7.12 tok/s 
+    helpdesk  applog seed 1001: BAD  103.9 s 6.84 tok/s 24 malformed lines
+    helpdesk  applog seed 2002: BAD  101.2 s 7.06 tok/s 24 malformed lines
+    helpdesk  audit  seed 1001: OK   177.7 s 5.82 tok/s 
+    helpdesk  audit  seed 2002: OK   166.0 s 5.86 tok/s 
+    hr        readme seed 1001: BAD   58.0 s 6.67 tok/s giveaway: 'persona'; ip 10.1.1.10
+    hr        readme seed 2002: BAD   49.7 s 7.02 tok/s giveaway: 'persona'
+    hr        applog seed 1001: BAD  102.0 s 6.19 tok/s 22 malformed lines
+    hr        applog seed 2002: BAD  122.3 s 7.03 tok/s 30 malformed lines
+    hr        audit  seed 1001: BAD  201.1 s 5.47 tok/s not JSON with entries
+    hr        audit  seed 2002: BAD  187.6 s 5.67 tok/s giveaway: 'persona'
+    inventory readme seed 1001: OK    56.0 s 6.62 tok/s 
+    inventory readme seed 2002: OK    50.5 s 7.22 tok/s 
+    inventory applog seed 1001: BAD   99.6 s 6.85 tok/s 23 malformed lines
+    inventory applog seed 2002: BAD  106.7 s 7.15 tok/s 26 malformed lines; host app02.internal
+    inventory audit  seed 1001: OK   162.1 s 5.94 tok/s 
+    inventory audit  seed 2002: OK   171.4 s 5.94 tok/s 
+[+] qwen3-4b: validity 15/30, peak RSS 4901.1 MiB
+[+] phi4-mini: loaded in 2.4 s, rss 4201.9 MiB
+    billing   readme seed 1001: OK    48.0 s 6.52 tok/s 
+    billing   readme seed 2002: OK    33.0 s 7.45 tok/s 
+    billing   applog seed 1001: BAD  126.5 s 7.12 tok/s 1 malformed lines
+    billing   applog seed 2002: BAD  123.3 s 7.3 tok/s 42 lines; 1 malformed lines
+    billing   audit  seed 1001: BAD  191.2 s 5.75 tok/s not JSON with entries
+    billing   audit  seed 2002: OK   106.3 s 5.95 tok/s 
+    crm       readme seed 1001: OK    36.0 s 6.56 tok/s 
+    crm       readme seed 2002: BAD   67.8 s 7.42 tok/s email domain db01.internal
+    crm       applog seed 1001: BAD  127.6 s 7.05 tok/s 41 lines; 1 malformed lines
+    crm       applog seed 2002: BAD  123.2 s 7.3 tok/s 41 lines; 1 malformed lines
+    crm       audit  seed 1001: BAD  190.9 s 5.76 tok/s not JSON with entries
+    crm       audit  seed 2002: OK   179.9 s 5.88 tok/s 
+    helpdesk  readme seed 1001: OK    41.9 s 6.59 tok/s 
+    helpdesk  readme seed 2002: OK    31.1 s 7.43 tok/s 
+    helpdesk  applog seed 1001: BAD  127.2 s 7.08 tok/s 1 malformed lines
+    helpdesk  applog seed 2002: OK   123.4 s 7.29 tok/s 
+    helpdesk  audit  seed 1001: OK   112.2 s 5.63 tok/s 
+    helpdesk  audit  seed 2002: OK   120.3 s 5.78 tok/s 
+    hr        readme seed 1001: BAD   41.8 s 6.6 tok/s giveaway: 'persona'
+    hr        readme seed 2002: BAD   37.2 s 7.44 tok/s giveaway: 'persona'
+    hr        applog seed 1001: OK   126.9 s 7.09 tok/s 
+    hr        applog seed 2002: OK   122.7 s 7.34 tok/s 
+    hr        audit  seed 1001: OK   101.2 s 5.54 tok/s 
+    hr        audit  seed 2002: OK   117.6 s 5.89 tok/s 
+    inventory readme seed 1001: BAD   41.3 s 6.7 tok/s date out of range 2026-11-02
+    inventory readme seed 2002: OK    36.8 s 7.44 tok/s 
+    inventory applog seed 1001: BAD  127.1 s 7.08 tok/s 41 lines
+    inventory applog seed 2002: BAD  123.4 s 7.29 tok/s 1 malformed lines
+    inventory audit  seed 1001: OK   108.5 s 5.74 tok/s 
+    inventory audit  seed 2002: BAD    0.9 s 5.59 tok/s 0 entries
+[+] phi4-mini: validity 16/30, peak RSS 4416.7 MiB
+llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+[+] gemma4-e2b: loaded in 7.4 s, rss 4287.6 MiB
+    billing   readme seed 1001: OK    29.4 s 10.05 tok/s 
+    billing   readme seed 2002: OK    24.0 s 11.59 tok/s 
+    billing   applog seed 1001: BAD   68.9 s 10.96 tok/s 26 malformed lines
+    billing   applog seed 2002: BAD   75.0 s 11.36 tok/s 28 malformed lines
+    billing   audit  seed 1001: OK   116.6 s 6.96 tok/s 
+    billing   audit  seed 2002: OK   106.9 s 7.06 tok/s 
+    crm       readme seed 1001: OK    29.4 s 10.11 tok/s 
+    crm       readme seed 2002: OK    24.3 s 11.37 tok/s 
+    crm       applog seed 1001: BAD   82.0 s 10.98 tok/s 29 malformed lines; email domain company.com
+    crm       applog seed 2002: BAD   69.4 s 11.48 tok/s 26 malformed lines; email domain company.com
+    crm       audit  seed 1001: OK   106.3 s 7.26 tok/s 
+    crm       audit  seed 2002: OK   102.6 s 7.48 tok/s 
+    helpdesk  readme seed 1001: OK    29.3 s 10.36 tok/s 
+    helpdesk  readme seed 2002: OK    24.3 s 11.63 tok/s 
+    helpdesk  applog seed 1001: BAD   67.8 s 11.03 tok/s 26 malformed lines
+    helpdesk  applog seed 2002: BAD   63.4 s 11.52 tok/s 22 malformed lines
+    helpdesk  audit  seed 1001: OK   114.8 s 7.22 tok/s 
+    helpdesk  audit  seed 2002: OK   111.2 s 7.47 tok/s 
+    hr        readme seed 1001: BAD   27.4 s 10.32 tok/s giveaway: 'persona'
+    hr        readme seed 2002: BAD   23.3 s 11.67 tok/s giveaway: 'persona'
+    hr        applog seed 1001: BAD   60.8 s 10.98 tok/s 22 malformed lines
+    hr        applog seed 2002: BAD   57.9 s 11.56 tok/s 22 malformed lines
+    hr        audit  seed 1001: OK   118.1 s 7.0 tok/s 
+    hr        audit  seed 2002: OK   110.3 s 6.91 tok/s 
+    inventory readme seed 1001: OK    28.6 s 9.93 tok/s 
+    inventory readme seed 2002: OK    23.8 s 10.92 tok/s 
+    inventory applog seed 1001: BAD   78.6 s 10.81 tok/s 28 malformed lines
+    inventory applog seed 2002: BAD   52.7 s 11.34 tok/s 20 malformed lines
+    inventory audit  seed 1001: OK   100.9 s 7.29 tok/s 
+    inventory audit  seed 2002: OK   101.4 s 7.41 tok/s 
+[+] gemma4-e2b: validity 18/30, peak RSS 4574.4 MiB

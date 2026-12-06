@@ -1,0 +1,5 @@
+TODO (ops)
+- rotate backup user password on db01 (still the old one, see deploy/.env)
+- move nightly dump to the new NAS (nas01.internal, share: /backups)
+- renew TLS cert for portal.internal before end of month
+- remove old VPN accounts of contractors

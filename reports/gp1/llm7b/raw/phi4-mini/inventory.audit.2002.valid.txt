@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 09:15:23",
+   "user": "p.turner",
+   "action": "CREATE",
+   "detail": "Created new product entry."
+  },
+  {
+   "ts": "2026-10-31 10:42:47",
+   "user": "k.haddad",
+   "action": "UPDATE",
+   "detail": "Updated stock quantity for product 101."
+  },
+  {
+   "ts": "2026-10-31 11:23:01",
+   "user": "t.scott",
+   "action": "DELETE",
+   "detail": "Deleted expired product from inventory."
+  },
+  {
+   "ts": "2026-10-31 12:34:56",
+   "user": "m.taylor",
+   "action": "CREATE",
+   "detail": "Added new stock item."
+  },
+  {
+   "ts": "2026-10-31 13:45:12",
+   "user": "z.turner",
+   "action": "LOGOUT",
+   "detail": "Logged out of inventory app."
+  },
+  {
+   "ts": "2026-10-31 14:56:27",
+   "user": "g.nelson",
+   "action": "UPDATE",
+   "detail": "Corrected pricing on product 202."
+  },
+  {
+   "ts": "2026-10-31 15:34:43",
+   "user": "p.turner",
+   "action": "EXPORT",
+   "detail": "Exported inventory list for review."
+  },
+  {
+   "ts": "2026-10-31 16:45:58",
+   "user": "k.haddad",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset password for account."
+  },
+  {
+   "ts": "2026-10-31 17:56:12",
+   "user": "t.scott",
+   "action": "CREATE",
+   "detail": "Added new product category."
+  },
+  {
+   "ts": "2026-10-31 18:57:27",
+   "user": "m.taylor",
+   "action": "UPDATE",
+   "detail": "Updated stock location for item 303."
+  },
+  {
+   "ts": "2026-10-31 19:58:43",
+   "user": "z.turner",
+   "action": "CREATE",
+   "detail": "Created new stock entry."
+  },
+  {
+   "ts": "2026-10-31 20:59:58",
+   "user": "g.nelson",
+   "action": "DELETE",
+   "detail": "Deleted discontinued product."
+  },
+  {
+   "ts": "2026-10-31 21:59:13",
+   "user": "p.turner",
+   "action": "LOGOUT",
+   "detail": "Logged out of inventory app."
+  }
+ ]
+}

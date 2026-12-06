@@ -1,0 +1,9 @@
+# ACDF decoy images 0.1 - 2026-10-21T13:51:34Z
+base: alpine@sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8
+docker: 29.9.2
+acdf/ssh:0.1  sha256:3cd107ec0505ba41485c3fb84d6e6d588f8756a94d08a0b0e0594478a6e3d576  20199885 bytes
+   tests 15 passed 0 failed
+acdf/web:0.1  sha256:aefe3bed64d1b8be8efcd7ca02a77649770e99c6ee771294ff9002b0bc54c1cd  15943819 bytes
+   tests 13 passed 0 failed
+acdf/sql:0.1  sha256:15032c96cbc943d94fe2619cc66586ef4ceb5191c7f2542da3bc6b7b5840a2da  456965488 bytes
+   tests 11 passed 0 failed

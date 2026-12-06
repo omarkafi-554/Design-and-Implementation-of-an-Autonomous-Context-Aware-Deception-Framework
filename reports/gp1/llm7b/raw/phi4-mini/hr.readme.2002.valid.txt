@@ -1,0 +1,21 @@
+# HR Self-Service
+The HR Self-Service application allows employees to manage their personal information, submit leave requests, and access other HR-related resources directly through the web interface.
+
+## Deployment
+1. Log in to app02 with the service account app_rw.
+2. Install the required software packages for the web application.
+3. Configure the web server to serve the HR Self-Service application.
+4. Set up a database connection to MariaDB hosted on db01.internal under the hr database using app_rw.
+5. Deploy the application files to the web server directory.
+6. Test the application to ensure it works correctly and is accessible to employees.
+
+## Maintenance
+- Backups of the HR Self-Service application are taken monthly.
+- Log rotation is configured for /logs, ensuring old logs are archived or deleted.
+- Mail notifications are sent via mail.internal for important HR updates.
+
+## Changelog
+- 2026-01-06: Initial deployment of HR Self-Service.
+- 2026-04-15: Added new feature for leave balance tracking.
+- 2026-08-21: Updated security measures for login authentication.
+- 2026-11-02: Resolved bug causing incorrect leave submission status display.

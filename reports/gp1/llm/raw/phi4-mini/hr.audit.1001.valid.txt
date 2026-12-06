@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 08:15:23",
+   "user": "g.allen",
+   "action": "LOGOUT",
+   "detail": "User gallen logged out."
+  },
+  {
+   "ts": "2026-10-30 09:02:45",
+   "user": "a.haddad",
+   "action": "EXPORT",
+   "detail": "Exported leave requests."
+  },
+  {
+   "ts": "2026-10-30 09:45:01",
+   "user": "j.brown",
+   "action": "UPDATE",
+   "detail": "Updated employee's email."
+  },
+  {
+   "ts": "2026-10-30 10:20:34",
+   "user": "a.nasser",
+   "action": "DELETE",
+   "detail": "Deleted a leave request."
+  },
+  {
+   "ts": "2026-10-30 11:00:00",
+   "user": "a.nasser",
+   "action": "LOGOUT",
+   "detail": "User nassar logged out."
+  },
+  {
+   "ts": "2026-10-30 11:30:22",
+   "user": "f.brown",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset for f.brown."
+  },
+  {
+   "ts": "2026-10-30 12:15:00",
+   "user": "a.haddad",
+   "action": "CREATE",
+   "detail": "Created new employee record."
+  },
+  {
+   "ts": "2026-10-30 13:00:45",
+   "user": "f.brown",
+   "action": "LOGOUT",
+   "detail": "User f.brown logged out."
+  },
+  {
+   "ts": "2026-10-30 14:00:00",
+   "user": "m.nelson",
+   "action": "UPDATE",
+   "detail": "Updated leave request status."
+  },
+  {
+   "ts": "2026-10-30 14:45:30",
+   "user": "a.haddad",
+   "action": "LOGOUT",
+   "detail": "User haddad logged out."
+  },
+  {
+   "ts": "2026-10-30 15:00:00",
+   "user": "a.nasser",
+   "action": "LOGOUT",
+   "detail": "User nassar logged out."
+  },
+  {
+   "ts": "2026-10-30 16:00:00",
+   "user": "f.brown",
+   "action": "LOGOUT",
+   "detail": "User f.brown logged out."
+  },
+  {
+   "ts": "2026-10-30 17:00:00",
+   "user": "f.brown",
+   "action": "LOGOUT",
+   "detail": "User f.brown logged out."
+  }
+ ]
+}

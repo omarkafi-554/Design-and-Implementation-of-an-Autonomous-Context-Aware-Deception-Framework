@@ -1,70 +1,78 @@
 # Autonomous Context-Aware Deception Framework
 
-**Semester project and Graduation Project 1 (up to Seminar 1)**
-Classifying SSH honeypot sessions as **Bot** or **Human** in an isolated two-VM lab. The sections below describe the semester pipeline; GP1 changes are at the end.
+Graduation project at the Syrian Private University, Faculty of Artificial Intelligence Engineering, Department of Intelligent Information Systems Security.
 
-Authors: Omar Khaled Abdulkafi, Moaz Hassan Al-Dawalibi
-Supervisors: Dr. Wassim Juneidi, Eng. Nagham Ashqar
+- **Students:** Omar Khaled Abdulkafi, Moaz Hassan Al-Dawalibi
+- **Supervisors:** Dr. Wassim Juneidi, Eng. Nagham Al-Ashqar
 
----
+The framework watches SSH and other exposed services in an isolated two-VM lab. It decides from the behaviour of each attacker whether the attacker is a bot or a human. Selected attackers are moved, without noticing it, into isolated Docker decoys that look like the real host.
 
-## What this project does
-
-An SSH honeypot (Cowrie) behind a transparent `iptables` redirect captures attacker sessions; Zeek monitors the network; Nmap performs attack-surface analysis. A supervised classifier then labels each **interactive** session (one that reached a shell and ran at least one command) as automated (Bot) or human (Human). This repository contains the **corrected** pipeline.
-
-## Ground-truth labelling (no circularity)
-
-Labels come from each session's **provenance — the login username**, recorded by Cowrie at authentication time, independently of any feature:
-
-| Login username | Class | Source |
+| Phase | Content | Tag |
 |---|---|---|
-| p1 … p10 | Human | human operators typing manual sessions |
-| bot1 … bot4 | Bot | auto_session.py generators (fast/medium/slow/burst) |
-| root, admin, … | Bot (non-interactive) | Hydra / Nmap / Metasploit |
+| Semester project | Monitoring (Zeek), Cowrie honeypot, attack surface analysis (Nmap), first Bot/Human classifier | `v1.0-semester` |
+| Graduation Project 1 | Classifier rebuilt under a frozen protocol, adaptive response engine, Docker decoys, traffic redirection, two-speed Moving Target Defense, content from a small language model, final evaluation | `gp1-seminar1`, `gp1-final` |
+| Graduation Project 2 | Intent prediction, SHAP explanations, automated forensics, dashboard, red-team validation | planned |
 
-## Features (01_features.py)
+## How it works
 
-- Command/timing: command_count, unique_commands, command_diversity, icd_mean, icd_std, session_duration
-- Keystroke dynamics (TTY): has_tty, single_char_ratio, keystroke_gap_median, backspaces
+1. **Sensing.** Cowrie receives all SSH connections (port 22 is redirected to it). Zeek watches the network, and the script `zeek/acdf-probe-fast.zeek` writes a line as soon as a watched port is probed.
+2. **Classification.** At the third input line of an SSH session, Model E decides Bot or Human. Model E is a hard vote of LightGBM, logistic regression and an RBF support vector machine, and it uses three timing features: log median gap, gap coefficient of variation and log maximum input rate.
+3. **Policy.** The policy Λ (`orchestrator/policy.py`) combines the verdict, the attack surface report and the probes, and returns KEEP_IN_COWRIE, DEPLOY, SHARED_ANSWER or LOG_ONLY. Every decision is stored with its reason in SQLite.
+4. **Decoys.** `orchestrator/decoy_manager.py` starts SSH, MariaDB and nginx decoys from `decoys/`. Each decoy runs with user namespaces, minimal capabilities, a read-only root, resource limits and no outbound traffic. The SSH decoy uses the host's Ubuntu release and identity, and it receives the account the attacker used in Cowrie.
+5. **Redirection.** `orchestrator/redirector.py` adds per-attacker DNAT rules, so the attacker's next connection lands in the decoy. Shared decoys answer the first probe of a database or web port at once.
+6. **Moving Target Defense.** `orchestrator/mtd.py` changes the application persona of the decoys about once a week, and lets their data grow every 30 ± 10 minutes.
+7. **Content.** `llm/` compares small local language models and generates the decoy files offline. Gemma 4 E2B was selected, and templates remain as a fallback.
+8. **Evidence.** When a decoy is retired, its logs and changed files are copied to an evidence folder with SHA-256 sums.
 
-## Pipeline
+## Repository layout
 
-    python3 scripts/01_features.py --cowrie ~/cowrie/var/log/cowrie --tty ~/cowrie/var/lib/cowrie/tty --out data/processed/sessions.csv
-    python3 scripts/02_label.py   --in data/processed/sessions.csv --out data/processed/labeled.csv
-    python3 scripts/03_evaluate.py --in data/processed/labeled.csv --out reports/metrics.json
-    python3 scripts/04_train_final.py --in data/processed/labeled.csv --out reports --models models
+| Folder | Content |
+|---|---|
+| `scripts/` | Classifier pipeline of the frozen protocol (features, labels, selection, external tests, ensemble) |
+| `models/` | Frozen models; `model_E_v2.joblib` is the deployed one |
+| `data/processed/` | Laboratory sessions and features |
+| `reports/` | Diagnostics, protocol results (`v2/`) and GP1 measurements (`gp1/`) |
+| `docs/` | Pre-registration and its amendments, task card, runbook, open issues and documented weaknesses |
+| `orchestrator/` | Live engine: ingestion, classification, policy, actions, decoy manager, redirector, MTD, state database, tests |
+| `decoys/` | Decoy images (ssh, sql, web), network isolation scripts and services, host identity and Cowrie patches |
+| `llm/` | Language-model comparison, selection rules and content generation |
+| `content/llm/` | Generated decoy content per persona |
+| `policy/` | Rotation deferral rule and its replay |
+| `eval/` | Final evaluation: scenario runner, attacker playbook, analysis and results (`eval/out/`) |
+| `kali/` | Bot generators and helper scripts run on the attacker VM |
+| `redteam/` | Isolation check used in the red-team week |
+| `zeek/` | Zeek probe script |
+| `bin/`, `deploy/`, `tools/` | `acdf` command, systemd unit, audit script and pre-push check |
 
-Bot generator (run on Kali): auto_session.py in the semester, kali/bot_v2.py in GP1.
+## Main results (laboratory)
 
-## Evaluation
+- **Real bots (public data from 160 Cowrie honeypots):** 14 of 15,487 sessions called human (0.09%).
+- **Real human trainees (KYPO cyber range):** 234 of 249 recognised (recall 0.94).
+- **Final evaluation, 60 valid runs:** median time from decision to ready decoy 0.64 s (SSH), 1.29 s (web) and 2.21 s (SQL). No redirected connection leaked back to Cowrie, and every decoy was retired with checksummed evidence.
+- **Realism:** inside the SSH decoy, all 30 typical post-login commands gave realistic answers, against 20 in Cowrie alone.
+- **Limits:** a bot that imitates human typing is often called human. All results come from one laboratory.
 
-Leave-one-group-out (each fold holds out a whole human operator or bot profile); primary metric MCC. Honest finding: timing alone is not sufficient — a deliberately slow bot (bot3) falls inside the human timing range and defeats timing-only tree models; keystroke-dynamics features separate the classes. In GP1 this separation was traced to a Cowrie logging artefact, and keystroke features were dropped.
+## Running it
 
-## Methodology notes (what was corrected)
+The framework is built for the lab described in the report: an Ubuntu 22.04 defender (192.168.71.128) and a Kali attacker (192.168.71.129) on an isolated VMware NAT network. It must not be exposed to the Internet as it is.
 
-- Circular labelling removed: labels were computed from icd_mean (a training feature); now from provenance.
-- Invalid external validation removed: UWF-ZeekData22 is network-flow data, not honeypot sessions; dropped. Same-type external validation was done in GP1 (COW160x4 bots, KYPO trainees).
-- Bots corrected: old bot used exec_command (one command, no timing); auto_session.py opens a real interactive shell.
-- Honest limitations: small interactive sample; simple bot generators; keystroke features need TTY logs; adversarial PTY-using human-paced bot is GP1 red-team work.
+- **Services:** `acdf-net` (decoy network and rules), `acdf-shared` (shared decoys) and `acdf-orchestrator`.
+- **Command line:** `acdf check | start | stop | status | logs`.
+- **Tests:** `orchestrator/run_tests.sh`, plus the test files next to each decoy image.
+- **Full health check:** `bash tools/acdf_audit.sh quick` or `full`.
+
+Python packages in the main environment: numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, LightGBM 4.7.0, docker 7.1.0 and PyYAML 6.0.2. Content generation uses a separate environment with llama-cpp-python 0.3.34.
 
 ## Reproducibility
 
-    numpy==2.2.6
-    pandas==2.3.3
-    scikit-learn==1.7.2
-    paramiko>=3.0.0
-    lightgbm==4.7.0
-    imbalanced-learn==0.14.2
-    pyyaml==6.0.2
+The classifier protocol, its amendments, the scripts and the models were frozen with SHA-256 hashes before the external tests (`SHA256SUMS*`, `reports/v2/*SHA256*.txt`). The files listed in these records are published unchanged.
 
-## Ethics
+## Not in this repository
 
-All offensive activity was performed inside an isolated lab against hosts owned by the project team, with no route to the public internet.
+- **External data sets.** Download them from their authors:
+  - COW160x4 (Zenodo 21260400; M. Mikuláš et al., *Scientific Data*, 2026, doi: 10.1038/s41597-026-08668-0)
+  - KYPO shell commands (Zenodo 8136017; V. Švábenský et al., *Data in Brief*, 2021)
+- **Language-model files** (GGUF). Gemma 4 E2B-it Q4_K_M is the model that was used.
+- **The decoy root file system export and SSH host keys**, Cowrie's live configuration, the runtime database and the evidence folders.
 
-## GP1 (up to Seminar 1)
-
-- Classifier revised: Cowrie logging artefacts removed, decision at the third command from three timing features, hard vote of LightGBM, logistic regression and SVM, frozen before testing on external data (COW160x4, KYPO).
-- Live classification of Cowrie and Zeek logs in `orchestrator/`, with unit tests.
-- Report (Introduction, Chapters 1 and 2) and seminar slides in `docs/gp1/`.
-
-The semester version is tagged `v1.0-semester`.
+All accounts, passwords and data inside the decoys are fake. If the decoys were ever used outside the lab, these honeytokens would have to be replaced, because they are public here.

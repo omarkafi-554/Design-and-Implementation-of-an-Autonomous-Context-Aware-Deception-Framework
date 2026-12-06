@@ -1,0 +1,38 @@
+# sshd_config for the ACDF SSH decoy (acdf/ssh:0.3, the host's Ubuntu release).
+# The decoy continues a session that started in Cowrie on the same address, so everything an
+# SSH client can see before login must be what Cowrie showed: same host keys (from Cowrie, in the
+# standard /etc/ssh paths), same version string, and NO pre-login banner (Cowrie sends none).
+Port 22
+ListenAddress 0.0.0.0
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_rsa_key
+PidFile /run/sshd.pid
+
+# root is locked in the image; provision-user (acdf-login) unlocks it only with the password the attacker already
+# used for root in Cowrie. Root in this container is an unprivileged user on the host (userns).
+PermitRootLogin yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+UsePAM no
+MaxAuthTries 6
+LoginGraceTime 60
+
+# No pivoting through the decoy
+AllowTcpForwarding no
+AllowStreamLocalForwarding no
+AllowAgentForwarding no
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no
+
+PrintMotd no
+PrintLastLog no
+LogLevel VERBOSE
+ClientAliveInterval 300
+
+# Every session (shell, exec and sftp) goes through the logging wrapper
+Subsystem sftp /usr/lib/openssh/sftp-server -l INFO -f AUTHPRIV
+ForceCommand /usr/local/sbin/session-audit

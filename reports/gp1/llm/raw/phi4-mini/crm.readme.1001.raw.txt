@@ -1,0 +1,24 @@
+# Sales CRM
+
+The Sales CRM application is used for managing customer relationships, tracking sales leads, and handling deals to ensure that ACME Corp maintains a high level of customer engagement and sales efficiency.
+
+## Deployment
+
+1. Deploy the application on the server app02.
+2. Set up the MariaDB database "crm" on the host db01.internal.
+3. Configure the application to connect to the MariaDB database using the service account "app_rw".
+4. Ensure the application uses the tables leads and deals from the "crm" database.
+5. Test the application to confirm it is functioning correctly on app02.
+
+## Maintenance
+
+- Perform regular backups of the MariaDB database "crm" on db01.internal.
+- Rotate log files under /logs on app02 to manage disk space.
+- Configure mail via mail.internal to handle internal communications.
+
+## Changelog
+
+- 2026-05-12: Added new feature for lead scoring.
+- 2026-08-15: Fixed bug related to deal status updates.
+- 2026-09-30: Improved CRM dashboard performance.
+- 2026-11-01: Integrated third-party analytics tool.

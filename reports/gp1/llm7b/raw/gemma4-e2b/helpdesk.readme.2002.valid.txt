@@ -1,0 +1,20 @@
+# IT Helpdesk
+This document outlines the structure, deployment, and maintenance procedures for the ACME Corp. IT Helpdesk web application. This application is designed to streamline the process of submitting, tracking, and resolving IT support tickets for all company employees.
+
+## Deployment
+1. Ensure the application files are correctly deployed on the server app02.
+2. Verify connectivity to the MariaDB database helpdesk on host db01.internal.
+3. Configure the application to use the service account app_rw for database access.
+4. Ensure the application can communicate with the mail.internal server for notifications.
+5. Validate that all necessary permissions for user and ticket tables are established in the helpdesk database.
+
+## Maintenance
+* Perform a full database backup of the helpdesk schema and data weekly.
+* Rotate log files located in the /logs directory every 30 days.
+* Monitor system health and send alerts via mail.internal if critical errors occur.
+
+## Changelog
+- 2026-01-10: Initial release of the IT Helpdesk application.
+- 2026-03-15: Implemented user role management features.
+- 2026-06-22: Optimization of ticket tracking query performance.
+- 2026-11-02: Security patch applied for database connection handling.

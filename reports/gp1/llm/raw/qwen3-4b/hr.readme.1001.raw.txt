@@ -1,0 +1,26 @@
+# HR Self-Service
+
+HR Self-Service is a web application that enables employees to view their personal data, submit leave requests, and manage their work schedules. It is designed to streamline internal processes, reduce administrative overhead, and improve transparency and accessibility of HR-related information. Access is restricted to authenticated employees via company credentials.
+
+## Deployment
+
+1. Start the application container on server app02 using the latest stable image.  
+2. Ensure the container is configured to access the MariaDB database at db01.internal via the service account app_rw.  
+3. Map port 8080 on app02 to the external IP 10.1.1.10 for public access.  
+4. Validate connectivity to the database "hr" with tables employees and leave_requests using the app_rw credentials.  
+5. Confirm that the application loads correctly in a browser and that all employee data is displayed.  
+6. Apply firewall rules to allow only internal IPs (10.1.0.0/16) to access port 8080.
+
+## Maintenance
+
+- Daily backups of the hr database on db01.internal are performed at 2:00 AM.  
+- Log files in /logs are rotated weekly to prevent disk exhaustion.  
+- System alerts are sent via mail to hr-maintenance@hr.internal in case of critical failures.  
+- The application is reviewed for security patches every quarter.
+
+## Changelog
+
+- 2026-01-15: Added support for leave request approval workflows.  
+- 2026-03-22: Fixed issue with employee data loading on slow networks.  
+- 2026-07-08: Implemented role-based access controls for managers.  
+- 2026-10-11: Updated MariaDB connection timeout settings to improve stability.

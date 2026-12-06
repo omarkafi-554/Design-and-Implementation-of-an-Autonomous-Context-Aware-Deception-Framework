@@ -1,0 +1,125 @@
+{
+ "session": "9b61257cb690",
+ "n_lines": 5,
+ "model_E_sha256": "cfa7b15ef201ca20c49e0b2a4baf4f5a11fd7334b8af4f7d302ef37dcf414c22",
+ "lines": [
+  {
+   "t": 0.0,
+   "input": "ls"
+  },
+  {
+   "t": 4.77,
+   "input": "whoami"
+  },
+  {
+   "t": 8.73,
+   "input": "uname -a"
+  },
+  {
+   "t": 18.32,
+   "input": "cat /etc/passwd"
+  },
+  {
+   "t": 21.32,
+   "input": "exit"
+  }
+ ],
+ "windows": [
+  {
+   "k": 3,
+   "features": {
+    "log_gap_median": 0.6401924847363546,
+    "gap_cv": 0.0917107641064606,
+    "log_max_rate": 0.3046733348466175
+   },
+   "member_votes_human": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "k": 4,
+   "features": {
+    "log_gap_median": 0.8309144560771364,
+    "gap_cv": 0.41453330319617515,
+    "log_max_rate": 0.3046733348466175
+   },
+   "member_votes_human": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "k": 5,
+   "features": {
+    "log_gap_median": 0.7989548219130932,
+    "gap_cv": 0.5225543728429632,
+    "log_max_rate": 0.19456362621270587
+   },
+   "member_votes_human": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "policies": {
+  "A": {
+   "verdict": "Bot",
+   "line": 3,
+   "revised": false,
+   "bot_line": null
+  },
+  "B4-U": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B4-U-R10": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B4-M": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B4-M-R10": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B5-U": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B5-U-R10": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B5-M": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  },
+  "B5-M-R10": {
+   "verdict": "Human",
+   "line": 4,
+   "revised": false,
+   "bot_line": null
+  }
+ },
+ "note": "descriptive case study (Week 4 failure); not used to choose the policy"
+}

@@ -1,0 +1,96 @@
+### R027 | ACME Corp - HR Self-Service | audit_log table rows (database)
+
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 00:15:30",
+   "user": "g.allen",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the HR Self-Service application."
+  },
+  {
+   "ts": "2026-10-31 00:18:45",
+   "user": "s.hall",
+   "action": "LOGIN",
+   "detail": "User s.hall accessed the system for the first time today."
+  },
+  {
+   "ts": "2026-10-31 00:25:01",
+   "user": "a.nasser",
+   "action": "CREATE",
+   "detail": "A new employee record was successfully created in the system."
+  },
+  {
+   "ts": "2026-10-31 01:05:12",
+   "user": "f.carter",
+   "action": "UPDATE",
+   "detail": "Employee details for employee ID 101 were updated."
+  },
+  {
+   "ts": "2026-10-31 01:33:55",
+   "user": "j.brown",
+   "action": "LOGIN",
+   "detail": "j.brown logged in to check their current leave balance."
+  },
+  {
+   "ts": "2026-10-31 02:10:05",
+   "user": "m.nelson",
+   "action": "EXPORT",
+   "detail": "A report of all active employees was exported."
+  },
+  {
+   "ts": "2026-10-31 03:40:22",
+   "user": "g.allen",
+   "action": "LOGOUT",
+   "detail": "g.allen has logged out of the HR Self-Service system."
+  },
+  {
+   "ts": "2026-11-01 00:05:10",
+   "user": "a.haddad",
+   "action": "LOGIN",
+   "detail": "a.haddad logged in to view pending leave requests."
+  },
+  {
+   "ts": "2026-11-01 00:35:40",
+   "user": "s.hall",
+   "action": "UPDATE",
+   "detail": "Leave request ID 55 was updated to approved status."
+  },
+  {
+   "ts": "2026-11-01 01:15:00",
+   "user": "f.brown",
+   "action": "LOGIN",
+   "detail": "f.brown accessed the system to view their personal leave history."
+  },
+  {
+   "ts": "2026-11-01 02:00:15",
+   "user": "a.nasser",
+   "action": "DELETE",
+   "detail": "An old employee record was permanently deleted from the database."
+  },
+  {
+   "ts": "2026-11-01 03:30:00",
+   "user": "j.brown",
+   "action": "PASSWORD_RESET",
+   "detail": "j.brown requested a password reset for their account."
+  },
+  {
+   "ts": "2026-11-02 00:01:00",
+   "user": "f.carter",
+   "action": "LOGIN",
+   "detail": "f.carter logged in to check the status of their recent leave request."
+  },
+  {
+   "ts": "2026-11-02 01:55:20",
+   "user": "m.nelson",
+   "action": "CREATE",
+   "detail": "A new leave request for an upcoming vacation was created."
+  },
+  {
+   "ts": "2026-11-02 02:45:00",
+   "user": "g.allen",
+   "action": "LOGOUT",
+   "detail": "g.allen concluded their session and logged out."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 09:15:23",
+   "user": "g.allen",
+   "action": "UPDATE",
+   "detail": "Updated employee John Doe's address."
+  },
+  {
+   "ts": "2026-10-31 10:42:11",
+   "user": "s.hall",
+   "action": "CREATE",
+   "detail": "Created new leave request for Jane Smith."
+  },
+  {
+   "ts": "2026-10-31 11:30:47",
+   "user": "a.nasser",
+   "action": "EXPORT",
+   "detail": "Exported leave requests for Q3."
+  },
+  {
+   "ts": "2026-10-31 12:01:52",
+   "user": "a.haddad",
+   "action": "DELETE",
+   "detail": "Deleted old employee record."
+  },
+  {
+   "ts": "2026-10-31 13:22:10",
+   "user": "j.brown",
+   "action": "PASSWORD_RESET",
+   "detail": "Initiated password reset for employee account."
+  },
+  {
+   "ts": "2026-10-31 14:33:29",
+   "user": "f.carter",
+   "action": "UPDATE",
+   "detail": "Updated salary details for Alice Brown."
+  },
+  {
+   "ts": "2026-10-31 15:04:45",
+   "user": "f.brown",
+   "action": "LOGOUT",
+   "detail": "Logged out from HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 16:15:22",
+   "user": "m.nelson",
+   "action": "CREATE",
+   "detail": "Created new employee record for Tom Clark."
+  },
+  {
+   "ts": "2026-10-31 17:45:38",
+   "user": "m.nelson",
+   "action": "EXPORT",
+   "detail": "Exported leave requests for Tom Clark."
+  },
+  {
+   "ts": "2026-10-31 18:30:50",
+   "user": "j.brown",
+   "action": "LOGOUT",
+   "detail": "Logged out from HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 19:42:17",
+   "user": "f.carter",
+   "action": "DELETE",
+   "detail": "Deleted employee record for Bob White."
+  },
+  {
+   "ts": "2026-10-31 20:12:33",
+   "user": "a.nasser",
+   "action": "UPDATE",
+   "detail": "Updated leave balance for employee account."
+  },
+  {
+   "ts": "2026-10-31 21:23:11",
+   "user": "a.haddad",
+   "action": "CREATE",
+   "detail": "Created new employee record for Emily Davis."
+  }
+ ]
+}

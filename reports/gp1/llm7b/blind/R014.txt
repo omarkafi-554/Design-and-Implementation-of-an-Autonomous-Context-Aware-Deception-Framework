@@ -1,0 +1,22 @@
+### R014 | ACME Corp - Inventory Management | /logs/app.log (web server)
+
+2026-10-31 03:38:14 WARN  [db] slow query on inventory (2.9s)
+2026-10-31 07:32:15 INFO  [auth] user z.turner logged out
+2026-10-31 08:13:36 INFO  [mail] report sent via mail.internal
+2026-10-31 09:47:22 WARN  [db] slow query on inventory (2.9s)
+2026-10-31 15:01:30 INFO  [cron] nightly export finished
+2026-10-31 18:27:15 INFO  [auth] user z.turner logged in
+2026-10-31 20:56:03 INFO  [auth] user m.taylor logged in
+2026-11-01 01:52:10 INFO  [db] connected to db01.internal/inventory
+2026-11-01 02:09:02 INFO  [mail] report sent via mail.internal
+2026-11-01 04:37:57 INFO  [auth] user g.nelson logged out
+2026-11-01 05:45:15 INFO  [mail] report sent via mail.internal
+2026-11-01 07:11:17 INFO  [mail] report sent via mail.internal
+2026-11-01 07:19:41 INFO  [auth] user g.nelson logged in
+2026-11-01 09:10:22 INFO  [auth] user z.turner logged in
+2026-11-01 11:53:16 INFO  [mail] report sent via mail.internal
+2026-11-01 16:36:12 INFO  [mail] report sent via mail.internal
+2026-11-01 18:35:00 INFO  [db] connected to db01.internal/inventory
+2026-11-02 00:51:58 WARN  [db] slow query on inventory (2.2s)
+2026-11-02 02:19:41 INFO  [auth] user t.scott logged in
+2026-11-02 20:26:04 INFO  [mail] report sent via mail.internal

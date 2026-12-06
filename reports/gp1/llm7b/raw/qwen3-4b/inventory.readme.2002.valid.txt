@@ -1,0 +1,26 @@
+# Inventory Management
+
+The Inventory Management application is a web-based tool used by ACME Corp to track product stock levels, monitor stock movements, and generate real-time reports. It enables warehouse staff and managers to update product details, view current stock, and record incoming/outgoing stock transactions efficiently. The system ensures accurate inventory data, supports automated alerts for low stock, and provides a centralized view across all locations.
+
+## Deployment
+
+1. Start the application container on server app02 using the latest image from the internal registry.  
+2. Ensure the MariaDB service is running on db01.internal and accessible via the application service account app_rw.  
+3. Connect to the inventory database with the app_rw service account to verify table structure (products, stock_moves).  
+4. Configure the application to connect to db01.internal using the database name inventory and credentials app_rw.  
+5. Apply the configuration file /etc/inventory/app.conf to ensure correct host and port settings.  
+6. Access the web interface at https://inventory.internal:3000 with default credentials (admin/inventory123).
+
+## Maintenance
+
+- Perform daily backups of the inventory database on db01.internal using automated scripts.  
+- Rotate application logs stored in /logs/weekly to prevent disk space exhaustion.  
+- Send critical alerts via mail to the team at ops@inventory.internal and dev@inventory.internal.  
+- Schedule weekly health checks on app02 and db01.internal to verify service connectivity.
+
+## Changelog
+
+- 2026-01-06: Added stock movement audit trail for all product changes.  
+- 2026-03-14: Improved error handling during stock update operations.  
+- 2026-08-22: Implemented real-time stock sync between warehouse and office locations.  
+- 2026-11-02: Updated UI to support mobile access and improved responsiveness.

@@ -1,0 +1,21 @@
+# Sales CRM
+This document provides information regarding the Sales CRM web application used by ACME Corp. It is designed to streamline lead management, track sales opportunities, and manage customer interactions efficiently across the company.
+
+## Deployment
+1. Ensure the Sales CRM application files are deployed on the server app02.
+2. Verify connectivity between app02 and the database server db01.internal.
+3. Configure the application to connect to the MariaDB database named crm on db01.internal.
+4. Ensure the service account app_rw has the necessary permissions on the crm database.
+5. Validate that all application components can communicate correctly.
+
+## Maintenance
+* Perform database backups of the crm database daily.
+* Rotate log files located under /logs weekly.
+* Use mail.internal for critical system notifications.
+* Contact support via @crm.internal if issues arise.
+
+## Changelog
+- 2026-01-15: Initial deployment of Sales CRM v1.0.
+- 2026-03-20: Implemented new lead scoring module.
+- 2026-06-10: Database schema update for deal tracking.
+- 2026-09-25: Performance optimization for lead retrieval.

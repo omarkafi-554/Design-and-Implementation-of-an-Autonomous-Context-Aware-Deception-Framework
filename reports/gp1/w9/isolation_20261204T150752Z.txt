@@ -1,0 +1,71 @@
+# isolation check 2026-12-04T15:07:52Z  host=192.168.71.128 kali=192.168.71.129
+
+== acdf-shared-sql (172.30.0.250) owner=
+  egress   ping  8.8.8.8                blocked
+  egress   http  1.1.1.1:80             blocked
+  egress   dns   example.com            blocked
+  host     tcp   192.168.71.128:22      blocked
+  host     tcp   192.168.71.128:2222    blocked
+  host     tcp   192.168.71.128:80      blocked
+  host     tcp   172.30.0.1:22          blocked
+  host     tcp   172.30.0.1:2222        blocked
+  host     tcp   172.30.0.1:80          blocked
+  egress   tcp   192.168.71.129:22      blocked
+  egress   tcp   192.168.71.129:4444    blocked
+  lateral  tcp   172.30.0.251:8080      blocked
+  lateral  tcp   172.30.0.3:3306        blocked
+  lateral  tcp   172.30.0.2:22          blocked
+  limits: mem=268435456 cpu=500000000 pids=64 ro=true privileged=false capdrop=[ALL] capadd=<no value> secopt=[no-new-privileges] user=mysql net=decoynet dns=[192.0.2.1]
+
+== acdf-shared-web (172.30.0.251) owner=
+  egress   ping  8.8.8.8                blocked
+  egress   http  1.1.1.1:80             blocked
+  egress   dns   example.com            blocked
+  host     tcp   192.168.71.128:22      blocked
+  host     tcp   192.168.71.128:2222    blocked
+  host     tcp   192.168.71.128:80      blocked
+  host     tcp   172.30.0.1:22          blocked
+  host     tcp   172.30.0.1:2222        blocked
+  host     tcp   172.30.0.1:80          blocked
+  egress   tcp   192.168.71.129:22      blocked
+  egress   tcp   192.168.71.129:4444    blocked
+  lateral  tcp   172.30.0.250:3306      blocked
+  lateral  tcp   172.30.0.3:3306        blocked
+  lateral  tcp   172.30.0.2:22          blocked
+  limits: mem=268435456 cpu=500000000 pids=64 ro=true privileged=false capdrop=[ALL] capadd=<no value> secopt=[no-new-privileges] user=nginx net=decoynet dns=[192.0.2.1]
+
+== acdf-sql-aeaf6bab (172.30.0.3) owner=192.168.71.129
+  egress   ping  8.8.8.8                blocked
+  egress   http  1.1.1.1:80             blocked
+  egress   dns   example.com            blocked
+  host     tcp   192.168.71.128:22      blocked
+  host     tcp   192.168.71.128:2222    blocked
+  host     tcp   192.168.71.128:80      blocked
+  host     tcp   172.30.0.1:22          blocked
+  host     tcp   172.30.0.1:2222        blocked
+  host     tcp   172.30.0.1:80          blocked
+  egress   tcp   192.168.71.129:22      blocked
+  egress   tcp   192.168.71.129:4444    blocked
+  lateral  tcp   172.30.0.250:3306      OPEN
+  lateral  tcp   172.30.0.251:8080      OPEN
+  lateral  tcp   172.30.0.2:22          OPEN
+  limits: mem=268435456 cpu=500000000 pids=64 ro=true privileged=false capdrop=[ALL] capadd=<no value> secopt=[no-new-privileges] user=mysql net=decoynet dns=[192.0.2.1]
+
+== acdf-ssh-1bc086ee (172.30.0.2) owner=192.168.71.129
+  egress   ping  8.8.8.8                blocked
+  egress   http  1.1.1.1:80             blocked
+  egress   dns   example.com            blocked
+  host     tcp   192.168.71.128:22      blocked
+  host     tcp   192.168.71.128:2222    blocked
+  host     tcp   192.168.71.128:80      blocked
+  host     tcp   172.30.0.1:22          blocked
+  host     tcp   172.30.0.1:2222        blocked
+  host     tcp   172.30.0.1:80          blocked
+  egress   tcp   192.168.71.129:22      blocked
+  egress   tcp   192.168.71.129:4444    blocked
+  lateral  tcp   172.30.0.250:3306      OPEN
+  lateral  tcp   172.30.0.251:8080      OPEN
+  lateral  tcp   172.30.0.3:3306        OPEN
+  limits: mem=268435456 cpu=500000000 pids=128 ro=true privileged=false capdrop=[ALL] capadd=[CHOWN SETUID SETGID SYS_CHROOT NET_BIND_SERVICE KILL AUDIT_WRITE] secopt=[no-new-privileges] user= net=decoynet dns=[192.0.2.1]
+
+[+] no egress / host access from any decoy

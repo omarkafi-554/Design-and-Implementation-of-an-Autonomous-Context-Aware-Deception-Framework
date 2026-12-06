@@ -1,0 +1,80 @@
+{
+ "rule": {
+  "min_validity": 0.8,
+  "max_rss_mib": 5120,
+  "tie": 0.25
+ },
+ "models": {
+  "gemma4-e2b": {
+   "eligible": false,
+   "why": [
+    "validity 0.6 < 0.8"
+   ],
+   "validity": 0.6,
+   "validity_by_artifact": {
+    "readme": 8,
+    "applog": 0,
+    "audit": 10
+   },
+   "peak_rss_mib": 4574.4,
+   "load_s": 7.4,
+   "median_s": 68.3,
+   "median_tok_s": 10.59,
+   "secondary_validity_word_fix": 0.667,
+   "secondary_by_artifact": {
+    "readme": 10,
+    "applog": 0,
+    "audit": 10
+   }
+  },
+  "phi4-mini": {
+   "eligible": false,
+   "why": [
+    "validity 0.533 < 0.8"
+   ],
+   "validity": 0.533,
+   "validity_by_artifact": {
+    "readme": 6,
+    "applog": 3,
+    "audit": 7
+   },
+   "peak_rss_mib": 4416.7,
+   "load_s": 2.4,
+   "median_s": 114.9,
+   "median_tok_s": 6.88,
+   "secondary_validity_word_fix": 0.6,
+   "secondary_by_artifact": {
+    "readme": 8,
+    "applog": 3,
+    "audit": 7
+   }
+  },
+  "qwen3-4b": {
+   "eligible": false,
+   "why": [
+    "validity 0.5 < 0.8"
+   ],
+   "validity": 0.5,
+   "validity_by_artifact": {
+    "readme": 8,
+    "applog": 0,
+    "audit": 7
+   },
+   "peak_rss_mib": 4901.1,
+   "load_s": 5.4,
+   "median_s": 103.5,
+   "median_tok_s": 6.48,
+   "secondary_validity_word_fix": 0.567,
+   "secondary_by_artifact": {
+    "readme": 9,
+    "applog": 0,
+    "audit": 8
+   }
+  }
+ },
+ "eligible": [],
+ "ships": "TEMPLATE",
+ "blind_rating": "not run: no eligible model (rule step 2 ranks eligible models only)",
+ "deviation": "VALID() matched 'persona' inside 'personal'; secondary validity re-checks the saved raw outputs with a whole-word match. The decision uses the frozen VALID() only.",
+ "date_utc": "2026-11-02T01:08:22Z"
+}

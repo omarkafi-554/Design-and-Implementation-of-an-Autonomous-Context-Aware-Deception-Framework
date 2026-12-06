@@ -1,0 +1,20 @@
+# Inventory Management
+This application is the central system for tracking all product inventory, managing stock levels, recording incoming and outgoing movements, and providing real-time visibility into ACME Corp.'s stock across all locations.
+
+## Deployment
+1. Ensure the application code is deployed successfully to the app02 server.
+2. Verify connectivity between app02 and db01.internal for database access.
+3. Confirm the service account app_rw has the necessary permissions on the inventory database.
+4. Initialize the database structure on db01.internal using the inventory schema.
+5. Start the Inventory Management service on app02.
+
+## Maintenance
+* Perform a full database backup of the inventory database nightly.
+* Rotate log files located in /logs directory weekly.
+* Critical system alerts and error reports are sent via email to @inventory.internal.
+
+## Changelog
+- 2026-01-10: Initial deployment of the inventory tracking module.
+- 2026-03-15: Implemented stock move logging functionality in stock_moves table.
+- 2026-06-22: Optimization of product search queries for faster retrieval.
+- 2026-10-30: Security patch applied to database connection protocols.

@@ -1,0 +1,20 @@
+# Billing Portal
+This document provides information regarding the Billing Portal, the internal web application used by ACME Corp. for managing customer billing, payment processing, and account reconciliation.
+
+## Deployment
+1. Ensure the application files are correctly deployed on the server app02.
+2. Verify network connectivity between app02 and db01.internal.
+3. The application connects to the MariaDB database named billing on db01.internal.
+4. Database access is managed via the service account app_rw.
+5. Ensure the application can communicate with the mail service at mail.internal for notifications.
+
+## Maintenance
+* Perform daily backups of the application data and database.
+* Rotate log files located in the /logs directory weekly.
+* System alerts and critical error notifications are sent via mail.internal to @billing.internal.
+
+## Changelog
+- 2026-01-06: Initial deployment of the Billing Portal v1.0.
+- 2026-03-15: Implemented enhanced payment reconciliation module.
+- 2026-07-22: Security patch applied to database connection routines.
+- 2026-10-30: Updated reporting features for monthly billing summaries.

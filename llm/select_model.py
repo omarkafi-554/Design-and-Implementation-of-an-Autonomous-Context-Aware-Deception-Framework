@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+"""select_model.py - apply the frozen rule (llm/SELECTION_RULE.md) to the comparison and the blind
+ratings (GP1 Week 7). Pure Python + optional scipy (Wilcoxon). Writes reports/gp1/llm/selection.json
+and selection.md.   Run:  python3 llm/select_model.py   (ratings_<rater>.csv must be filled)"""
 import csv
 import glob
 import json
@@ -8,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import honeyfiles as H
+import honeyfiles as H  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(HERE), "reports", "gp1", "llm")
 RULE = {"min_validity": 0.80, "max_rss_mib": 5 * 1024, "tie": 0.25}
@@ -16,6 +19,7 @@ DIMS = ("realism", "consistency", "enticement")
 
 
 def krippendorff_ordinal(units, cats=(1, 2, 3, 4, 5)):
+    """alpha for ordinal data; units = list of lists of the values given to one item."""
     from itertools import permutations
     o = {(c, k): 0.0 for c in cats for k in cats}
     for vals in units:
@@ -83,7 +87,7 @@ def main():
     if len(raters) < 2:
         sys.exit("[-] at least two filled ratings_<rater>.csv files are needed")
     codes = [c for c in key if not key[c].get("missing")]
-    per_item = {}
+    per_item = {}                               # code -> mean of the raters, per dimension
     for c in codes:
         per_item[c] = {d: st.mean([raters[r][c][d] for r in raters if c in raters[r] and d in raters[r][c]])
                        for d in DIMS if any(c in raters[r] for r in raters)}
@@ -137,7 +141,7 @@ def main():
             from scipy.stats import wilcoxon
             res = wilcoxon([a for a, _ in x], [b for _, b in x])
             wil = {"n": len(x), "statistic": float(res.statistic), "p": round(float(res.pvalue), 4)}
-        except Exception as e:
+        except Exception as e:                  # scipy missing or all differences zero
             wil = {"n": len(x), "error": str(e)[:80]}
     decision = {"rule": RULE, "models": table, "ratings": summary, "agreement": agree, "selected": choice,
                 "template_realism": tpl, "selected_beats_template": beats, "wilcoxon_vs_template": wil,

@@ -1,0 +1,18 @@
+[Unit]
+Description=ACDF always-on shared decoys (sql, web)
+Requires=docker.service
+After=docker.service acdf-net.service
+Wants=acdf-net.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=omar
+Group=docker
+WorkingDirectory=/home/omar/deception-framework
+ExecStart=/home/omar/deception-framework/.venv/bin/python orchestrator/decoy_manager.py shared up
+ExecStop=/home/omar/deception-framework/.venv/bin/python orchestrator/decoy_manager.py shared down
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

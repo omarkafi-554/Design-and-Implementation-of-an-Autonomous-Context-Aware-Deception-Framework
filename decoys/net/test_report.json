@@ -1,0 +1,56 @@
+{
+ "checks": [
+  {
+   "check": "1 decoynet 172.30.0.0/24, br-acdf, no masquerade",
+   "ok": true,
+   "detail": "{'com.docker.network.bridge.enable_ip_masquerade': 'false', 'com.docker.network.bridge.name': 'br-acdf'}"
+  },
+  {
+   "check": "2 decoy -> decoy in the subnet is open",
+   "ok": true,
+   "detail": "('open', 0.06646270400000276)"
+  },
+  {
+   "check": "3 decoy -> container outside decoynet is dropped",
+   "ok": true,
+   "detail": "172.17.0.2:8080 dropped 3.1s"
+  },
+  {
+   "check": "4 decoy -> host via gateway is dropped",
+   "ok": true,
+   "detail": "172.30.0.1:2222 dropped 3.1s"
+  },
+  {
+   "check": "5 decoy -> host LAN address is dropped",
+   "ok": true,
+   "detail": "192.168.71.128:22 dropped 3.0s"
+  },
+  {
+   "check": "6 decoy -> Kali is dropped",
+   "ok": true,
+   "detail": "192.168.71.129:22 dropped 3.1s"
+  },
+  {
+   "check": "7 decoy -> internet is dropped",
+   "ok": true,
+   "detail": "1.1.1.1:443 dropped 3.1s"
+  },
+  {
+   "check": "8 DNS for an outside name fails",
+   "ok": true,
+   "detail": "rc=1 5.1s .11\nAddress:\t127.0.0.11:53\n\n;; connection timed out; no servers could be reached"
+  },
+  {
+   "check": "8b name of another decoy resolves",
+   "ok": true,
+   "detail": "172.30.0.2        acdf-test-target  acdf-test-target"
+  },
+  {
+   "check": "9 host -> decoy (inbound) is open",
+   "ok": true,
+   "detail": "200"
+  }
+ ],
+ "passed": 10,
+ "failed": 0
+}

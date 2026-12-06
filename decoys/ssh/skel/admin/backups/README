@@ -1,0 +1,1 @@
+customers dump placeholder - restore with: gunzip -c customers_2026-10-01.sql.gz | mysql customers

@@ -1,0 +1,25 @@
+2026-10-31 08:15:23 INFO  [auth] User g.allen successfully logged in from 10.20.1.10
+2026-10-31 08:16:01 INFO  [api] GET /api/employee/profile returned 200 for user g.allen
+2026-10-31 08:17:35 WARN  [db] Slow query detected in hr database: 12.3 seconds
+2026-10-31 08:18:05 INFO  [auth] User s.hall successfully logged in from 10.20.2.20
+2026-10-31 08:19:12 INFO  [docs] Document '2026-annual-leave-policy.pdf' downloaded by s.hall
+2026-10-31 08:20:44 ERROR [mail] Failed to send email to s.hall: connection timeout to mail.internal
+2026-10-31 08:21:03 INFO  [auth] User a.nasser successfully logged in from 10.20.3.30
+2026-10-31 08:22:15 INFO  [payroll] Payroll data fetched for a.nasser from db01.internal
+2026-10-31 08:23:30 INFO  [auth] User a.haddad successfully logged in from 10.20.4.40
+2026-10-31 08:24:48 WARN  [db] Database connection to hr on db01.internal failed twice in 10 seconds
+2026-10-31 08:25:10 INFO  [leave] Leave request submitted by a.haddad for 2026-11-05 to 2026-11-10
+2026-10-31 08:26:22 INFO  [auth] User j.brown successfully logged in from 10.20.5.50
+2026-10-31 08:27:30 INFO  [export] Export of employee data initiated for j.brown
+2026-10-31 08:28:45 ERROR [mail] Email to j.brown failed: mail.internal rejected due to header issue
+2026-10-31 08:29:01 INFO  [auth] User f.carter successfully logged in from 10.20.6.60
+2026-10-31 08:30:15 INFO  [api] POST /api/leave/submit processed by f.carter
+2026-10-31 08:31:20 INFO  [cron] Daily leave report job executed at 08:30
+2026-10-31 08:32:35 INFO  [auth] User f.brown successfully logged in from 10.20.7.70
+2026-10-31 08:33:40 INFO  [docs] Document 'employee-terms-v2.pdf' accessed by f.brown
+2026-10-31 08:34:55 INFO  [auth] User m.nelson successfully logged in from 10.20.8.80
+2026-10-31 08:36:00 INFO  [leave] Leave request approved for m.nelson: 2026-11-01 to 2026-11-03
+2026-10-31 08:37:10 INFO  [auth] User g.allen logged out from 10.20.1.10
+2026-10-31 08:37:20 INFO  [auth] User s.hall logged out from 10.20.2.20
+2026-10-31 08:37:30 INFO  [auth] User a.nasser logged out from 10.20.3.30
+2026-10-31 08:37:40 INFO  [auth] User a.haddad logged out from 10.20.4.40

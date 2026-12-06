@@ -1,0 +1,154 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 08:15:23",
+   "user": "n.saleh",
+   "action": "LOGIN",
+   "detail": "Started working on the leads."
+  },
+  {
+   "ts": "2026-10-30 08:45:10",
+   "user": "n.saleh",
+   "action": "UPDATE",
+   "detail": "Updated lead status to 'Qualified'."
+  },
+  {
+   "ts": "2026-10-30 09:00:00",
+   "user": "n.saleh",
+   "action": "EXPORT",
+   "detail": "Exported lead data to CSV."
+  },
+  {
+   "ts": "2026-10-30 09:30:45",
+   "user": "n.saleh",
+   "action": "CREATE",
+   "detail": "Created new deal entry."
+  },
+  {
+   "ts": "2026-10-30 10:00:00",
+   "user": "s.wright",
+   "action": "LOGIN",
+   "detail": "Started reviewing leads."
+  },
+  {
+   "ts": "2026-10-30 10:30:20",
+   "user": "s.wright",
+   "action": "DELETE",
+   "detail": "Deleted a redundant lead entry."
+  },
+  {
+   "ts": "2026-10-30 11:00:00",
+   "user": "s.wright",
+   "action": "UPDATE",
+   "detail": "Updated deal status to 'Negotiating'."
+  },
+  {
+   "ts": "2026-10-30 11:30:00",
+   "user": "o.khoury",
+   "action": "LOGIN",
+   "detail": "Started working on deals."
+  },
+  {
+   "ts": "2026-10-30 12:00:00",
+   "user": "o.khoury",
+   "action": "CREATE",
+   "detail": "Created new customer entry."
+  },
+  {
+   "ts": "2026-10-30 12:30:00",
+   "user": "o.khoury",
+   "action": "UPDATE",
+   "detail": "Updated contact info for existing customer."
+  },
+  {
+   "ts": "2026-10-30 13:00:00",
+   "user": "j.haddad",
+   "action": "LOGIN",
+   "detail": "Checked lead follow-ups."
+  },
+  {
+   "ts": "2026-10-30 13:30:00",
+   "user": "j.haddad",
+   "action": "EXPORT",
+   "detail": "Exported deal details to PDF."
+  },
+  {
+   "ts": "2026-10-30 14:00:00",
+   "user": "j.haddad",
+   "action": "LOGOUT",
+   "detail": "Ended session."
+  },
+  {
+   "ts": "2026-10-30 14:30:00",
+   "user": "a.green",
+   "action": "LOGIN",
+   "detail": "Started reviewing deals."
+  },
+  {
+   "ts": "2026-10-30 15:00:00",
+   "user": "a.green",
+   "action": "UPDATE",
+   "detail": "Updated deal status to 'Closed Won'."
+  },
+  {
+   "ts": "2026-10-30 15:30:00",
+   "user": "a.green",
+   "action": "LOGOUT",
+   "detail": "Ended session."
+  },
+  {
+   "ts": "2026-10-30 16:00:00",
+   "user": "m.khoury",
+   "action": "LOGIN",
+   "detail": "Started working on customer interactions."
+  },
+  {
+   "ts": "2026-10-30 16:30:00",
+   "user": "m.khoury",
+   "action": "DELETE",
+   "detail": "Deleted an outdated customer record."
+  },
+  {
+   "ts": "2026-10-30 17:00:00",
+   "user": "m.khoury",
+   "action": "LOGOUT",
+   "detail": "Ended session."
+  },
+  {
+   "ts": "2026-10-30 17:30:00",
+   "user": "j.mansour",
+   "action": "LOGIN",
+   "detail": "Started updating lead details."
+  },
+  {
+   "ts": "2026-10-30 18:00:00",
+   "user": "j.mansour",
+   "action": "EXPORT",
+   "detail": "Exported deal report to Excel."
+  },
+  {
+   "ts": "2026-10-30 18:30:00",
+   "user": "j.mansour",
+   "action": "LOGOUT",
+   "detail": "Ended session."
+  },
+  {
+   "ts": "2026-10-30 19:00:00",
+   "user": "r.scott",
+   "action": "LOGIN",
+   "detail": "Started processing new deals."
+  },
+  {
+   "ts": "2026-10-30 19:30:00",
+   "user": "r.scott",
+   "action": "UPDATE",
+   "detail": "Updated deal status to 'Under Review'."
+  },
+  {
+   "ts": "2026-10-30 20:00:00",
+   "user": "r.scott",
+   "action": "LOGOUT",
+   "detail": "Ended session."
+  }
+ ]
+}

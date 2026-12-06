@@ -1,0 +1,106 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 14:23:11",
+   "user": "n.saleh",
+   "action": "UPDATE",
+   "detail": "Modified deal ID 456 with new status to 'negotiation'"
+  },
+  {
+   "ts": "2026-10-31 15:45:08",
+   "user": "s.wright",
+   "action": "CREATE",
+   "detail": "Created new lead with ID 987 for client in Berlin"
+  },
+  {
+   "ts": "2026-10-31 16:12:33",
+   "user": "o.khoury",
+   "action": "LOGOUT",
+   "detail": "Logged out from lead management interface"
+  },
+  {
+   "ts": "2026-10-31 17:01:44",
+   "user": "j.haddad",
+   "action": "EXPORT",
+   "detail": "Exported deals data for Q4 2026 to CSV file"
+  },
+  {
+   "ts": "2026-10-31 18:30:22",
+   "user": "j.mansour",
+   "action": "DELETE",
+   "detail": "Deleted lead ID 123 due to invalid contact information"
+  },
+  {
+   "ts": "2026-10-31 19:15:05",
+   "user": "a.green",
+   "action": "UPDATE",
+   "detail": "Updated lead ID 555 with new phone number and email"
+  },
+  {
+   "ts": "2026-10-31 20:05:10",
+   "user": "m.khoury",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for user m.khoury"
+  },
+  {
+   "ts": "2026-10-31 21:40:33",
+   "user": "r.scott",
+   "action": "CREATE",
+   "detail": "Created new deal ID 789 for software subscription"
+  },
+  {
+   "ts": "2026-11-01 08:12:01",
+   "user": "n.saleh",
+   "action": "LOGIN",
+   "detail": "User n.saleh logged in to Sales CRM"
+  },
+  {
+   "ts": "2026-11-01 09:03:45",
+   "user": "s.wright",
+   "action": "UPDATE",
+   "detail": "Updated deal ID 321 to 'closed won' status"
+  },
+  {
+   "ts": "2026-11-01 10:20:18",
+   "user": "o.khoury",
+   "action": "LOGOUT",
+   "detail": "User o.khoury logged out from CRM system"
+  },
+  {
+   "ts": "2026-11-01 11:35:07",
+   "user": "j.haddad",
+   "action": "EXPORT",
+   "detail": "Exported lead list for regional sales team"
+  },
+  {
+   "ts": "2026-11-01 14:55:22",
+   "user": "j.mansour",
+   "action": "CREATE",
+   "detail": "Created lead ID 444 for new enterprise client"
+  },
+  {
+   "ts": "2026-11-01 16:10:44",
+   "user": "a.green",
+   "action": "UPDATE",
+   "detail": "Modified deal ID 888 with updated target revenue"
+  },
+  {
+   "ts": "2026-11-01 18:00:11",
+   "user": "m.khoury",
+   "action": "LOGIN",
+   "detail": "User m.khoury logged in to Sales CRM"
+  },
+  {
+   "ts": "2026-11-02 22:15:30",
+   "user": "r.scott",
+   "action": "DELETE",
+   "detail": "Deleted expired lead ID 222 from database"
+  },
+  {
+   "ts": "2026-11-02 23:55:00",
+   "user": "n.saleh",
+   "action": "LOGOUT",
+   "detail": "User n.saleh logged out from Sales CRM"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# HR Self-Service
+The HR Self-Service application allows employees to access and manage their HR-related information, such as personal details, payroll, leave requests, and other HR services, directly through the company's intranet.
+
+## Deployment
+1. Connect app02 to the MariaDB database "hr" hosted on db01.internal using the service account "app_rw".
+2. Install the necessary software dependencies on app02.
+3. Configure the MariaDB database "hr" with the required tables: employees and leave_requests.
+4. Deploy the HR Self-Service application on app02.
+5. Set up access permissions for employees using the service account "app_rw".
+6. Test the application to ensure it functions correctly.
+
+## Maintenance
+- Perform regular backups of the MariaDB database "hr" on db01.internal.
+- Configure log rotation under /logs on app02.
+- Set up mail alerts via mail.internal for critical HR events.
+
+## Changelog
+- 2026-05-10: Initial deployment of HR Self-Service application on app02.
+- 2026-08-15: Added new table "leave_requests" to the MariaDB database "hr".
+- 2026-09-30: Enabled access permissions for employees using the service account "app_rw".
+- 2026-11-01: Implemented log rotation under /logs on app02.

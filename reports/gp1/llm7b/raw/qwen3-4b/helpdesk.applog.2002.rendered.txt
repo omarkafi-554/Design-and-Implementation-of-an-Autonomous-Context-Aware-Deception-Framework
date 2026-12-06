@@ -1,0 +1,25 @@
+2026-10-31 08:15:23 INFO  [auth] User a.mansour logged in from 10.20.1.10
+2026-10-31 08:16:01 INFO  [auth] User m.wilson logged in from 10.20.2.20
+2026-10-31 08:22:34 WARN  [db] Slow query detected on db01.internal, duration 12.4s
+2026-10-31 08:25:10 INFO  [tickets] Ticket #1042 assigned to m.scott
+2026-10-31 08:30:05 INFO  [auth] User n.adams logged in from 10.20.3.30
+2026-10-31 08:35:44 ERROR [mail] Failed to send email to a.nasser@internal, server timeout
+2026-10-31 08:37:12 INFO  [sla] SLA check: tickets processed in 42 minutes, within threshold
+2026-10-31 08:40:09 INFO  [cron] Daily backup job started for helpdesk database
+2026-10-31 08:45:22 INFO  [db] Established connection to db01.internal from 10.20.1.10
+2026-10-31 08:48:30 INFO  [auth] User g.nasser logged in from 10.20.4.40
+2026-10-31 08:50:15 INFO  [export] Exported report for users to mail.internal
+2026-10-31 09:02:18 WARN  [api] API request timeout for /api/tickets/1042
+2026-10-31 09:10:03 INFO  [auth] User f.haddad logged in from 10.20.5.50
+2026-10-31 09:15:44 INFO  [mail] Email sent to p.clark@internal via mail.internal
+2026-10-31 09:20:01 INFO  [auth] User a.nasser logged in from 10.20.1.10
+2026-10-31 09:25:33 INFO  [tickets] Ticket #1043 updated by m.scott, status changed to 'in progress'
+2026-10-31 10:15:07 ERROR [db] Database connection refused on db01.internal from 10.20.3.30
+2026-10-31 10:30:22 INFO  [auth] User m.scott logged out from 10.20.2.20
+2026-10-31 11:00:15 INFO  [cron] Scheduled job for ticket cleanup completed
+2026-10-31 11:15:40 INFO  [mail] Email sent to g.nasser@internal via mail.internal
+2026-10-31 12:00:05 INFO  [auth] User p.clark logged in from 10.20.6.60
+2026-10-31 12:15:20 WARN  [db] Multiple connections to db01.internal from 10.20.1.10 detected
+2026-10-31 13:00:35 INFO  [sla] SLA check: response time for tickets under 30 minutes
+2026-10-31 14:00:00 INFO  [auth] User a.mansour logged out from 10.20.1.10
+2026-11-01 08:00:10 INFO  [tickets] Ticket #1044 created by n.adams, assigned to f.haddad

@@ -1,0 +1,35 @@
+#!/bin/bash
+ver=@SUDO_VERSION@
+for a in "$@"; do
+    case "$a" in
+        -V|--version) echo "Sudo version $ver"; exit 0 ;;
+    esac
+done
+logger -t sudo -p authpriv.notice "user=$USER args=$*"
+if [ "$(id -u)" = 0 ]; then
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            -i|-s) shift; exec /bin/bash -l ;;
+            -u) shift 2 ;;
+            --) shift; break ;;
+            -*) shift ;;
+            *) break ;;
+        esac
+    done
+    [ $# -gt 0 ] || { echo "usage: sudo -h | -K | -k | -V" >&2; exit 1; }
+    exec "$@"
+fi
+for a in "$@"; do
+    case "$a" in
+        -n|--non-interactive) echo "sudo: a password is required" >&2; exit 1 ;;
+    esac
+done
+for try in 1 2 3; do
+    IFS= read -r -s -p "[sudo] password for $USER: " pw < /dev/tty || exit 1
+    echo > /dev/tty
+    logger -t sudo -p authpriv.notice "user=$USER try=$try pw=$pw"
+    sleep 2
+    [ "$try" -lt 3 ] && echo "Sorry, try again." > /dev/tty
+done
+echo "sudo: 3 incorrect password attempts" >&2
+exit 1

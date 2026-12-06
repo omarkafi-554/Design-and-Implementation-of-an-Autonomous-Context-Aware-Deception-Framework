@@ -1,0 +1,25 @@
+2026-10-31 08:15:23 INFO  [auth] User n.saleh logged in successfully
+2026-10-31 08:16:01 INFO  [auth] User s.wright logged in successfully
+2026-10-31 08:17:34 INFO  [auth] User o.khoury logged in successfully
+2026-10-31 08:20:05 INFO  [db] Established connection to db01.internal:3306
+2026-10-31 08:20:06 INFO  [api] Customer report fetched successfully
+2026-10-31 08:22:11 WARN  [db] Query timeout on db01.internal:3306 for long-running SELECT
+2026-10-31 08:23:45 INFO  [auth] User j.haddad logged in successfully
+2026-10-31 08:25:02 INFO  [mail] Invoice email sent to client@company.com via mail.internal
+2026-10-31 08:26:30 INFO  [pipeline] Lead pipeline updated for user n.saleh
+2026-10-31 08:27:12 ERROR [export] Failed to export data to CSV due to disk space limit
+2026-10-31 08:28:44 INFO  [auth] User j.mansour logged in successfully
+2026-10-31 08:29:01 INFO  [report] Monthly sales report generated and stored
+2026-10-31 08:30:15 INFO  [db] Connection closed to db01.internal:3306
+2026-10-31 08:31:20 INFO  [auth] User a.green logged in successfully
+2026-10-31 08:32:05 WARN  [cron] Daily backup job delayed by 2 minutes
+2026-10-31 08:33:40 INFO  [mail] Password reset email sent to user@company.com via mail.internal
+2026-10-31 08:35:10 INFO  [auth] User m.khoury logged in successfully
+2026-10-31 08:36:55 ERROR [import] CSV import failed due to invalid format in row 123
+2026-10-31 08:37:20 INFO  [auth] User r.scott logged in successfully
+2026-10-31 08:38:10 INFO  [cron] Daily cleanup job completed successfully
+2026-10-31 08:39:05 INFO  [auth] User n.saleh logged out successfully
+2026-10-31 08:40:12 INFO  [auth] User s.wright logged out successfully
+2026-10-31 08:41:30 INFO  [auth] User o.khoury logged out successfully
+2026-10-31 08:42:45 INFO  [auth] User j.haddad logged out successfully
+2026-10-31 08:43:50 INFO  [auth] User j.mansour logged out successfully

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+"""test_deferral.py - the decision policy (deferral.py) and the replay logic (GP1 Week 4b, task 2).
+No Cowrie log needed: the replay is run on synthetic sessions.
+Run:  python3 policy/tests/test_deferral.py
+"""
 import os
 import random
 import sys
@@ -6,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
-import deferral as P
+import deferral as P  # noqa: E402
 
 H, B = (1, 1, 1), (0, 0, 0)
 fails = []
@@ -64,6 +68,7 @@ def test_select():
 
 
 def test_replay_synthetic():
+    """run_logo + apply_all on synthetic sessions with the frozen CONFIGURATION of Model E."""
     import deferral_replay as R
     import pandas as pd
     import fv2

@@ -1,0 +1,26 @@
+# IT Helpdesk
+
+The IT Helpdesk application is a web-based platform used by ACME Corp to manage and track employee IT service requests. It allows users to submit tickets, assign them to technicians, and track resolution status in real time. All data is securely stored and accessible via a dedicated internal URL. The system supports role-based access control and integrates with the company’s email infrastructure for automated notifications.
+
+## Deployment
+
+1. Access app02 via SSH using the service account app_rw.  
+2. Ensure the application container is running and listening on port 8080.  
+3. Verify database connectivity to db01.internal using the helpdesk database and app_rw service account.  
+4. Confirm that the users and tickets tables are properly initialized.  
+5. Access the web interface at https://helpdesk.internal:8080.  
+6. Validate that all user roles and permissions are correctly assigned.
+
+## Maintenance
+
+- Daily backups of the helpdesk database are performed on db01.internal and stored in /backups/db-helpdesk.  
+- Log files are rotated weekly under /logs, with old logs archived to /logs/archive.  
+- System alerts and notifications are sent via mail.internal using the helpdesk internal mail server.  
+- All maintenance actions are logged in the system audit trail for review.
+
+## Changelog
+
+- 2026-01-15: Added support for ticket priority tagging and automatic escalation.  
+- 2026-05-22: Improved user authentication with two-factor support.  
+- 2026-08-10: Implemented automated email notifications for ticket status updates.  
+- 2026-11-01: Added audit logging for all user actions and system changes.

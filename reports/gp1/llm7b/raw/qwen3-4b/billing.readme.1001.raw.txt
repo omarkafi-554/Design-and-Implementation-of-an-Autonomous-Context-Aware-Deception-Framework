@@ -1,0 +1,26 @@
+# Billing Portal
+
+The Billing Portal is a web application used by ACME Corp to manage customer accounts and process payments. It allows billing staff to view account details, track payment history, and generate invoices. The system provides real-time access to financial data and ensures secure, centralized handling of all billing operations.
+
+## Deployment
+
+1. Access the server app02 using SSH with the service account app_rw.  
+2. Ensure the application container is running and bound to port 8080.  
+3. Verify database connectivity to db01.internal using the MariaDB service account app_rw.  
+4. Confirm the billing database "billing" contains the accounts and payments tables.  
+5. Validate that the web application can retrieve data from the accounts and payments tables.  
+6. Restart the application service to apply any configuration changes.
+
+## Maintenance
+
+- Daily backups of the billing database are performed on db01.internal and stored in a secure archive.  
+- Log files are rotated automatically every 7 days under the /logs directory.  
+- Critical alerts are sent via mail to support@billing.internal and admin@billing.internal.  
+- The system is monitored every 15 minutes for performance and connectivity issues.
+
+## Changelog
+
+- 2026-01-06: Added support for bulk invoice generation.  
+- 2026-03-14: Fixed issue with payment status sync from the database.  
+- 2026-08-22: Improved error handling during account lookup.  
+- 2026-11-02: Implemented audit logging for all user actions.

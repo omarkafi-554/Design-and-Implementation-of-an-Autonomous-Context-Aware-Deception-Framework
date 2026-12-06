@@ -1,0 +1,114 @@
+### R035 | ACME Corp - HR Self-Service | audit_log table rows (database)
+
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 00:19:29",
+   "user": "a.haddad",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset the password of g.allen"
+  },
+  {
+   "ts": "2026-10-31 02:06:33",
+   "user": "s.hall",
+   "action": "CREATE",
+   "detail": "Created a new record in employees"
+  },
+  {
+   "ts": "2026-10-31 04:13:50",
+   "user": "s.hall",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset the password of m.nelson"
+  },
+  {
+   "ts": "2026-10-31 18:08:14",
+   "user": "m.nelson",
+   "action": "LOGOUT",
+   "detail": "Signed out"
+  },
+  {
+   "ts": "2026-10-31 18:58:04",
+   "user": "m.nelson",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset the password of a.haddad"
+  },
+  {
+   "ts": "2026-11-01 00:52:29",
+   "user": "f.carter",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in employees"
+  },
+  {
+   "ts": "2026-11-01 07:40:14",
+   "user": "a.haddad",
+   "action": "UPDATE",
+   "detail": "Updated record 39 in employees"
+  },
+  {
+   "ts": "2026-11-01 11:12:11",
+   "user": "a.nasser",
+   "action": "CREATE",
+   "detail": "Created a new record in employees"
+  },
+  {
+   "ts": "2026-11-01 11:36:47",
+   "user": "f.carter",
+   "action": "CREATE",
+   "detail": "Created a new record in leave_requests"
+  },
+  {
+   "ts": "2026-11-01 23:39:17",
+   "user": "f.carter",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in leave_requests"
+  },
+  {
+   "ts": "2026-11-02 02:40:25",
+   "user": "f.carter",
+   "action": "LOGOUT",
+   "detail": "Signed out"
+  },
+  {
+   "ts": "2026-11-02 03:50:27",
+   "user": "s.hall",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in employees"
+  },
+  {
+   "ts": "2026-11-02 11:51:58",
+   "user": "a.nasser",
+   "action": "LOGIN",
+   "detail": "Signed in to the administration area"
+  },
+  {
+   "ts": "2026-11-02 12:14:59",
+   "user": "s.hall",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in leave_requests"
+  },
+  {
+   "ts": "2026-11-02 15:44:30",
+   "user": "j.brown",
+   "action": "LOGIN",
+   "detail": "Signed in to the administration area"
+  },
+  {
+   "ts": "2026-11-02 18:48:03",
+   "user": "a.haddad",
+   "action": "LOGOUT",
+   "detail": "Signed out"
+  },
+  {
+   "ts": "2026-11-02 19:14:49",
+   "user": "f.brown",
+   "action": "LOGIN",
+   "detail": "Signed in to the administration area"
+  },
+  {
+   "ts": "2026-11-02 23:10:52",
+   "user": "a.nasser",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset the password of s.hall"
+  }
+ ]
+}

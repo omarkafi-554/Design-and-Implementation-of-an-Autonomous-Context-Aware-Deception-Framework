@@ -1,0 +1,25 @@
+# Billing Portal
+
+The Billing Portal is an internal web application used for managing and processing invoices, tracking payments, and maintaining customer accounts for ACME Corp.
+
+## Deployment
+
+1. Set up the server app02 with the required software stack (e.g., web server, database server).
+2. Install and configure MariaDB on host db01.internal with the "billing" database and tables (accounts, payments).
+3. Set up the web application on app02 and configure it to connect to the MariaDB database on db01.internal using the service account "app_rw".
+4. Configure the web application to use the service account "app_rw" for database access.
+5. Test the connection between app02 and db01.internal to ensure the application can retrieve and store data correctly.
+6. Deploy the web application on app02 and make it accessible to authorized users.
+
+## Maintenance
+
+- Backups: Perform regular backups of the MariaDB database "billing" on host db01.internal.
+- Log rotation: Configure log rotation for the web application logs stored under /logs on app02.
+- Mail: Configure the web application to send notifications via mail.internal for important events (e.g., new payments, overdue invoices).
+
+## Changelog
+
+- 2026-01-05: Added new feature for automatic invoice generation.
+- 2026-04-15: Improved performance by optimizing database queries.
+- 2026-08-22: Fixed a bug causing incorrect payment status display.
+- 2026-11-01: Added support for recurring payments.

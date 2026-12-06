@@ -40,8 +40,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import deferral as P
-import fv2
+import deferral as P  # noqa: E402
+import fv2  # noqa: E402
 
 A3 = ["log_gap_median", "gap_cv", "log_max_rate"]
 OUT = os.path.join(ROOT, "reports", "gp1", "policy")
@@ -49,7 +49,7 @@ FREEZE = os.path.join(ROOT, "reports", "gp1", "AMENDMENT_3_SHA256.txt")
 FROZEN_FILES = ["docs/PREREG_AMENDMENT_3_POLICY.md", "policy/deferral.py", "policy/deferral_replay.py",
                 "policy/tests/test_deferral.py"]
 MODEL_E_SHA = "cfa7b15ef201ca20c49e0b2a4baf4f5a11fd7334b8af4f7d302ef37dcf414c22"
-E1_LIMIT = 0.10
+E1_LIMIT = 0.10                     # bot -> Human limit of PREREG_AMENDMENT_2 (E1), reused in §6
 MAX_K = 10
 
 
@@ -68,6 +68,7 @@ def sha256(path):
     return h.hexdigest()
 
 
+# ------------------------------------------------------------------ windows and votes
 def window_rows(lines, max_k=MAX_K):
     """[(k, [A3 features of lines k-2..k])] for every window the session reaches."""
     out = []
@@ -83,6 +84,7 @@ def member_votes(clf, X):
     return [tuple(int(v) for v in row) for row in clf.classes_[clf.transform(X)]]
 
 
+# ------------------------------------------------------------------ metrics (§5)
 def metrics(df, col, m11=None):
     y = df.is_human.values
     v = df[col].values
@@ -153,6 +155,7 @@ def run_logo(d, S, make_vote):
     return pd.DataFrame(rows)
 
 
+# ------------------------------------------------------------------ stages
 def freeze(a):
     if os.path.exists(FREEZE):
         sys.exit(f"[-] {FREEZE} exists: the policy is already frozen")

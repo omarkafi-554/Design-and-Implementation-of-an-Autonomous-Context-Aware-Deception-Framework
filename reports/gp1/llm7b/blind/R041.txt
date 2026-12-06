@@ -1,0 +1,28 @@
+### R041 | ACME Corp - Sales CRM | docs/README.md (web server)
+
+# Sales CRM
+
+The Sales CRM application is used for managing customer relationships, tracking sales leads, and managing deals for ACME Corp. This tool helps sales teams stay organized, track progress, and increase productivity.
+
+## Deployment
+
+1. Connect app02 to db01.internal using the MariaDB database "crm".
+2. Create tables "leads" and "deals" in the "crm" database on db01.internal.
+3. Set up the service account "app_rw" with appropriate permissions for app02 to access the "crm" database.
+4. Configure app02 to use the MariaDB database "crm" hosted on db01.internal.
+5. Test the connection and ensure that the application can access the "leads" and "deals" tables.
+6. Deploy the Sales CRM application on app02.
+
+## Maintenance
+
+- Perform regular backups of the "crm" database on db01.internal.
+- Configure log rotation under /logs on app02.
+- Set up mail notifications via mail.internal for critical updates and alerts.
+
+## Changelog
+
+- 2026-01-06: Initial deployment of Sales CRM on app02.
+- 2026-03-15: Added support for managing deals in the CRM database.
+- 2026-06-10: Integrated log rotation under /logs on app02.
+- 2026-09-25: Implemented backup routine for the "crm" database on db01.internal.
+- 2026-11-02: Enabled mail notifications via mail.internal for critical updates.

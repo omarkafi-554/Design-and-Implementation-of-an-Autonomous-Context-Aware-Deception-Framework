@@ -1,0 +1,24 @@
+# zz-acdf.cnf - MariaDB settings for the ACDF SQL decoy (small, logs everything).
+# Used both when the seed is built (image build) and at run time.
+[mysqld]
+skip-networking = 0
+bind-address = 0.0.0.0
+port = 3306
+socket = /tmp/mysqld.sock
+pid-file = /tmp/mysqld.pid
+tmpdir = /tmp
+skip-name-resolve
+# small footprint for a 256 MB container (the data directory itself lives in tmpfs = RAM)
+innodb_buffer_pool_size = 32M
+innodb_log_file_size = 8M
+innodb_data_file_path = ibdata1:10M:autoextend
+performance_schema = OFF
+key_buffer_size = 4M
+max_connections = 30
+# logging: every connection and query (general log), denied logins in the error log (stderr)
+log_warnings = 4
+general_log = 1
+general_log_file = /tmp/mysql/general.log
+
+[client]
+socket = /tmp/mysqld.sock

@@ -1,0 +1,26 @@
+# HR Self-Service
+
+The HR Self-Service application enables employees to view their personal data, submit leave requests, and track approval status—all securely through a web interface. It streamlines HR operations by reducing administrative workload and improving employee engagement with real-time access to payroll and leave information.
+
+## Deployment
+
+1. Ensure the application server `app02` is reachable and running the latest version of the web service.  
+2. Start the HR Self-Service service on `app02` using the command `sudo systemctl start hr-service`.  
+3. Connect to the MariaDB database `hr` on host `db01.internal` using the service account `app_rw`.  
+4. Verify the `employees` and `leave_requests` tables exist and contain valid records.  
+5. Confirm the web application is accessible via `https://hr.internal` with valid SSL certificates.  
+6. Validate user authentication and authorization via the internal identity provider on `mail.internal`.
+
+## Maintenance
+
+- Daily backups of the `hr` database on `db01.internal` are performed via automated scripts at 2:00 AM.  
+- Log files stored in `/logs` are rotated every 7 days to prevent disk exhaustion.  
+- Mail alerts for critical errors are sent to support@hr.internal and hr-admin@hr.internal via `mail.internal`.  
+- System health checks run hourly and report anomalies to the operations team.
+
+## Changelog
+
+- 2026-01-06: Added leave request validation to prevent overlapping approvals.  
+- 2026-04-15: Improved error handling for missing employee data in the UI.  
+- 2026-08-22: Updated MariaDB connection settings to enhance performance on `db01.internal`.  
+- 2026-11-02: Implemented mandatory two-factor authentication for admin access.

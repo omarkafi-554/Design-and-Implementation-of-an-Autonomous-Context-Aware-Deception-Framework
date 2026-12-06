@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
+"""backend.py - one local GGUF model through llama-cpp-python (GP1 Week 7, task 1).
+Runs in ~/deception-framework/.venv-llm only (the orchestrator never imports it).
+Same settings for every model; the chat template comes from the GGUF file itself. The instruction
+is part of the user message (not a system message), so every model gets exactly the same prompt."""
 import hashlib
 import os
 import resource
 import time
 
-MODELS = {
+MODELS = {   # name -> file in ~/models (SHA-256 checked against ~/models/SHA256SUMS)
     "qwen3-4b": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
     "phi4-mini": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
     "gemma4-e2b": "google_gemma-4-E2B-it-Q4_K_M.gguf",
@@ -54,7 +58,7 @@ class Backend:
 
     def generate(self, prompt, max_tokens, seed, json_schema=None):
         kw = {}
-        if json_schema is not None:
+        if json_schema is not None:          # grammar-constrained JSON, the same for every model
             kw["response_format"] = {"type": "json_object", "schema": json_schema}
         t0 = time.time()
         r = self.llm.create_chat_completion(messages=[{"role": "user", "content": prompt}],
@@ -68,6 +72,7 @@ class Backend:
 
 
 class StubBackend:
+    """For tests: returns canned texts (no model)."""
     def __init__(self, name="stub", texts=None):
         self.name, self.version, self.sha, self.load_s = name, "stub", "0" * 64, 0.0
         self.texts, self.calls = list(texts or []), []

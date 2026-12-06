@@ -1,0 +1,23 @@
+2026-10-30 00:00:01 INFO auth user p.turner logged in
+2026-10-30 00:05:12 INFO api inventory item updated: item-1234
+2026-10-30 00:08:45 WARN db connection failed to db01.internal: timeout
+2026-10-30 00:10:03 INFO auth user k.haddad logged in
+2026-10-30 00:12:15 INFO cron daily sync completed
+2026-10-30 00:15:30 INFO db connected to db01.internal
+2026-10-30 00:16:47 INFO export inventory report generated
+2026-10-30 00:18:22 INFO auth user t.scott logged in
+2026-10-30 00:20:05 ERROR mail failed to send to 10.20.10.50: connection refused
+2026-10-30 00:21:10 INFO auth user m.taylor logged in
+2026-10-30 00:23:30 INFO db connected to db01.internal
+2026-10-30 00:25:45 INFO api inventory item deleted: item-5678
+2026-10-30 00:27:10 WARN db connection failed to db01.internal: timeout
+2026-10-30 00:28:55 INFO auth user z.turner logged in
+2026-10-30 00:30:10 INFO mail sent to 10.20.10.50: report-20261030
+2026-10-30 00:31:25 INFO auth user g.nelson logged in
+2026-10-30 00:33:40 INFO cron weekly summary started
+2026-10-30 00:35:00 INFO auth user p.turner logged out
+2026-10-30 00:36:15 INFO auth user k.haddad logged out
+2026-10-30 00:37:30 INFO auth user t.scott logged out
+2026-10-30 00:38:45 INFO auth user m.taylor logged out
+2026-10-30 00:39:50 INFO auth user z.turner logged out
+2026-10-30 00:40:05 INFO auth user g.nelson logged out

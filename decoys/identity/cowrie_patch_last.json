@@ -1,0 +1,210 @@
+{
+ "time": "20261205_211514",
+ "pkg": "/home/omar/cowrie/src/cowrie",
+ "backup_dir": "/home/omar/backups/cowrie_patch_20261205_211514",
+ "files": {
+  "shell/pwd.py": {
+   "before": "a57e84b42a152549cabdb0d04d36afa957248eedb7175fdaf5abe211a93e9a80",
+   "after": "ec13dab61fd5e1e3ac2145b78c77a9d04d36bedcb6019a225492bae21d39d46d",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_200900/shell_pwd.py"
+  },
+  "shell/fs.py": {
+   "before": "8e6db70919853ce8bbdda6a1218d8e347c13315ea7ac7eaade7d3a324e2d12f9",
+   "after": "728b858d9ac50222114c6eaae03a030dd19371bbe760c11b3c1dfe66135da71b",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_200900/shell_fs.py"
+  },
+  "shell/session.py": {
+   "before": "14cedcfc5041d5fef235d1d6a9430b491fbe67b39888e7f194e89dd3f626330d",
+   "after": "4c298db7b24bace63521d04f761b2fdfa5e1e81057bc295ebb27aae77c9a6b73",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_200900/shell_session.py"
+  },
+  "shell/honeypot.py": {
+   "before": "a5861e708abeebddb59193767b9b5b92a250b240146a9e942e4f4a20e7646546",
+   "after": "94ee89a36c2506828e2fa06528496559431060f99c869a9ef077310fe7781a40",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_202008/shell_honeypot.py"
+  },
+  "commands/fs.py": {
+   "before": "5121d6d596d830847119113037eec01b4b549c8f93b21d45a8df4cc77d52fae4",
+   "after": "617c5868968be72b2c8628eeb84f7cfa4d36d4bd206f526b773977d1b5380bca",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_212029/commands_fs.py"
+  },
+  "commands/uname.py": {
+   "before": "ae0b65efe6f429bd0176ce9f30f5adac4c4d2e0a8fb29c217b9e254ce81c475d",
+   "after": "629845841f0d6ebb1347440a6ee20703394c3b6afadd90c9417cd1de6c426ceb",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_uname.py"
+  },
+  "commands/which.py": {
+   "before": "05a4fc766f3aceaf3e65ba4ecb876a415b8223e6883d173f63e31fb17048cc79",
+   "after": "4314226af3b95c7454e60ea64c2777cbbc8113916d113dee70c16c79658b6a89",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_which.py"
+  },
+  "shell/protocol.py": {
+   "before": "d40ada8358b27e38ac47edee5c73d6a49cb201acded2968157d8ca1903104a6a",
+   "after": "c696fc5e97b2dbb72b14b4c1f597b1c398641e8561cba21b2a1a2b6f1b59dea1",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/shell_protocol.py"
+  },
+  "commands/free.py": {
+   "before": "a285573fbf0f5fc272441d34dcd834329661b6fb7dfcd05a0dec78764f2193a0",
+   "after": "b9f7c655098bfed56bb9348eb4ba8bee3bef2348229c2a76acfee4287299c784",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_free.py"
+  },
+  "commands/uptime.py": {
+   "before": "f4dbe21c3674d5f0aefbf95045bbba97622e4c9460e4812c61c3fa51736175a7",
+   "after": "2e75dc7face8b5923bb5611f19180b16b10a870e078bc32afa44adf95554e377",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_uptime.py"
+  },
+  "commands/base.py": {
+   "before": "54deb37829476fd9d36557761be154fec077e6361dbe9ec1be75aac2912b0c4f",
+   "after": "cd9fa0af1828ebeaf5527f5255aaa6d4a1caeaaa45fdbdd6bdb0c1394a1bdaae",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_base.py"
+  },
+  "commands/ls.py": {
+   "before": "0699d6c0526fea217d902d9a58df12ffad0e06a37fd47968f23305bd98ba039c",
+   "after": "69d777fca9e3644d9fbedcb512e6ec34d6eb71739037e25cbb62f08f83e929d1",
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/commands_ls.py"
+  },
+  "commands/last.py": {
+   "before": "c9148e4902ef5c177260af159921450767008595e9d0f95f6816ce71daf94b12",
+   "after": "14a013937a34cfe7d0b30f4d1095ec2ff8f61340e229bb28f98b455dd9f5b368",
+   "backup": "/home/omar/backups/cowrie_patch_20261204_180811/commands_last.py"
+  },
+  "shell/pipe.py": {
+   "before": "8d75262ff8c0b62910dd0e16205d74e25f5da50ee09f73ab6b397d8fdf828843",
+   "after": "c806fcfcde108d6f14599183692b84b7577f353e7e01d77cda72874ad7179a08",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/shell_pipe.py"
+  },
+  "commands/cat.py": {
+   "before": "4791823e5584d6a75c758d4b983b4d8bf3a485a4bf359faab4a4bf62244e51c4",
+   "after": "755a6828395345257f36baf125a26b8215b216db3ac6ad5ad408722bda312448",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_cat.py"
+  },
+  "commands/wc.py": {
+   "before": "75615ec91dfadd04b4784bae3a88ec79d0093c94a0674f69a85ccf3f06cc9fa9",
+   "after": "5ac4617ce0e1aecc8bdcd5a29edccbe2f12db85fa1543e4300b67bf0593a689c",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_wc.py"
+  },
+  "commands/base64.py": {
+   "before": "78516e3f443147d75427e5852ca02e2ca18c688d1203d0645357e34cb564b092",
+   "after": "83115bb0db06fe05dd3498558b7662a80bbd1e4bef9124b110c195f7c31d6a5a",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_base64.py"
+  },
+  "commands/cut.py": {
+   "before": "f03cbf895989686a48423dce715fbc3b838cdd54b99e6a0174967238cb6d3532",
+   "after": "8246649ce907bae0862b1629b39eda3df8ae4c188562bbfd414af585d283353a",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_cut.py"
+  },
+  "commands/bash.py": {
+   "before": "61bd1e35c150b0470427ab72721e849881dc18e0764d17864cf5ead7595baed7",
+   "after": "c2437e28acc9be2f62346004ce6bf36573ed30877f318c9128b3b30da24f2e14",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_bash.py"
+  },
+  "commands/find.py": {
+   "before": "4ca57f650e373b0bbe5f2308a53e4f1cbe7267da84d06ea6c3ff2daaa0c1ab63",
+   "after": "c41c5cd6949301b2f77ff893c2b7ba9c5d1a83161a0a7c8c1948e041cc5ade2c",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_find.py"
+  },
+  "commands/groups.py": {
+   "before": "5222014cbb4f371b258f19d9fb31c8af4e1ee2177d2793d3147f7db8207bf29b",
+   "after": "2eb2f7be25d4cfa62da7c5a763fb8c7a5d7f12f312fa40dcf257bb6268993576",
+   "backup": "/home/omar/backups/cowrie_patch_20261205_211514/commands_groups.py"
+  }
+ },
+ "txtcmds": {
+  "usr/bin/df": {
+   "backup": null
+  },
+  "usr/sbin/df": {
+   "backup": null
+  },
+  "bin/df": {
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/txtcmds_bin_df"
+  },
+  "sbin/df": {
+   "backup": null
+  },
+  "usr/bin/dmesg": {
+   "backup": null
+  },
+  "usr/sbin/dmesg": {
+   "backup": null
+  },
+  "bin/dmesg": {
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/txtcmds_bin_dmesg"
+  },
+  "sbin/dmesg": {
+   "backup": null
+  },
+  "usr/bin/ip": {
+   "backup": null
+  },
+  "usr/sbin/ip": {
+   "backup": null
+  },
+  "bin/ip": {
+   "backup": null
+  },
+  "sbin/ip": {
+   "backup": null
+  },
+  "usr/bin/locale": {
+   "backup": null
+  },
+  "usr/sbin/locale": {
+   "backup": null
+  },
+  "bin/locale": {
+   "backup": null
+  },
+  "sbin/locale": {
+   "backup": null
+  },
+  "usr/bin/lscpu": {
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/txtcmds_usr_bin_lscpu"
+  },
+  "usr/sbin/lscpu": {
+   "backup": null
+  },
+  "bin/lscpu": {
+   "backup": null
+  },
+  "sbin/lscpu": {
+   "backup": null
+  },
+  "usr/bin/mount": {
+   "backup": null
+  },
+  "usr/sbin/mount": {
+   "backup": null
+  },
+  "bin/mount": {
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/txtcmds_bin_mount"
+  },
+  "sbin/mount": {
+   "backup": null
+  },
+  "usr/bin/nproc": {
+   "backup": "/home/omar/backups/cowrie_patch_20261029_222117/txtcmds_usr_bin_nproc"
+  },
+  "usr/sbin/nproc": {
+   "backup": null
+  },
+  "bin/nproc": {
+   "backup": null
+  },
+  "sbin/nproc": {
+   "backup": null
+  },
+  "usr/bin/ss": {
+   "backup": null
+  },
+  "usr/sbin/ss": {
+   "backup": null
+  },
+  "bin/ss": {
+   "backup": null
+  },
+  "sbin/ss": {
+   "backup": null
+  }
+ }
+}

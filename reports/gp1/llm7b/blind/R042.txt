@@ -1,0 +1,114 @@
+### R042 | ACME Corp - IT Helpdesk | audit_log table rows (database)
+
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 05:14:03",
+   "user": "a.mansour",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in tickets"
+  },
+  {
+   "ts": "2026-10-31 12:25:42",
+   "user": "n.adams",
+   "action": "LOGOUT",
+   "detail": "Signed out"
+  },
+  {
+   "ts": "2026-10-31 12:46:30",
+   "user": "f.haddad",
+   "action": "EXPORT",
+   "detail": "Exported 126 rows of users"
+  },
+  {
+   "ts": "2026-10-31 13:26:01",
+   "user": "n.adams",
+   "action": "CREATE",
+   "detail": "Created a new record in tickets"
+  },
+  {
+   "ts": "2026-10-31 15:28:51",
+   "user": "m.scott",
+   "action": "EXPORT",
+   "detail": "Exported 159 rows of tickets"
+  },
+  {
+   "ts": "2026-10-31 21:16:26",
+   "user": "a.mansour",
+   "action": "CREATE",
+   "detail": "Created a new record in users"
+  },
+  {
+   "ts": "2026-11-01 07:14:31",
+   "user": "p.clark",
+   "action": "CREATE",
+   "detail": "Created a new record in tickets"
+  },
+  {
+   "ts": "2026-11-01 08:17:47",
+   "user": "p.clark",
+   "action": "LOGIN",
+   "detail": "Signed in to the administration area"
+  },
+  {
+   "ts": "2026-11-01 08:22:43",
+   "user": "f.haddad",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in users"
+  },
+  {
+   "ts": "2026-11-01 09:04:24",
+   "user": "a.mansour",
+   "action": "PASSWORD_RESET",
+   "detail": "Reset the password of f.haddad"
+  },
+  {
+   "ts": "2026-11-01 18:51:29",
+   "user": "p.clark",
+   "action": "CREATE",
+   "detail": "Created a new record in users"
+  },
+  {
+   "ts": "2026-11-01 21:19:00",
+   "user": "m.wilson",
+   "action": "EXPORT",
+   "detail": "Exported 296 rows of users"
+  },
+  {
+   "ts": "2026-11-01 22:35:30",
+   "user": "n.adams",
+   "action": "UPDATE",
+   "detail": "Updated record 22 in tickets"
+  },
+  {
+   "ts": "2026-11-02 04:39:54",
+   "user": "n.adams",
+   "action": "DELETE",
+   "detail": "Deleted a duplicate record in users"
+  },
+  {
+   "ts": "2026-11-02 08:49:37",
+   "user": "p.clark",
+   "action": "LOGIN",
+   "detail": "Signed in to the administration area"
+  },
+  {
+   "ts": "2026-11-02 09:13:55",
+   "user": "a.mansour",
+   "action": "LOGOUT",
+   "detail": "Signed out"
+  },
+  {
+   "ts": "2026-11-02 14:57:26",
+   "user": "g.nasser",
+   "action": "EXPORT",
+   "detail": "Exported 56 rows of tickets"
+  },
+  {
+   "ts": "2026-11-02 15:38:24",
+   "user": "a.nasser",
+   "action": "EXPORT",
+   "detail": "Exported 298 rows of users"
+  }
+ ]
+}

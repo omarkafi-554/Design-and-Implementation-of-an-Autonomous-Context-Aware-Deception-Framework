@@ -1,0 +1,329 @@
+{
+ "identity": "2d4c65d2d0fc16533f0e68c36a1025f80d2323d33bf6869691d5a155d68abfc2",
+ "rows": [
+  {
+   "cmd": "uname -a",
+   "equal": true,
+   "cowrie": "Linux app02 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux",
+   "decoy": "Linux app02 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux"
+  },
+  {
+   "cmd": "uname -m",
+   "equal": true,
+   "cowrie": "x86_64",
+   "decoy": "x86_64"
+  },
+  {
+   "cmd": "uname -o",
+   "equal": true,
+   "cowrie": "GNU/Linux",
+   "decoy": "GNU/Linux"
+  },
+  {
+   "cmd": "hostname",
+   "equal": true,
+   "cowrie": "app02",
+   "decoy": "app02"
+  },
+  {
+   "cmd": "whoami",
+   "equal": true,
+   "cowrie": "test",
+   "decoy": "test"
+  },
+  {
+   "cmd": "id",
+   "equal": true,
+   "cowrie": "uid=2668(test) gid=2668(test) groups=2668(test)",
+   "decoy": "uid=2668(test) gid=2668(test) groups=2668(test)"
+  },
+  {
+   "cmd": "w",
+   "equal": false,
+   "cowrie": " 18:04:53 up  2:20,  1 user,  load average: 0.33, 0.48, 0.33\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT\ntest     pts/0    127.0.0.1        18:04    0.00s  0.00s  0.00s w",
+   "decoy": " 18:05:54 up  2:21,  1 user,  load average: 0.11, 0.38, 0.30\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT\ntest     pts/0    172.17.0.1       18:05    2.00s  0.00s  0.00s /bin/bash /usr/local/sbin/session-audit"
+  },
+  {
+   "cmd": "who",
+   "equal": false,
+   "cowrie": "test     pts/0        Dec  4 18:04 (127.0.0.1)",
+   "decoy": "test     pts/0        Dec  4 18:05 (172.17.0.1)"
+  },
+  {
+   "cmd": "uptime",
+   "equal": true,
+   "cowrie": " 18:04:55 up  2:20,  1 user,  load average: 0.31, 0.47, 0.33",
+   "decoy": " 18:05:56 up  2:21,  1 user,  load average: 0.11, 0.38, 0.30"
+  },
+  {
+   "cmd": "date",
+   "equal": false,
+   "cowrie": "Fri Dec 04 18:04:56 UTC 2026",
+   "decoy": "Fri Dec  4 18:05:57 UTC 2026"
+  },
+  {
+   "cmd": "cat /proc/cpuinfo | grep name | wc -l",
+   "equal": true,
+   "cowrie": "4",
+   "decoy": "4"
+  },
+  {
+   "cmd": "cat /proc/cpuinfo | grep 'model name' | head -1",
+   "equal": true,
+   "cowrie": "model name\t: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+   "decoy": "model name\t: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+  },
+  {
+   "cmd": "nproc",
+   "equal": true,
+   "cowrie": "4",
+   "decoy": "4"
+  },
+  {
+   "cmd": "free -m",
+   "equal": false,
+   "cowrie": "               total        used        free      shared  buff/cache   available\nMem:            7894        3158         502         174        4233        4263\nSwap:           2047           0        2047",
+   "decoy": "               total        used        free      shared  buff/cache   available\nMem:            7894        3146         514         174        4233        4275\nSwap:           2047           0        2047"
+  },
+  {
+   "cmd": "free -h",
+   "equal": false,
+   "cowrie": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       3.1Gi       503Mi       175Mi       4.1Gi       4.2Gi\nSwap:          2.0Gi       780Ki       2.0Gi",
+   "decoy": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       3.1Gi       514Mi       174Mi       4.1Gi       4.2Gi\nSwap:          2.0Gi       0.0Ki       2.0Gi"
+  },
+  {
+   "cmd": "cat /proc/meminfo | head -3",
+   "equal": false,
+   "cowrie": "MemTotal:        8083872 kB\nMemFree:          514964 kB\nMemAvailable:    4365348 kB",
+   "decoy": "MemTotal:        8083872 kB\nMemFree:          527268 kB\nMemAvailable:    4377992 kB"
+  },
+  {
+   "cmd": "df -h",
+   "equal": false,
+   "cowrie": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          98G   33G   60G  36% /\ntmpfs            64M     0   64M   0% /dev\nshm              64M     0   64M   0% /dev/shm\ntmpfs            16M  1.3M   15M   8% /etc\ntmpfs            32M   60K   32M   1% /home\ntmpfs            16M  8.0K   16M   1% /root\ntmpfs           8.0M  8.0K  8.0M   1% /run\ntmpfs            32M     0   32M   0% /tmp\n/dev/sda3        98G   33G   60G  36% /etc/hosts\ntmpfs           4.0K     0  4.0K   0% /proc/acpi",
+   "decoy": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          98G   33G   60G  36% /\ntmpfs            64M     0   64M   0% /dev\nshm              64M     0   64M   0% /dev/shm\ntmpfs            16M  1.3M   15M   8% /etc\ntmpfs            32M   60K   32M   1% /home\ntmpfs            16M  8.0K   16M   1% /root\ntmpfs           8.0M   12K  8.0M   1% /run\ntmpfs            32M     0   32M   0% /tmp\n/dev/sda3        98G   33G   60G  36% /etc/hosts\ntmpfs           4.0K     0  4.0K   0% /proc/acpi"
+  },
+  {
+   "cmd": "lscpu | head -8",
+   "equal": true,
+   "cowrie": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           45 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+   "decoy": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           45 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+  },
+  {
+   "cmd": "ls -la /",
+   "equal": false,
+   "cowrie": "total 60\ndrwxr-xr-x 17 root root 4096 Dec  4 18:03 .\ndrwxr-xr-x 17 root root 4096 Dec  4 18:03 ..\n-rwxr-xr-x  1 root root    0 Dec  4 18:03 .dockerenv\nlrwxrwxrwx  1 root root    7 Nov 14 14:04 bin -> usr/bin\ndrwxr-xr-x  2 root root 4096 Apr 18  2022 boot\ndrwxr-xr-x 14 root root 3060 Dec  4 15:44 dev\ndrwxr-xr-x 39 root root 4096 Dec  4 18:03 etc\ndrwxr-xr-x  5 root root 4096 Dec  4 17:51 home\nlrwxrwxrwx  1 root root    7 Nov 14 14:04 lib -> usr/lib\nlrwxrwxrwx  1 root root    9 Nov 14 14:04 lib32 -> usr/lib32\nlrwxrwxrwx  1 root root    9 Nov 14 14:04 lib64 -> usr/lib64\nlrwxrwxrwx  1 root root   10 Nov 14 14:04 libx32 -> usr/libx32\ndrwxr-xr-x  2 root root 4096 Nov 14 14:04 media\ndrwxr-xr-x  2 root root 4096 Nov 14 14:04 mnt\ndrwxr-xr-x  2 root root 4096 Nov 14 14:04 opt\ndr-xr-xr-x 60 root root    0 Dec  4 15:44 proc\ndrwx------  2 root root 4096 Nov 14 14:11 root\ndrwxr-xr-x  5 root root 4096 Nov 14 14:11 run\nlrwxrwxrwx  1 root root    8 Nov 14 14:04 sbin -> usr/sbin\ndrwxr-xr-x  2 root root 4096 Nov 14 14:04 srv\ndrwxr-xr-x  2 root root    0 Dec  4 15:44 sys\ndrwxrwxrwt  2 root root 4096 Dec  4 17:51 tmp\ndrwxr-xr-x 14 root root 4096 Nov 14 14:04 usr\ndrwxr-xr-x 11 root root 4096 Nov 14 14:11 var",
+   "decoy": "total 44\ndrwxr-xr-x   1 root   root    4096 Dec  4 18:04 .\ndrwxr-xr-x   1 root   root    4096 Dec  4 18:04 ..\n-rwxr-xr-x   1 root   root       0 Dec  4 18:04 .dockerenv\nlrwxrwxrwx   1 root   root       7 Nov 14 14:04 bin -> usr/bin\ndrwxr-xr-x   2 root   root    4096 Apr 18  2022 boot\ndrwxr-xr-x   5 root   root     360 Dec  4 18:04 dev\ndrwxr-xr-x  39 root   root    1820 Dec  4 18:04 etc\ndrwxr-xr-x   5 root   root     100 Dec  4 18:04 home\nlrwxrwxrwx   1 root   root       7 Nov 14 14:04 lib -> usr/lib\nlrwxrwxrwx   1 root   root       9 Nov 14 14:04 lib32 -> usr/lib32\nlrwxrwxrwx   1 root   root       9 Nov 14 14:04 lib64 -> usr/lib64\nlrwxrwxrwx   1 root   root      10 Nov 14 14:04 libx32 -> usr/libx32\ndrwxr-xr-x   2 root   root    4096 Nov 14 14:04 media\ndrwxr-xr-x   2 root   root    4096 Nov 14 14:04 mnt\ndrwxr-xr-x   2 root   root    4096 Nov 14 14:04 opt\ndr-xr-xr-x 431 nobody nogroup    0 Dec  4 18:04 proc\ndrwx------   2 root   root      80 Nov 14 14:11 root\ndrwxr-xr-x   3 root   root     120 Dec  4 18:04 run\nlrwxrwxrwx   1 root   root       8 Nov 14 14:04 sbin -> usr/sbin\ndrwxr-xr-x   2 root   root    4096 Nov 14 14:04 srv\ndr-xr-xr-x  13 nobody nogroup    0 Dec  4 18:04 sys\ndrwxrwxrwt   2 root   root      40 Dec  4 18:04 tmp\ndrwxr-xr-x   1 root   root    4096 Nov 14 14:04 usr\ndrwxr-xr-x   1 root   root    4096 Nov 14 14:11 var"
+  },
+  {
+   "cmd": "ls -la ~",
+   "equal": false,
+   "cowrie": "total 20\ndrwx------ 2 test test 4096 Dec  4 18:03 .\ndrwxr-xr-x 5 root root 4096 Dec  4 17:51 ..\n-rw------- 1 test test  220 Jan  6  2022 .bash_logout\n-rw------- 1 test test 3748 Jan  6  2022 .bashrc\n-rw------- 1 test test  807 Jan  6  2022 .profile",
+   "decoy": "total 12\ndrwx------ 2 test test  100 Dec  4 17:51 .\ndrwxr-xr-x 5 root root  100 Dec  4 18:04 ..\n-rw------- 1 test test  220 Jan  6  2022 .bash_logout\n-rw------- 1 test test 3748 Jan  6  2022 .bashrc\n-rw------- 1 test test  807 Jan  6  2022 .profile"
+  },
+  {
+   "cmd": "ls -la /tmp",
+   "equal": false,
+   "cowrie": "total 8\ndrwxrwxrwt  2 root root 4096 Dec  4 17:51 .\ndrwxr-xr-x 17 root root 4096 Dec  4 18:03 ..",
+   "decoy": "total 4\ndrwxrwxrwt 2 root root   40 Dec  4 18:04 .\ndrwxr-xr-x 1 root root 4096 Dec  4 18:04 .."
+  },
+  {
+   "cmd": "ls -l /etc/passwd",
+   "equal": true,
+   "cowrie": "-rw-r--r-- 1 root root 1122 Dec  4 18:03 /etc/passwd",
+   "decoy": "-rw-r--r-- 1 root root 1122 Dec  4 18:03 /etc/passwd"
+  },
+  {
+   "cmd": "ls /etc | head -20",
+   "equal": false,
+   "cowrie": "adduser.conf           alternatives           apt                    bash.bashrc            bindresvport.blacklist ca-certificates        ca-certificates.conf   cloud\ncron.d                 cron.daily             debconf.conf           debian_version         default                deluser.conf           dpkg                   e2scrub.conf\nenvironment            fstab                  gai.conf               group                  group-                 gshadow                gshadow-               gss\nhost.conf              hostname               hosts                  hosts.allow            hosts.deny             init.d                 insserv.conf.d         iproute2\nissue                  issue.net              kernel                 ld.so.cache            ld.so.conf             ld.so.conf.d           libaudit.conf          login.defs\nlogrotate.d            lsb-release            machine-id             mke2fs.conf            motd                   netconfig              networks               nsswitch.conf\nopt                    os-release             pam.conf               pam.d                  passwd                 passwd-                profile                profile.d\nrc0.d                  rc1.d                  rc2.d                  rc3.d                  rc4.d                  rc5.d                  rc6.d                  rcS.d\nresolv.conf            rmt                    security               selinux                shadow                 shadow-                shells                 skel\nssh                    ssl                    subgid                 subgid-                subuid                 subuid-                sysctl.conf            sysctl.d\nsystemd                terminfo               ucf.conf               ufw                    update-motd.d          vim                    wgetrc                 xattr.conf",
+   "decoy": "adduser.conf\nalternatives\napt\nbash.bashrc\nbindresvport.blacklist\nca-certificates\nca-certificates.conf\ncloud\ncron.d\ncron.daily\ndebconf.conf\ndebian_version\ndefault\ndeluser.conf\ndpkg\ne2scrub.conf\nenvironment\nfstab\ngai.conf\ngroup"
+  },
+  {
+   "cmd": "ls -la /var/tmp",
+   "equal": false,
+   "cowrie": "total 8\ndrwxrwxrwt  2 root root 4096 Nov 14 14:11 .\ndrwxr-xr-x 11 root root 4096 Nov 14 14:11 ..",
+   "decoy": "total 12\ndrwxrwxrwt 2 root root 4096 Nov 14 14:11 .\ndrwxr-xr-x 1 root root 4096 Nov 14 14:11 .."
+  },
+  {
+   "cmd": "ls -la /dev/shm",
+   "equal": false,
+   "cowrie": "total 8\ndrwxrwxrwt  2 root root   40 Dec  4 18:04 .\ndrwxr-xr-x 14 root root 3060 Dec  4 15:44 ..",
+   "decoy": "total 0\ndrwxrwxrwt 2 root root  40 Dec  4 18:04 .\ndrwxr-xr-x 5 root root 360 Dec  4 18:04 .."
+  },
+  {
+   "cmd": "ps aux | head -15",
+   "equal": false,
+   "cowrie": "USER         PID   %CPU       %MEM       VSZ       RSS       TTY     STAT  START TIME  COMMAND\nroot         1     3.0        0.1        15592     9436      ?       Ss    18:03 0:00  sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups\nroot         32    0.0        0.0        3540      2264      ?       S     18:03 0:00  busybox syslogd -n -O /dev/stdout\nroot         6072  0.0        0.1        5416      1024      ?       Ss    Jul22 0:00  /usr/sbin/sshd: test@pts/0\ntest         6077  0.0        0.1        5416      1024      pts/0   Ss    06:30 0:00  -bash\ntest         6079  0.0        0.1        2435      929       pts/0   Ss    06:30 0:00  ps aux",
+   "decoy": "USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\nroot           1  0.0  0.1  15592  9492 ?        Ss   18:04   0:00 sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups\nroot          32  0.0  0.0   3540  2156 ?        S    18:04   0:00 busybox syslogd -n -O /dev/stdout\nroot          50  0.0  0.1  15596  9756 ?        Ss   18:05   0:00 sshd: test [priv]\ntest          52  0.0  0.0  15856  6952 ?        S    18:05   0:00 sshd: test@pts/0\ntest          53  0.0  0.0   2808  1868 pts/0    Ss+  18:05   0:00 script -q -f -E always --log-in /dev/fd/63 -c /bin/bash -c 'exec -a -bash /bin/bash'\ntest          56  0.0  0.0   4364  1572 pts/0    S+   18:05   0:00 /bin/bash /usr/local/sbin/session-audit\ntest          57  0.0  0.0   2836  1576 pts/0    S+   18:05   0:00 tr \\r \\n\ntest          58  0.0  0.0   6200  2828 pts/0    S+   18:05   0:00 logger -t audit-ttyin -p authpriv info --size 4096\ntest          59  0.2  0.0   4612  3868 pts/1    Ss   18:05   0:00 -bash\ntest         512  0.0  0.0   7072  3152 pts/1    R+   18:06   0:00 ps aux\ntest         513  0.0  0.0   2804  1504 pts/1    S+   18:06   0:00 head -15"
+  },
+  {
+   "cmd": "ps -ef | head -8",
+   "equal": false,
+   "cowrie": "PID   TTY     TIME  COMMAND\n5559  pts/0   0:00  -bash\n5561  pts/0   0:00  ps -ef",
+   "decoy": "UID          PID    PPID  C STIME TTY          TIME CMD\nroot           1       0  0 18:04 ?        00:00:00 sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups\nroot          32       1  0 18:04 ?        00:00:00 busybox syslogd -n -O /dev/stdout\nroot          50       1  0 18:05 ?        00:00:00 sshd: test [priv]\ntest          52      50  0 18:05 ?        00:00:00 sshd: test@pts/0\ntest          53      52  0 18:05 pts/0    00:00:00 script -q -f -E always --log-in /dev/fd/63 -c /bin/bash -c 'exec -a -bash /bin/bash'\ntest          56      53  0 18:05 pts/0    00:00:00 /bin/bash /usr/local/sbin/session-audit\ntest          57      56  0 18:05 pts/0    00:00:00 tr \\r \\n"
+  },
+  {
+   "cmd": "top -bn1 | head -5",
+   "equal": false,
+   "cowrie": "E82: Cannot allocate any buffer, exiting...",
+   "decoy": "top - 18:06:17 up  2:22,  1 user,  load average: 0.08, 0.36, 0.30\nTasks:  11 total,   1 running,  10 sleeping,   0 stopped,   0 zombie\n%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st\nMiB Mem :   7894.4 total,    512.9 free,   3148.0 used,   4233.5 buff/cache\nMiB Swap:   2048.0 total,   2047.2 free,      0.8 used.   4273.5 avail Mem"
+  },
+  {
+   "cmd": "ifconfig",
+   "equal": true,
+   "cowrie": "-bash: ifconfig: command not found",
+   "decoy": "-bash: ifconfig: command not found"
+  },
+  {
+   "cmd": "ip a",
+   "equal": false,
+   "cowrie": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host\n       valid_lft forever preferred_lft forever\n2: eth0@if115: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default\n    link/ether e2:77:c3:53:c3:6f brd ff:ff:ff:ff:ff:ff link-netnsid 0\n    inet 172.30.0.2/24 brd 172.30.0.255 scope global eth0\n       valid_lft forever preferred_lft forever",
+   "decoy": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host\n       valid_lft forever preferred_lft forever\n2: eth0@if157: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default\n    link/ether ca:6c:00:17:90:5a brd ff:ff:ff:ff:ff:ff link-netnsid 0\n    inet 172.17.0.2/16 brd 172.17.255.255 scope global eth0\n       valid_lft forever preferred_lft forever"
+  },
+  {
+   "cmd": "ip route",
+   "equal": false,
+   "cowrie": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host\n       valid_lft forever preferred_lft forever\n2: eth0@if115: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default\n    link/ether e2:77:c3:53:c3:6f brd ff:ff:ff:ff:ff:ff link-netnsid 0\n    inet 172.30.0.2/24 brd 172.30.0.255 scope global eth0\n       valid_lft forever preferred_lft forever",
+   "decoy": "default via 172.17.0.1 dev eth0\n172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2"
+  },
+  {
+   "cmd": "netstat -tlnp",
+   "equal": true,
+   "cowrie": "-bash: netstat: command not found",
+   "decoy": "-bash: netstat: command not found"
+  },
+  {
+   "cmd": "ss -tlnp",
+   "equal": false,
+   "cowrie": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096      127.0.0.11:34321      0.0.0.0:*\nLISTEN 0      128          0.0.0.0:22         0.0.0.0:*",
+   "decoy": "State                   Recv-Q                  Send-Q                                   Local Address:Port                                   Peer Address:Port                 Process\nLISTEN                  0                       128                                            0.0.0.0:22                                          0.0.0.0:*"
+  },
+  {
+   "cmd": "cat /etc/resolv.conf",
+   "equal": true,
+   "cowrie": "# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).\n# Do not edit.\n#\n# This file might be symlinked as /etc/resolv.conf. If you're looking at\n# /etc/resolv.conf and seeing this text, you have followed the symlink.\n#\n# This is a dynamic resolv.conf file for connecting local clients to the\n# internal DNS stub resolver of systemd-resolved. This file lists all\n# configured search domains.\n#\n# Run \"resolvectl status\" to see details about the uplink DNS servers\n# currently in use.\n#\n# Third party programs should typically not access this file directly, but only\n# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a\n# different way, replace this symlink by a static file or a different symlink.\n#\n# See man:systemd-resolved.service(8) for details about the supported modes of\n# operation for /etc/resolv.conf.\n\nnameserver 127.0.0.53\noptions edns0 trust-ad\nsearch localdomain",
+   "decoy": "# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).\n# Do not edit.\n#\n# This file might be symlinked as /etc/resolv.conf. If you're looking at\n# /etc/resolv.conf and seeing this text, you have followed the symlink.\n#\n# This is a dynamic resolv.conf file for connecting local clients to the\n# internal DNS stub resolver of systemd-resolved. This file lists all\n# configured search domains.\n#\n# Run \"resolvectl status\" to see details about the uplink DNS servers\n# currently in use.\n#\n# Third party programs should typically not access this file directly, but only\n# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a\n# different way, replace this symlink by a static file or a different symlink.\n#\n# See man:systemd-resolved.service(8) for details about the supported modes of\n# operation for /etc/resolv.conf.\n\nnameserver 127.0.0.53\noptions edns0 trust-ad\nsearch localdomain"
+  },
+  {
+   "cmd": "cat /etc/issue",
+   "equal": true,
+   "cowrie": "Ubuntu 22.04.5 LTS \\n \\l",
+   "decoy": "Ubuntu 22.04.5 LTS \\n \\l"
+  },
+  {
+   "cmd": "cat /etc/shells",
+   "equal": true,
+   "cowrie": "# /etc/shells: valid login shells\n/bin/sh\n/bin/bash\n/usr/bin/bash\n/bin/rbash\n/usr/bin/rbash\n/usr/bin/sh\n/bin/dash\n/usr/bin/dash",
+   "decoy": "# /etc/shells: valid login shells\n/bin/sh\n/bin/bash\n/usr/bin/bash\n/bin/rbash\n/usr/bin/rbash\n/usr/bin/sh\n/bin/dash\n/usr/bin/dash"
+  },
+  {
+   "cmd": "cat /etc/hosts",
+   "equal": false,
+   "cowrie": "127.0.0.1\tlocalhost\n::1\tlocalhost ip6-localhost ip6-loopback\nfe00::\tip6-localnet\nff00::\tip6-mcastprefix\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n172.30.0.250\tdb01.internal\n172.30.0.2\tapp02",
+   "decoy": "127.0.0.1\tlocalhost\n::1\tlocalhost ip6-localhost ip6-loopback\nfe00::\tip6-localnet\nff00::\tip6-mcastprefix\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n172.30.0.250\tdb01.internal\n172.17.0.2\tapp02"
+  },
+  {
+   "cmd": "echo $SHELL",
+   "equal": true,
+   "cowrie": "/bin/bash",
+   "decoy": "/bin/bash"
+  },
+  {
+   "cmd": "echo $PATH",
+   "equal": true,
+   "cowrie": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games",
+   "decoy": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games"
+  },
+  {
+   "cmd": "echo $HOME",
+   "equal": true,
+   "cowrie": "/home/test",
+   "decoy": "/home/test"
+  },
+  {
+   "cmd": "env | sort",
+   "equal": false,
+   "cowrie": "COLUMNS=200\nHOME=/home/test\nLINES=60\nLOGNAME=test\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games\nSHELL=/bin/bash\nSHLVL=1\nTERM=vt100\nTMOUT=1800\nUID=2668\nUSER=test",
+   "decoy": "HOME=/home/test\nLESSCLOSE=/usr/bin/lesspipe %s %s\nLESSOPEN=| /usr/bin/lesspipe %s\nLOGNAME=test\nLS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:\nMAIL=/var/mail/test\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games\nPWD=/home/test\nSHELL=/bin/bash\nSHLVL=0\nSSH_CLIENT=172.17.0.1 40120 22\nSSH_CONNECTION=172.17.0.1 40120 172.17.0.2 22\nSSH_TTY=/dev/pts/0\nTERM=vt100\nUSER=test\n_=/usr/bin/env"
+  },
+  {
+   "cmd": "which wget curl python3 perl nc",
+   "equal": true,
+   "cowrie": "/usr/bin/wget\n/usr/bin/curl\n/usr/bin/perl",
+   "decoy": "/usr/bin/wget\n/usr/bin/curl\n/usr/bin/perl"
+  },
+  {
+   "cmd": "crontab -l",
+   "equal": true,
+   "cowrie": "-bash: crontab: command not found",
+   "decoy": "-bash: crontab: command not found"
+  },
+  {
+   "cmd": "last | head -3",
+   "equal": false,
+   "cowrie": "test     pts/0        127.0.0.1        Fri Dec 04 18:04   still logged in\n\nwtmp begins Fri Dec 04 00:01:03 2026",
+   "decoy": "wtmp begins Fri Dec  4 17:31:51 2026"
+  },
+  {
+   "cmd": "mount | head -5",
+   "equal": false,
+   "cowrie": "overlay on / type overlay (ro,relatime,lowerdir=/var/lib/docker/100000.100000/overlay2/l/JPVCF32TVTQ5UVOWA7P3U7GZFS:/var/lib/docker/100000.100000/overlay2/l/B2YUPY7EBXACLFZRDQ6OKEQJLO:/var/lib/docker/100000.100000/overlay2/l/BQGLTB6YA2ASTWDYREFBG6Q5Y7:/var/lib/docker/100000.100000/overlay2/l/FSQUPCFADAU4O4OUCMMFPF6ABS:/var/lib/docker/100000.100000/overlay2/l/BYW2CJPA37WFJSU66JXOO6Z2ID:/var/lib/docker/100000.100000/overlay2/l/UGW3RIR6RAIOSD3U3X4UNYGXZ2:/var/lib/docker/100000.100000/overlay2/l/W422RNDH46YVFA4O46CIZGWROT:/var/lib/docker/100000.100000/overlay2/l/OEJL6QXEV6345S7HCNJNLMGGVC:/var/lib/docker/100000.100000/overlay2/l/ZQSZ6OCNL22FVISR4JE7CWTU57:/var/lib/docker/100000.100000/overlay2/l/YIP2WV3X7CWOBMRKLHJ3JZQBFG:/var/lib/docker/100000.100000/overlay2/l/VBHYVJBKOM6JR2DENZX2OTFJAI:/var/lib/docker/100000.100000/overlay2/l/IEOBRGZFVQEZSQPA24GFBO53UF:/var/lib/docker/100000.100000/overlay2/l/ESQZUDKSGXUATVKB5X4OUSO5WA:/var/lib/docker/100000.100000/overlay2/l/Y6GWCGOXHAQZERBB2YGCU7IJZH,upperdir=/var/lib/docker/100000.100000/overlay2/1d96529f1da0a976b641c509ed70ae244e4146e7324c2c6859b6260d5a10d2f1/diff,workdir=/var/lib/docker/100000.100000/overlay2/1d96529f1da0a976b641c509ed70ae244e4146e7324c2c6859b6260d5a10d2f1/work,nouserxattr)\nproc on /proc type proc (rw,nosuid,nodev,noexec,relatime)\ntmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,uid=100000,gid=100000,inode64)\ndevpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=100005,mode=620,ptmxmode=666)\nsysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)",
+   "decoy": "overlay on / type overlay (ro,relatime,lowerdir=/var/lib/docker/100000.100000/overlay2/l/L2ACTOMONU5N2FMPMREJNLNC2V:/var/lib/docker/100000.100000/overlay2/l/GGGJRXVLLSJO74BEDFQJYJK5OQ:/var/lib/docker/100000.100000/overlay2/l/CLMPRK4RCYZITHRVNYAWOKESX5:/var/lib/docker/100000.100000/overlay2/l/7OVFABD5VYCYB4GCHPRI5X772S:/var/lib/docker/100000.100000/overlay2/l/4EIUTWLTUXYVGPPIGDUQUYU5LR:/var/lib/docker/100000.100000/overlay2/l/MHATJXBG7PGLMJY4JQO3D32XAW:/var/lib/docker/100000.100000/overlay2/l/RTOKZIYIS4SISCJRFFGTCR4SD3:/var/lib/docker/100000.100000/overlay2/l/YC22F6DYV6TMNB4YEQLP64INOO:/var/lib/docker/100000.100000/overlay2/l/57INVVWMS6IOS5QULHADDJU2FX:/var/lib/docker/100000.100000/overlay2/l/LSGOOA6RA2R2K3BBGK5C5DZJN2:/var/lib/docker/100000.100000/overlay2/l/VBHYVJBKOM6JR2DENZX2OTFJAI:/var/lib/docker/100000.100000/overlay2/l/IEOBRGZFVQEZSQPA24GFBO53UF:/var/lib/docker/100000.100000/overlay2/l/ESQZUDKSGXUATVKB5X4OUSO5WA:/var/lib/docker/100000.100000/overlay2/l/Y6GWCGOXHAQZERBB2YGCU7IJZH,upperdir=/var/lib/docker/100000.100000/overlay2/0d3051d79970402fc6a2b857720df7075a642fa88e9282a23c8a53008ee86355/diff,workdir=/var/lib/docker/100000.100000/overlay2/0d3051d79970402fc6a2b857720df7075a642fa88e9282a23c8a53008ee86355/work,nouserxattr)\nproc on /proc type proc (rw,nosuid,nodev,noexec,relatime)\ntmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,uid=100000,gid=100000,inode64)\ndevpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=100005,mode=620,ptmxmode=666)\nsysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)"
+  },
+  {
+   "cmd": "cat /proc/uptime",
+   "equal": true,
+   "cowrie": "8480.25 30262.19",
+   "decoy": "8541.47 30503.25"
+  },
+  {
+   "cmd": "cat /proc/loadavg",
+   "equal": true,
+   "cowrie": "0.16 0.41 0.31 1/1011 83924",
+   "decoy": "0.05 0.33 0.29 1/1014 872"
+  },
+  {
+   "cmd": "dmesg | tail -2",
+   "equal": true,
+   "cowrie": "dmesg: read kernel buffer failed: Operation not permitted",
+   "decoy": "dmesg: read kernel buffer failed: Operation not permitted"
+  },
+  {
+   "cmd": "history | tail -2",
+   "equal": true,
+   "cowrie": "   97  echo \"@@\"c48\n   98  history | tail -2",
+   "decoy": "   97  echo \"@@\"c48\n   98  history | tail -2"
+  },
+  {
+   "cmd": "busybox",
+   "equal": false,
+   "cowrie": "BusyBox v1.20.2 (Debian 1:1.20.0-7) multi-call binary.\nCopyright (C) 1998-2011 Erik Andersen, Rob Landley, Denys Vlasenko\nand others. Licensed under GPLv2.\nSee source distribution for full notice.\n\nUsage: busybox [function] [arguments]...\n   or: busybox --list[-full]\n   or: busybox --install [-s] [DIR]\n   or: function [arguments]...\n\n    BusyBox is a multi-call binary that combines many common Unix\n    utilities into a single executable.  Most people will create a\n    link to busybox for each function they wish to use and BusyBox\n    will act like whatever it was invoked as.\n\nCurrently defined functions:\n    [, [[, adjtimex, ar, arp, arping, ash, awk, basename, blockdev, brctl,\n    bunzip2, bzcat, bzip2, cal, cat, chgrp, chmod, chown, chroot, chvt,\n    clear, cmp, cp, cpio, cttyhack, cut, date, dc, dd, deallocvt, depmod,\n    df, diff, dirname, dmesg, dnsdomainname, dos2unix, du, dumpkmap,\n    dumpleases, echo, egrep, env, expand, expr, false, fgrep, find, fold,\n    free, freeramdisk, ftpget, ftpput, getopt, getty, grep, groups, gunzip,\n    gzip, halt, head, hexdump, hostid, hostname, httpd, hwclock, id,\n    ifconfig, init, insmod, ionice, ip, ipcalc, kill, killall, klogd, last,\n    less, ln, loadfont, loadkmap, logger, login, logname, logread, losetup,\n    ls, lsmod, lzcat, lzma, md5sum, mdev, microcom, mkdir, mkfifo, mknod,\n    mkswap, mktemp, modinfo, modprobe, more, mount, mt, mv, nameif, nc,\n    netstat, nslookup, od, openvt, patch, pidof, ping, ping6, pivot_root,\n    poweroff, printf, ps, pwd, rdate, readlink, realpath, reboot, renice,\n    reset, rev, rm, rmdir, rmmod, route, rpm, rpm2cpio, run-parts, sed, seq,\n    setkeycodes, setsid, sh, sha1sum, sha256sum, sha512sum, sleep, sort,\n    start-stop-daemon, stat, strings, stty, swapoff, swapon, switch_root,\n    sync, sysctl, syslogd, tac, tail, tar, taskset, tee, telnet, test, tftp,\n    time, timeout, top, touch, tr, traceroute, traceroute6, true, tty,\n    udhcpc, udhcpd, umount, uname, uncompress, unexpand, uniq, unix2dos,\n    unlzma, unxz, unzip, uptime, usleep, uudecode, uuencode, vconfig, vi,\n    watch, watchdog, wc, wget, which, who, whoami, xargs, xz, xzcat, yes,\n    zcat",
+   "decoy": "BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) multi-call binary.\nBusyBox is copyrighted by many authors between 1998-2015.\nLicensed under GPLv2. See source distribution for detailed\ncopyright notices.\n\nUsage: busybox [function [arguments]...]\n   or: busybox --list[-full]\n   or: busybox --show SCRIPT\n   or: busybox --install [-s] [DIR]\n   or: function [arguments]...\n\n\tBusyBox is a multi-call binary that combines many common Unix\n\tutilities into a single executable.  Most people will create a\n\tlink to busybox for each function they wish to use and BusyBox\n\twill act like whatever it was invoked as.\n\nCurrently defined functions:\n\t[, [[, acpid, adjtimex, ar, arch, arp, arping, ash, awk, basename, bc, blkdiscard, blockdev, brctl, bunzip2, bzcat, bzip2, cal, cat, chgrp, chmod, chown, chpasswd, chroot, chvt, clear, cmp,\n\tcp, cpio, cttyhack, cut, date, dc, dd, deallocvt, depmod, devmem, df, diff, dirname, dmesg, dnsdomainname, dos2unix, du, dumpkmap, dumpleases, echo, egrep, env, expand, expr, factor,\n\tfallocate, false, fatattr, fgrep, find, fold, free, freeramdisk, fsfreeze, fstrim, ftpget, ftpput, getopt, getty, grep, groups, gunzip, gzip, halt, head, hexdump, hostid, hostname, httpd,\n\thwclock, i2cdetect, i2cdump, i2cget, i2cset, id, ifconfig, ifdown, ifup, init, insmod, ionice, ip, ipcalc, ipneigh, kill, killall, klogd, last, less, link, linux32, linux64, linuxrc, ln,\n\tloadfont, loadkmap, logger, login, logname, logread, losetup, ls, lsmod, lsscsi, lzcat, lzma, lzop, md5sum, mdev, microcom, mkdir, mkdosfs, mke2fs, mkfifo, mknod, mkpasswd, mkswap, mktemp,\n\tmodinfo, modprobe, more, mount, mt, mv, nameif, nc, netstat, nl, nologin, nproc, nsenter, nslookup, nuke, od, openvt, partprobe, paste, patch, pidof, ping, ping6, pivot_root, poweroff,\n\tprintf, ps, pwd, rdate, readlink, realpath, reboot, renice, reset, resume, rev, rm, rmdir, rmmod, route, rpm, rpm2cpio, run-init, run-parts, sed, seq, setkeycodes, setpriv, setsid, sh,\n\tsha1sum, sha256sum, sha512sum, shred, shuf, sleep, sort, ssl_client, start-stop-daemon, stat, strings, stty, svc, svok, swapoff, swapon, switch_root, sync, sysctl, syslogd, tac, tail, tar,\n\ttaskset, tee, telnet, test, tftp, time, timeout, top, touch, tr, traceroute, traceroute6, true, truncate, tty, ubirename, udhcpc, udhcpd, uevent, umount, uname, uncompress, unexpand, uniq,\n\tunix2dos, unlink, unlzma, unshare, unxz, unzip, uptime, usleep, uudecode, uuencode, vconfig, vi, w, watch, watchdog, wc, wget, which, who, whoami, xargs, xxd, xz, xzcat, yes, zcat"
+  },
+  {
+   "cmd": "locale",
+   "equal": true,
+   "cowrie": "LANG=\nLANGUAGE=\nLC_CTYPE=\"POSIX\"\nLC_NUMERIC=\"POSIX\"\nLC_TIME=\"POSIX\"\nLC_COLLATE=\"POSIX\"\nLC_MONETARY=\"POSIX\"\nLC_MESSAGES=\"POSIX\"\nLC_PAPER=\"POSIX\"\nLC_NAME=\"POSIX\"\nLC_ADDRESS=\"POSIX\"\nLC_TELEPHONE=\"POSIX\"\nLC_MEASUREMENT=\"POSIX\"\nLC_IDENTIFICATION=\"POSIX\"\nLC_ALL=",
+   "decoy": "LANG=\nLANGUAGE=\nLC_CTYPE=\"POSIX\"\nLC_NUMERIC=\"POSIX\"\nLC_TIME=\"POSIX\"\nLC_COLLATE=\"POSIX\"\nLC_MONETARY=\"POSIX\"\nLC_MESSAGES=\"POSIX\"\nLC_PAPER=\"POSIX\"\nLC_NAME=\"POSIX\"\nLC_ADDRESS=\"POSIX\"\nLC_TELEPHONE=\"POSIX\"\nLC_MEASUREMENT=\"POSIX\"\nLC_IDENTIFICATION=\"POSIX\"\nLC_ALL="
+  },
+  {
+   "cmd": "ulimit -a | head -3",
+   "equal": false,
+   "cowrie": "",
+   "decoy": "real-time non-blocking time  (microseconds, -R) unlimited\ncore file size              (blocks, -c) unlimited\ndata seg size               (kbytes, -d) unlimited"
+  },
+  {
+   "cmd": "cat /etc/os-release | head -2",
+   "equal": true,
+   "cowrie": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"",
+   "decoy": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\""
+  },
+  {
+   "cmd": "ls -la /home",
+   "equal": false,
+   "cowrie": "total 20\ndrwxr-xr-x  5 root   root   4096 Dec  4 17:51 .\ndrwxr-xr-x 17 root   root   4096 Dec  4 18:03 ..\ndrwx------  4 admin  admin  4096 Dec  4 18:03 admin\ndrwx------  3 deploy deploy 4096 Dec  4 18:03 deploy\ndrwx------  2 test   test   4096 Dec  4 18:03 test",
+   "decoy": "total 4\ndrwxr-xr-x 5 root   root    100 Dec  4 18:04 .\ndrwxr-xr-x 1 root   root   4096 Dec  4 18:04 ..\ndrwx------ 4 admin  admin   160 Oct 25 15:36 admin\ndrwx------ 3 deploy deploy  140 Oct 25 15:36 deploy\ndrwx------ 3 test   test    120 Dec  4 18:06 test"
+  }
+ ]
+}

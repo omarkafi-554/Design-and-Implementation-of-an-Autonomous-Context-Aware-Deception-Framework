@@ -1,0 +1,100 @@
+#!/bin/sh
+set -eu
+IPT=iptables
+EXT_IF=${ACDF_EXT_IF:-ens33}
+SUBNET=172.30.0.0/24
+
+is_ip() { echo "$1" | grep -Eq '^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$'; }
+is_port() { echo "$1" | grep -Eq '^[0-9]{1,5}$' && [ "$1" -ge 1 ] && [ "$1" -le 65535 ]; }
+is_id() { echo "$1" | grep -Eq '^[a-z0-9][a-z0-9-]{0,63}$'; }
+
+in_decoynet() { case "$1" in 172.30.0.*) return 0 ;; *) return 1 ;; esac; }
+
+rule() {
+    printf '%s' "PREROUTING -i $EXT_IF -p tcp -s $2 --dport $3 -m conntrack --ctstate NEW -m comment --comment acdf:rdr:$1 -j DNAT --to-destination $4:$5"
+}
+
+case "${1:-}" in
+check-baseline)
+    problems=""
+    $IPT -t nat -C PREROUTING -i "$EXT_IF" -p tcp --dport 22 -j REDIRECT --to-ports 2222 2>/dev/null \
+      || $IPT -t nat -S PREROUTING | grep -q 'acdf:cowrie-redirect' \
+      || problems="$problems; REDIRECT 22->2222 missing"
+    [ "$(cat /proc/sys/net/ipv4/ip_forward)" = "1" ] || problems="$problems; ip_forward != 1"
+    if [ -n "$problems" ]; then echo "[-]${problems}" >&2; exit 1; fi
+    echo "[+] baseline OK (REDIRECT 22->2222, ip_forward=1)"
+    ;;
+add)
+    [ $# -eq 6 ] || { echo "usage: acdf-redirect add SRC DPORT DIP DPORT2 DECOY_ID" >&2; exit 2; }
+    src=$2 dport=$3 dip=$4 dport2=$5 did=$6
+    is_ip "$src"   || { echo "acdf-redirect: bad SRC $src" >&2; exit 2; }
+    is_ip "$dip"   || { echo "acdf-redirect: bad DIP $dip" >&2; exit 2; }
+    is_port "$dport" && is_port "$dport2" || { echo "acdf-redirect: bad port" >&2; exit 2; }
+    is_id "$did"   || { echo "acdf-redirect: bad DECOY_ID $did" >&2; exit 2; }
+    in_decoynet "$dip" || { echo "acdf-redirect: target $dip is not in $SUBNET" >&2; exit 2; }
+    in_decoynet "$src" && { echo "acdf-redirect: refusing to redirect a decoy address $src" >&2; exit 2; }
+    if $IPT -t nat -C $(rule "$did" "$src" "$dport" "$dip" "$dport2") 2>/dev/null; then
+        echo "[+] rule already present for $did ($src:$dport -> $dip:$dport2)"
+        exit 0
+    fi
+    $IPT -t nat -I $(rule "$did" "$src" "$dport" "$dip" "$dport2")
+    echo "[+] redirect $src:$dport -> $dip:$dport2 (acdf:rdr:$did)"
+    ;;
+remove)
+    [ $# -eq 2 ] || { echo "usage: acdf-redirect remove DECOY_ID" >&2; exit 2; }
+    is_id "$2" || { echo "acdf-redirect: bad DECOY_ID $2" >&2; exit 2; }
+    n=0
+    $IPT -t nat -S PREROUTING | grep -F -- "acdf:rdr:$2" | sed 's/^-A /-D /' |
+    while read -r r; do eval "$IPT -t nat $r"; done
+    left=$($IPT -t nat -S PREROUTING | grep -cF -- "acdf:rdr:$2" || true)
+    echo "[+] removed rules for $2 (remaining with this id: $left)"
+    ;;
+flush)
+    $IPT -t nat -S PREROUTING | grep -- 'acdf:rdr:' | sed 's/^-A /-D /' |
+    while read -r r; do eval "$IPT -t nat $r"; done
+    echo "[+] flushed acdf:rdr rules ($($IPT -t nat -S PREROUTING | grep -c -- 'acdf:rdr:' || true) left)"
+    ;;
+list)
+    $IPT -t nat -S PREROUTING | grep -E -- 'acdf:(rdr:|mtd-)' || true
+    ;;
+hide)
+    [ $# -eq 4 ] || { echo "usage: acdf-redirect hide SRC DPORT DECOY_ID" >&2; exit 2; }
+    src=$2 dport=$3 did=$4
+    is_ip "$src" && is_port "$dport" && is_id "$did" || { echo "acdf-redirect: bad argument" >&2; exit 2; }
+    in_decoynet "$src" && { echo "acdf-redirect: refusing a decoy address $src" >&2; exit 2; }
+    r="PREROUTING -i $EXT_IF -p tcp -s $src --dport $dport -m conntrack --ctstate NEW -m comment --comment acdf:rdr:$did -j RETURN"
+    $IPT -t nat -C $r 2>/dev/null || $IPT -t nat -I $r
+    echo "[+] hide $src:$dport ($did)"
+    ;;
+mtd-open)
+    [ $# -eq 4 ] || { echo "usage: acdf-redirect mtd-open PORT DIP DPORT2" >&2; exit 2; }
+    port=$2 dip=$3 dport2=$4
+    is_port "$port" && is_port "$dport2" && is_ip "$dip" || { echo "acdf-redirect: bad argument" >&2; exit 2; }
+    [ "$port" -ge 1024 ] || { echo "acdf-redirect: alias port $port must be >= 1024" >&2; exit 2; }
+    in_decoynet "$dip" || { echo "acdf-redirect: target $dip is not in $SUBNET" >&2; exit 2; }
+    if ss -Hltn "sport = :$port" 2>/dev/null | grep -q .; then
+        echo "acdf-redirect: a real service listens on $port: never shadowed" >&2; exit 3
+    fi
+    $IPT -t nat -S PREROUTING | grep -q -- "acdf:dnat-$port[\" ]" && { echo "acdf-redirect: $port has a permanent DNAT" >&2; exit 2; }
+    r="PREROUTING -i $EXT_IF -p tcp --dport $port -m comment --comment acdf:mtd-$port -j DNAT --to-destination $dip:$dport2"
+    $IPT -t nat -C $r 2>/dev/null || $IPT -t nat -A $r
+    echo "[+] mtd open $port -> $dip:$dport2"
+    ;;
+mtd-close)
+    [ $# -eq 2 ] && is_port "$2" || { echo "usage: acdf-redirect mtd-close PORT" >&2; exit 2; }
+    $IPT -t nat -S PREROUTING | grep -E -- "acdf:mtd-$2(\"| |\$)" | sed 's/^-A /-D /' |
+    while read -r r; do eval "$IPT -t nat $r"; done
+    echo "[+] mtd closed $2"
+    ;;
+mtd-flush)
+    $IPT -t nat -S PREROUTING | grep -- 'acdf:mtd-' | sed 's/^-A /-D /' |
+    while read -r r; do eval "$IPT -t nat $r"; done
+    echo "[+] mtd flushed ($($IPT -t nat -S PREROUTING | grep -c -- 'acdf:mtd-' || true) left)"
+    ;;
+conns)
+    [ $# -eq 2 ] && is_ip "$2" || { echo "usage: acdf-redirect conns DIP" >&2; exit 2; }
+    conntrack -L 2>/dev/null | grep -E "ESTABLISHED" | grep -c "=$2 " || true
+    ;;
+*)
+    echo "usage: acdf-redirect check-baseline|add|remove|flush|list|conns|hide|mtd-open|mtd-close|mtd-flush" >&2; exit 2 ;;
+esac

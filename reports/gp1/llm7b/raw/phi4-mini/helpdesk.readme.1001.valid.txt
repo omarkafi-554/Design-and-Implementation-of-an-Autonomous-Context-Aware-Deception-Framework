@@ -1,0 +1,21 @@
+# IT Helpdesk
+The IT Helpdesk application is used for managing IT support tickets, tracking user issues, and providing timely resolutions. This web application facilitates communication between IT staff and end-users to streamline support processes.
+
+## Deployment
+1. Log in to app02 as the root user.
+2. Install the IT Helpdesk application using the package manager.
+3. Configure the MariaDB database by connecting to db01.internal as the app_rw user.
+4. Create the "helpdesk" database and tables "users" and "tickets".
+5. Set up the application to connect to the MariaDB database using the appropriate credentials.
+6. Deploy the web application on app02 and ensure it is accessible to users.
+
+## Maintenance
+- Backups: Perform daily backups of the "helpdesk" database to a secure location.
+- Log rotation: Configure log rotation under /logs to manage log file sizes and prevent excessive disk usage.
+- Mail: Set up mail forwarding via mail.internal for sending and receiving notifications.
+
+## Changelog
+- 2026-03-15: Added new ticket categories.
+- 2026-07-22: Improved search functionality for tickets.
+- 2026-09-10: Added user profile customization options.
+- 2026-11-02: Implemented new reporting features for IT staff.

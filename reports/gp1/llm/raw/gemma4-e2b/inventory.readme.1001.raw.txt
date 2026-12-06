@@ -1,0 +1,20 @@
+# Inventory Management
+This application is the central system for tracking all product inventory, managing stock levels, processing incoming and outgoing stock movements, and providing real-time visibility into ACME Corp.'s current inventory status.
+
+## Deployment
+1. Ensure the application binaries are correctly deployed and running on the server app02.
+2. Verify connectivity between app02 and the database server db01.internal.
+3. Confirm the application service account app_rw has the necessary read/write permissions on the inventory database.
+4. Validate that the application successfully connects to the MariaDB database inventory on db01.internal.
+5. Confirm that all necessary environment variables pointing to inventory.internal are set correctly.
+
+## Maintenance
+* Perform a full database backup of inventory.internal nightly.
+* Rotate log files located in /logs to prevent disk space issues.
+* Send critical error alerts via email to @inventory.internal.
+
+## Changelog
+- 2026-01-15: Initial deployment of Inventory Management v1.0.
+- 2026-03-22: Implemented stock move transaction logging.
+- 2026-06-10: Performance optimization for product search queries.
+- 2026-10-28: Security patch applied for database connection handling.

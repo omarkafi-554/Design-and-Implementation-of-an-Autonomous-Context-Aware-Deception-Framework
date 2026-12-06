@@ -1,0 +1,24 @@
+### R019 | ACME Corp - Inventory Management | docs/README.md (web server)
+
+# Inventory Management
+The Inventory Management application is used for tracking and managing the inventory levels of products within ACME Corp. It allows employees to record the arrival of new stock, monitor current inventory levels, and manage stock movements.
+
+## Deployment
+1. Connect to the server app02 via SSH.
+2. Install the required dependencies using the package manager.
+3. Clone the Inventory Management repository into the appropriate directory on app02.
+4. Configure the application to connect to the MariaDB database "inventory" on host db01.internal using the service account "app_rw".
+5. Set up the database tables "products" and "stock_moves" on db01.internal.
+6. Start the Inventory Management application on app02.
+
+## Maintenance
+- Perform regular backups of the database on db01.internal.
+- Rotate logs under /logs on app02.
+- Configure mail notifications via mail.internal for inventory alerts.
+
+## Changelog
+- 2026-01-06: Initial deployment of Inventory Management.
+- 2026-03-15: Added new table "stock_moves" to the database.
+- 2026-06-22: Improved backup process for faster recovery.
+- 2026-09-01: Updated log rotation configuration for better performance.
+- 2026-11-02: Fixed bug causing incorrect inventory counts.

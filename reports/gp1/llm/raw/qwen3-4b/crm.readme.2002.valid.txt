@@ -1,0 +1,26 @@
+# Sales CRM
+
+Sales CRM is a web application designed to manage customer interactions, track sales pipelines, and automate lead follow-ups for ACME Corp. It enables sales teams to record and monitor leads, manage deals, and generate reports to improve conversion rates and forecasting accuracy. The system is accessible via a secure internal interface and integrates with email and calendar tools for seamless workflow.
+
+## Deployment
+
+1. Access the server app02 via SSH using the service account app_rw.  
+2. Start the application container using the command `docker-compose -f production.yml up -d`.  
+3. Ensure the MariaDB database "crm" on host db01.internal is accessible via the service account app_rw.  
+4. Verify the application is running by navigating to http://crm.internal in a browser.  
+5. Validate database connectivity by checking the presence of tables leads and deals in the crm database.  
+6. Confirm that the application can authenticate and retrieve data from db01.internal through the app_rw service account.
+
+## Maintenance
+
+- Daily backups of the crm database are performed on db01.internal and stored in /backups/crm.  
+- Log rotation is managed automatically via cron jobs under the /logs directory.  
+- System alerts and error notifications are sent via mail.internal using the internal mail server.  
+- All maintenance tasks are logged and monitored by the system administrator at admin@crm.internal.
+
+## Changelog
+
+- 2026-01-15: Added lead scoring functionality to prioritize high-value leads.  
+- 2026-04-03: Implemented automated deal status transitions based on stage changes.  
+- 2026-08-12: Fixed a bug in deal pipeline visualization causing incorrect stage counts.  
+- 2026-11-01: Updated authentication flow to support two-factor login for admin users.

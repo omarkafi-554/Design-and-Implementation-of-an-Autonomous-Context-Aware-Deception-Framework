@@ -1,0 +1,27 @@
+### R020 | ACME Corp - Billing Portal | docs/README.md (web server)
+
+# Billing Portal
+
+The Billing Portal is an internal web application used for managing and processing invoices, payments, and customer accounts for ACME Corp. It provides an intuitive interface for billing staff to handle all aspects of the company's billing operations.
+
+## Deployment
+
+1. Deploy the application files to the server app02.
+2. Configure the MariaDB database "billing" on the host db01.internal.
+3. Create the necessary tables: accounts and payments.
+4. Set up the service account "app_rw" for database access.
+5. Configure the web server to point to the deployed application files on app02.
+6. Test the application to ensure it connects to the MariaDB database and functions correctly.
+
+## Maintenance
+
+- Backups: Perform daily backups of the MariaDB database "billing" on db01.internal.
+- Log rotation: Rotate logs under /logs on app02 every week.
+- Mail: Send notifications via mail.internal.
+
+## Changelog
+
+- 2026-01-06: Added new payment processing feature.
+- 2026-04-15: Improved security for database access.
+- 2026-08-23: Updated user interface for better usability.
+- 2026-11-02: Added support for recurring billing.

@@ -1,0 +1,74 @@
+{
+ "image": "acdf/web:0.1",
+ "image_id": "sha256:398638c463f6d384bfafc1800cbd5c31c542a65a770653a244d40b3cfa188a5a",
+ "size_bytes": 10315617,
+ "checks": [
+  {
+   "check": "1 ready within 5 s",
+   "ok": true,
+   "detail": "acdf-decoy web ready host=portal org=Contoso Ltdscript\n"
+  },
+  {
+   "check": "1b hardening: no capability at all, user nginx",
+   "ok": true,
+   "detail": "{'CapAdd': None, 'Memory': 268435456, 'NanoCpus': 500000000, 'PidsLimit': 64, 'User': 'nginx'}"
+  },
+  {
+   "check": "2 Server header hides the version",
+   "ok": true,
+   "detail": "nginx"
+  },
+  {
+   "check": "3 pages carry DECOY_ORG",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "3b unsafe characters removed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "4 login POST -> 401 Invalid",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "check": "4b login GET -> 405",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "5 honey files served",
+   "ok": true,
+   "detail": "(200, 200, 200)"
+  },
+  {
+   "check": "5b unknown path -> 404",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "6 every request logged as JSON",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "check": "6b login form captured",
+   "ok": true,
+   "detail": "[{'time': '2026-10-22T23:51:22+00:00', 'src': '172.17.0.1', 'method': 'POST', 'uri': '/admin/login', 'status': 401, 'bytes': 180, 'ua': 'acdf-test/0.1', 'host': '127.0.0.1', 'body': 'username=admin&password=Winter2026%21'}]"
+  },
+  {
+   "check": "7 nginx processes run as nginx",
+   "ok": true,
+   "detail": "USER     COMMAND\nnginx    nginx: master process nginx -e stderr -g daemon off;\nnginx    tail -F -n +1 /tmp/access.json\nnginx    nginx: worker process\nnginx    ps -o user,args\n"
+  },
+  {
+   "check": "7b root fs read-only",
+   "ok": true,
+   "detail": "touch: /etc/acdf_probe: Read-only file system\n"
+  }
+ ],
+ "passed": 13,
+ "failed": 0
+}

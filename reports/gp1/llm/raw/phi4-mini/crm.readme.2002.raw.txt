@@ -1,0 +1,44 @@
+# Sales CRM
+The Sales CRM application is used to manage customer relationships and sales activities. It helps track leads, manage deals, and analyze sales performance to improve business outcomes.
+
+## Deployment
+1. Log in to the server app02 as the user app_rw.
+2. Download the latest version of the Sales CRM application from the internal repository.
+3. Extract the downloaded file and move it to the appropriate directory (/var/www/sales-crm/).
+4. Set up the MariaDB database "crm" on the host db01.internal by running the following commands:
+```
+mysql -h db01.internal -u root -p
+CREATE DATABASE crm;
+USE crm;
+CREATE TABLE leads (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), contact_info TEXT);
+CREATE TABLE deals (id INT AUTO_INCREMENT PRIMARY KEY, lead_id INT, status VARCHAR(255), amount DECIMAL(10,2));
+```
+5. Configure the Sales CRM application to connect to the MariaDB database "crm" by setting the following environment variables:
+```
+export DATABASE_URL=mysql://app_rw:password@db01.internal/crm
+export DATABASE_USER=app_rw
+export DATABASE_PASSWORD=password
+```
+6. Start the Sales CRM application by running the following command:
+```
+./start-sales-crm.sh
+```
+
+## Maintenance
+- Backups: Perform daily backups of the MariaDB database "crm" using the following command:
+```
+mysqldump -u app_rw -p -h db01.internal crm > /var/backups/crm-backup-$(date +\%Y\%m\%d).sql
+```
+- Log rotation: Configure log rotation for the Sales CRM application logs under /logs/sales-crm/logs to rotate logs daily and keep 7 days of logs.
+- Mail: Configure the Sales CRM application to send emails via mail.internal using the following settings:
+```
+SMTP_HOST=smtp://mail.internal:25
+SMTP_USER=smtp_user@crm.internal
+SMTP_PASSWORD=secret_password
+```
+
+## Changelog
+- 2026-05-15: Added support for new CRM version 2.1.
+- 2026-08-20: Fixed issue with duplicate lead entries in the leads table.
+- 2026-10-02: Improved performance of the deals table by adding an index on the status column.
+- 2026-11-01: Added new reporting feature to visualize sales trends over time.

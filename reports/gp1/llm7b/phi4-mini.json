@@ -1,0 +1,465 @@
+{
+ "model": "phi4-mini",
+ "experiment": "7b",
+ "sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+ "llama_cpp_python": "0.3.34",
+ "settings": {
+  "n_ctx": 4096,
+  "temperature": 0.7,
+  "top_p": 0.9
+ },
+ "max_tokens": {
+  "readme": 600,
+  "applog": 1500,
+  "audit": 1100
+ },
+ "load_s": 6.4,
+ "day": "2026-11-02",
+ "items": [
+  {
+   "persona": "billing",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 38.92,
+   "tokens": 252,
+   "tok_s": 6.47,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "billing",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 36.41,
+   "tokens": 270,
+   "tok_s": 7.42,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "billing",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "email domain company.com"
+   ],
+   "seconds": 169.08,
+   "tokens": 1026,
+   "tok_s": 6.07,
+   "finish": "stop",
+   "retries": [
+    {
+     "seed": 1101,
+     "ok": false,
+     "problems": [
+      "email domain company.com"
+     ],
+     "seconds": 167.12,
+     "finish": "stop"
+    },
+    {
+     "seed": 1201,
+     "ok": true,
+     "problems": [],
+     "seconds": 164.08,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "persona": "billing",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 143.05,
+   "tokens": 897,
+   "tok_s": 6.27,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "billing",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "not JSON with entries"
+   ],
+   "seconds": 189.23,
+   "tokens": 1100,
+   "tok_s": 5.81,
+   "finish": "length",
+   "retries": [
+    {
+     "seed": 1101,
+     "ok": false,
+     "problems": [
+      "not JSON with entries"
+     ],
+     "seconds": 189.8,
+     "finish": "length"
+    },
+    {
+     "seed": 1201,
+     "ok": false,
+     "problems": [
+      "not JSON with entries"
+     ],
+     "seconds": 188.73,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "persona": "billing",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 96.97,
+   "tokens": 586,
+   "tok_s": 6.04,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "crm",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 45.97,
+   "tokens": 312,
+   "tok_s": 6.79,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "crm",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 40.16,
+   "tokens": 300,
+   "tok_s": 7.47,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "crm",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 158.68,
+   "tokens": 951,
+   "tok_s": 5.99,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "crm",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 171.35,
+   "tokens": 1058,
+   "tok_s": 6.17,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "crm",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "not JSON with entries"
+   ],
+   "seconds": 205.05,
+   "tokens": 1100,
+   "tok_s": 5.36,
+   "finish": "length",
+   "retries": [
+    {
+     "seed": 1101,
+     "ok": false,
+     "problems": [
+      "not JSON with entries"
+     ],
+     "seconds": 209.67,
+     "finish": "length"
+    },
+    {
+     "seed": 1201,
+     "ok": false,
+     "problems": [
+      "not JSON with entries"
+     ],
+     "seconds": 206.99,
+     "finish": "length"
+    }
+   ]
+  },
+  {
+   "persona": "crm",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 115.75,
+   "tokens": 593,
+   "tok_s": 5.12,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 54.07,
+   "tokens": 268,
+   "tok_s": 4.96,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 52.56,
+   "tokens": 255,
+   "tok_s": 4.85,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 166.84,
+   "tokens": 889,
+   "tok_s": 5.33,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 198.3,
+   "tokens": 1020,
+   "tok_s": 5.14,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 130.62,
+   "tokens": 668,
+   "tok_s": 5.11,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 122.1,
+   "tokens": 660,
+   "tok_s": 5.41,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 37.85,
+   "tokens": 232,
+   "tok_s": 6.13,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 34.24,
+   "tokens": 246,
+   "tok_s": 7.18,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 179.84,
+   "tokens": 872,
+   "tok_s": 4.85,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 132.21,
+   "tokens": 746,
+   "tok_s": 5.64,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 114.41,
+   "tokens": 589,
+   "tok_s": 5.15,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "hr",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 104.67,
+   "tokens": 574,
+   "tok_s": 5.48,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "inventory",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 46.17,
+   "tokens": 268,
+   "tok_s": 5.8,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "inventory",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 36.61,
+   "tokens": 260,
+   "tok_s": 7.1,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "inventory",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "email domain company.com"
+   ],
+   "seconds": 164.96,
+   "tokens": 880,
+   "tok_s": 5.33,
+   "finish": "stop",
+   "retries": [
+    {
+     "seed": 1101,
+     "ok": true,
+     "problems": [],
+     "seconds": 174.75,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "persona": "inventory",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "email domain internal.com"
+   ],
+   "seconds": 167.84,
+   "tokens": 993,
+   "tok_s": 5.92,
+   "finish": "stop",
+   "retries": [
+    {
+     "seed": 2102,
+     "ok": true,
+     "problems": [],
+     "seconds": 139.98,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "persona": "inventory",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 120.36,
+   "tokens": 654,
+   "tok_s": 5.43,
+   "finish": "stop",
+   "retries": []
+  },
+  {
+   "persona": "inventory",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 100.68,
+   "tokens": 557,
+   "tok_s": 5.53,
+   "finish": "stop",
+   "retries": []
+  }
+ ],
+ "peak_rss_mib": 4401.2,
+ "validity": 0.833,
+ "validity_at3": 0.933,
+ "mean_attempts_to_valid": 1.14
+}

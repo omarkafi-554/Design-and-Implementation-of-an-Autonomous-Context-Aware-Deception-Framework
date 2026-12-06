@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 09:15:23",
+   "user": "n.saleh",
+   "action": "UPDATE",
+   "detail": "Updated deal #4567 with new contact info."
+  },
+  {
+   "ts": "2026-10-31 10:03:47",
+   "user": "s.wright",
+   "action": "CREATE",
+   "detail": "Created new lead with name 'Jane Doe'."
+  },
+  {
+   "ts": "2026-10-31 11:20:18",
+   "user": "o.khoury",
+   "action": "DELETE",
+   "detail": "Deleted obsolete contact record."
+  },
+  {
+   "ts": "2026-10-31 12:45:02",
+   "user": "j.haddad",
+   "action": "EXPORT",
+   "detail": "Exported leads for Q4 analysis."
+  },
+  {
+   "ts": "2026-10-31 13:15:55",
+   "user": "j.mansour",
+   "action": "LOGIN",
+   "detail": "User j.mansour logged into CRM."
+  },
+  {
+   "ts": "2026-10-31 14:03:30",
+   "user": "a.green",
+   "action": "PASSWORD_RESET",
+   "detail": "User a.green reset their password."
+  },
+  {
+   "ts": "2026-10-31 15:21:45",
+   "user": "m.khoury",
+   "action": "LOGOUT",
+   "detail": "User m.khoury logged out of CRM."
+  },
+  {
+   "ts": "2026-10-31 16:37:10",
+   "user": "r.scott",
+   "action": "UPDATE",
+   "detail": "Updated deal #9876 with new status 'won'."
+  },
+  {
+   "ts": "2026-10-31 17:48:22",
+   "user": "n.saleh",
+   "action": "CREATE",
+   "detail": "Created new contact for 'XYZ Corp'."
+  },
+  {
+   "ts": "2026-10-31 18:55:01",
+   "user": "j.haddad",
+   "action": "DELETE",
+   "detail": "Deleted outdated deal #6543."
+  },
+  {
+   "ts": "2026-10-31 19:30:45",
+   "user": "j.mansour",
+   "action": "EXPORT",
+   "detail": "Exported deals for end-of-month summary."
+  },
+  {
+   "ts": "2026-10-31 20:45:33",
+   "user": "a.green",
+   "action": "LOGOUT",
+   "detail": "User a.green logged out of CRM."
+  },
+  {
+   "ts": "2026-10-31 21:52:10",
+   "user": "m.khoury",
+   "action": "LOGIN",
+   "detail": "User m.khoury logged into CRM."
+  }
+ ]
+}

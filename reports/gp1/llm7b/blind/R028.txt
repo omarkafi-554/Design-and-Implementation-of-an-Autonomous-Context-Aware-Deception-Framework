@@ -1,0 +1,27 @@
+### R028 | ACME Corp - IT Helpdesk | docs/README.md (web server)
+
+# IT Helpdesk
+
+Internal application of ACME Corp for the it helpdesk team. Data is stored in the `helpdesk` database (users, tickets).
+
+## Deployment
+
+1. Connect to app02 with your admin account.
+2. Pull the release tag into /opt/app and install the dependencies.
+3. Run the database migrations against `helpdesk` on db01.internal (service account `app_rw`).
+4. Restart the application service and check /logs/app.log for errors.
+5. Open the administration area and confirm the version number.
+
+## Maintenance
+
+- Nightly database backup on db01.internal.
+- Logs under /logs are rotated weekly.
+- Notifications are sent through mail.internal.
+
+## Changelog
+
+- 2026-04-17: Updated database connection pool settings
+- 2026-06-03: Added audit entries for record exports
+- 2026-08-10: Moved mail delivery to the internal relay
+
+Contact: it-admin@helpdesk.internal

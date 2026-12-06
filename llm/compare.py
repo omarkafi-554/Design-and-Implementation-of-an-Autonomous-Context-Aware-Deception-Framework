@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+"""compare.py - the pre-registered model comparison (GP1 Week 7, task 1; rule: llm/SELECTION_RULE.md).
+
+  .venv-llm/bin/python llm/compare.py run              # all models, one subprocess each (clean RSS)
+  .venv-llm/bin/python llm/compare.py run --model X    # one model only
+  .venv-llm/bin/python llm/compare.py blind            # build the blind rating set (after run)
+
+run: every model x 5 personas x 3 artifacts x SEEDS, the same prompts and settings; first attempt
+only (no retries: the validity rate is measured, not repaired). Per model: reports/gp1/llm/<model>.json
+(load time, peak RSS of its own process, SHA-256 of the GGUF, per item: VALID result and problems,
+seconds, tokens, tokens/s) and every raw output in reports/gp1/llm/raw/<model>/ (also the rejected).
+blind: one item per (persona, artifact) per condition - the 3 models (first VALID output among the
+seeds) and the TEMPLATE baseline - shuffled with a fixed seed, written as blind/R###.txt with a
+neutral header; the key (which condition is which code) goes to blind_key.json: raters do not open it."""
 import argparse
 import datetime
 import json
@@ -9,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import honeyfiles as H
+import honeyfiles as H  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "reports", "gp1", "llm")
@@ -18,6 +31,7 @@ DAY_FILE = os.path.join(OUT, "comparison_day.txt")
 
 
 def comparison_day():
+    """One fixed 'today' for the whole comparison (prompts and VALID date ranges)."""
     os.makedirs(OUT, exist_ok=True)
     if not os.path.exists(DAY_FILE):
         open(DAY_FILE, "w").write(datetime.date.today().isoformat())
@@ -55,7 +69,7 @@ def run_one(name):
 
 
 def run_all(models):
-    for m in models:
+    for m in models:          # a fresh process per model: its own peak RSS, no memory carried over
         rc = subprocess.call([sys.executable, os.path.abspath(__file__), "run", "--model", m])
         if rc:
             print(f"[-] {m}: failed (exit {rc}); recorded as not eligible", flush=True)
@@ -85,7 +99,7 @@ def blind(models):
              "audit": "audit_log table rows (database)"}
     k = 0
     for cond, pn, art, text in items:
-        if text is None:
+        if text is None:                                   # no valid output for this cell
             key[f"MISSING-{cond}-{pn}-{art}"] = {"condition": cond, "persona": pn, "artifact": art, "missing": True}
             continue
         k += 1

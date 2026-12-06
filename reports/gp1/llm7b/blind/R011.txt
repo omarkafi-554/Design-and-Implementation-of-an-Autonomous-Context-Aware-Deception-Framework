@@ -1,0 +1,96 @@
+### R011 | ACME Corp - Billing Portal | audit_log table rows (database)
+
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 00:15:30",
+   "user": "p.taylor",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the Billing Portal."
+  },
+  {
+   "ts": "2026-10-31 00:22:10",
+   "user": "l.nasser",
+   "action": "LOGIN",
+   "detail": "User l.nasser accessed the system for billing tasks."
+  },
+  {
+   "ts": "2026-10-31 00:45:05",
+   "user": "e.turner",
+   "action": "CREATE",
+   "detail": "A new customer account was successfully created."
+  },
+  {
+   "ts": "2026-10-31 01:05:40",
+   "user": "l.young",
+   "action": "UPDATE",
+   "detail": "Payment status for account 1001 was updated."
+  },
+  {
+   "ts": "2026-10-31 01:30:15",
+   "user": "f.hall",
+   "action": "EXPORT",
+   "detail": "Export of monthly payment records initiated."
+  },
+  {
+   "ts": "2026-10-31 02:11:55",
+   "user": "e.mansour",
+   "action": "LOGIN",
+   "detail": "e.mansour logged in to review outstanding invoices."
+  },
+  {
+   "ts": "2026-10-31 02:40:00",
+   "user": "p.taylor",
+   "action": "LOGOUT",
+   "detail": "p.taylor logged out of the Billing Portal."
+  },
+  {
+   "ts": "2026-11-01 00:05:12",
+   "user": "l.nasser",
+   "action": "LOGIN",
+   "detail": "l.nasser logged in to process a new payment."
+  },
+  {
+   "ts": "2026-11-01 00:35:50",
+   "user": "l.young",
+   "action": "UPDATE",
+   "detail": "The billing amount for account 1002 was adjusted."
+  },
+  {
+   "ts": "2026-11-01 01:15:25",
+   "user": "t.hall",
+   "action": "CREATE",
+   "detail": "A new payment record was created for customer XYZ."
+  },
+  {
+   "ts": "2026-11-01 02:00:00",
+   "user": "e.turner",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset request processed for user l.nasser."
+  },
+  {
+   "ts": "2026-11-01 02:33:45",
+   "user": "f.hall",
+   "action": "DELETE",
+   "detail": "An old, invalid payment record was deleted from the system."
+  },
+  {
+   "ts": "2026-11-02 00:01:00",
+   "user": "j.young",
+   "action": "LOGIN",
+   "detail": "j.young accessed the portal to check account balances."
+  },
+  {
+   "ts": "2026-11-02 01:45:10",
+   "user": "e.mansour",
+   "action": "EXPORT",
+   "detail": "Export of all active account details was performed."
+  },
+  {
+   "ts": "2026-11-02 23:59:59",
+   "user": "p.taylor",
+   "action": "LOGOUT",
+   "detail": "p.taylor completed their session and logged out."
+  }
+ ]
+}

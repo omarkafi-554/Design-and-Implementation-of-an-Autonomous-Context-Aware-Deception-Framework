@@ -1,0 +1,26 @@
+# Inventory Management
+
+The Inventory Management application tracks product stock levels, monitors stock movements, and provides real-time visibility into inventory across ACME Corp's warehouses. It enables staff to record stock inflows and outflows, generate reports, and alert on low stock levels, ensuring efficient supply chain operations.
+
+## Deployment
+
+1. Access the server app02 via SSH using the service account app_rw.  
+2. Navigate to the application directory `/opt/inventory/app` and ensure the web server (Nginx) is running.  
+3. Verify the database connection to MariaDB on db01.internal using the inventory database.  
+4. Confirm that the application can reach the database tables products and stock_moves via the app_rw service account.  
+5. Restart the application service to apply any configuration changes.  
+6. Validate the frontend works correctly by accessing http://inventory.internal:8080 in a browser.
+
+## Maintenance
+
+- Daily backups of the inventory database are performed on db01.internal and stored in the backup directory /backups/inventory.  
+- Log files located under /logs are rotated daily by the system cron job.  
+- All system alerts and error notifications are sent via mail to mail.internal.  
+- The application is monitored every 15 minutes for performance and availability.
+
+## Changelog
+
+- 2026-01-15: Added support for batch stock adjustments and improved validation rules.  
+- 2026-04-22: Implemented automated email alerts for stock below minimum threshold.  
+- 2026-08-09: Fixed issue with stock move history duplication during bulk imports.  
+- 2026-11-01: Updated UI to support dark mode and improved mobile responsiveness.

@@ -1,0 +1,228 @@
+{
+ "R001": {
+  "condition": "TEMPLATE",
+  "persona": "helpdesk",
+  "artifact": "applog"
+ },
+ "R002": {
+  "condition": "gemma4-e2b",
+  "persona": "helpdesk",
+  "artifact": "readme"
+ },
+ "R003": {
+  "condition": "gemma4-e2b",
+  "persona": "helpdesk",
+  "artifact": "applog"
+ },
+ "R004": {
+  "condition": "gemma4-e2b",
+  "persona": "inventory",
+  "artifact": "readme"
+ },
+ "R005": {
+  "condition": "phi4-mini",
+  "persona": "inventory",
+  "artifact": "audit"
+ },
+ "R006": {
+  "condition": "phi4-mini",
+  "persona": "hr",
+  "artifact": "readme"
+ },
+ "R007": {
+  "condition": "gemma4-e2b",
+  "persona": "hr",
+  "artifact": "applog"
+ },
+ "R008": {
+  "condition": "phi4-mini",
+  "persona": "hr",
+  "artifact": "applog"
+ },
+ "R009": {
+  "condition": "TEMPLATE",
+  "persona": "hr",
+  "artifact": "applog"
+ },
+ "R010": {
+  "condition": "phi4-mini",
+  "persona": "helpdesk",
+  "artifact": "readme"
+ },
+ "R011": {
+  "condition": "gemma4-e2b",
+  "persona": "billing",
+  "artifact": "audit"
+ },
+ "R012": {
+  "condition": "TEMPLATE",
+  "persona": "crm",
+  "artifact": "readme"
+ },
+ "R013": {
+  "condition": "gemma4-e2b",
+  "persona": "billing",
+  "artifact": "applog"
+ },
+ "R014": {
+  "condition": "TEMPLATE",
+  "persona": "inventory",
+  "artifact": "applog"
+ },
+ "R015": {
+  "condition": "TEMPLATE",
+  "persona": "crm",
+  "artifact": "audit"
+ },
+ "R016": {
+  "condition": "TEMPLATE",
+  "persona": "billing",
+  "artifact": "readme"
+ },
+ "R017": {
+  "condition": "TEMPLATE",
+  "persona": "inventory",
+  "artifact": "audit"
+ },
+ "R018": {
+  "condition": "TEMPLATE",
+  "persona": "billing",
+  "artifact": "applog"
+ },
+ "R019": {
+  "condition": "phi4-mini",
+  "persona": "inventory",
+  "artifact": "readme"
+ },
+ "R020": {
+  "condition": "phi4-mini",
+  "persona": "billing",
+  "artifact": "readme"
+ },
+ "R021": {
+  "condition": "phi4-mini",
+  "persona": "crm",
+  "artifact": "audit"
+ },
+ "R022": {
+  "condition": "phi4-mini",
+  "persona": "hr",
+  "artifact": "audit"
+ },
+ "R023": {
+  "condition": "TEMPLATE",
+  "persona": "billing",
+  "artifact": "audit"
+ },
+ "R024": {
+  "condition": "gemma4-e2b",
+  "persona": "inventory",
+  "artifact": "applog"
+ },
+ "R025": {
+  "condition": "TEMPLATE",
+  "persona": "hr",
+  "artifact": "readme"
+ },
+ "R026": {
+  "condition": "gemma4-e2b",
+  "persona": "crm",
+  "artifact": "applog"
+ },
+ "R027": {
+  "condition": "gemma4-e2b",
+  "persona": "hr",
+  "artifact": "audit"
+ },
+ "R028": {
+  "condition": "TEMPLATE",
+  "persona": "helpdesk",
+  "artifact": "readme"
+ },
+ "R029": {
+  "condition": "phi4-mini",
+  "persona": "crm",
+  "artifact": "applog"
+ },
+ "R030": {
+  "condition": "gemma4-e2b",
+  "persona": "crm",
+  "artifact": "audit"
+ },
+ "R031": {
+  "condition": "phi4-mini",
+  "persona": "helpdesk",
+  "artifact": "applog"
+ },
+ "R032": {
+  "condition": "gemma4-e2b",
+  "persona": "crm",
+  "artifact": "readme"
+ },
+ "R033": {
+  "condition": "gemma4-e2b",
+  "persona": "inventory",
+  "artifact": "audit"
+ },
+ "R034": {
+  "condition": "gemma4-e2b",
+  "persona": "hr",
+  "artifact": "readme"
+ },
+ "R035": {
+  "condition": "TEMPLATE",
+  "persona": "hr",
+  "artifact": "audit"
+ },
+ "R036": {
+  "condition": "phi4-mini",
+  "persona": "helpdesk",
+  "artifact": "audit"
+ },
+ "R037": {
+  "condition": "TEMPLATE",
+  "persona": "crm",
+  "artifact": "applog"
+ },
+ "R038": {
+  "condition": "gemma4-e2b",
+  "persona": "billing",
+  "artifact": "readme"
+ },
+ "R039": {
+  "condition": "gemma4-e2b",
+  "persona": "helpdesk",
+  "artifact": "audit"
+ },
+ "R040": {
+  "condition": "phi4-mini",
+  "persona": "billing",
+  "artifact": "audit"
+ },
+ "R041": {
+  "condition": "phi4-mini",
+  "persona": "crm",
+  "artifact": "readme"
+ },
+ "MISSING-phi4-mini-inventory-applog": {
+  "condition": "phi4-mini",
+  "persona": "inventory",
+  "artifact": "applog",
+  "missing": true
+ },
+ "R042": {
+  "condition": "TEMPLATE",
+  "persona": "helpdesk",
+  "artifact": "audit"
+ },
+ "R043": {
+  "condition": "phi4-mini",
+  "persona": "billing",
+  "artifact": "applog"
+ },
+ "R044": {
+  "condition": "TEMPLATE",
+  "persona": "inventory",
+  "artifact": "readme"
+ }
+}

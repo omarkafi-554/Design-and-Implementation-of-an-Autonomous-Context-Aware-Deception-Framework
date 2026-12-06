@@ -1,0 +1,158 @@
+{
+ "image": "acdf/ssh:0.5-id",
+ "image_id": "sha256:b77dfd7266a15b68c2a621021fc084e926851efeabc28fd84cdcfd73e6a192f1",
+ "size_bytes": 99644985,
+ "caps": [
+  "CHOWN",
+  "SETUID",
+  "SETGID",
+  "SYS_CHROOT",
+  "NET_BIND_SERVICE",
+  "KILL",
+  "AUDIT_WRITE"
+ ],
+ "checks": [
+  {
+   "check": "1 starts hardened and is ready within 5 s",
+   "ok": true,
+   "detail": "ready=0.3257927859999654  SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18"
+  },
+  {
+   "check": "1b hardening applied",
+   "ok": true,
+   "detail": "{'CapAdd': ['CAP_AUDIT_WRITE', 'CAP_CHOWN', 'CAP_KILL', 'CAP_NET_BIND_SERVICE', 'CAP_SETGID', 'CAP_SETUID', 'CAP_SYS_CHROOT'], 'Memory': 268435456, 'NanoCpus': 500000000, 'PidsLimit': 128, 'Tmpfs': {'/etc': 'rw,nosuid,nodev,noexec,size=16m', '/home': 'rw,noexec,nosuid,nodev,size=32m', '/root': 'rw,n"
+  },
+  {
+   "check": "2 version string = identity banner",
+   "ok": true,
+   "detail": "('SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18', 'SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18')"
+  },
+  {
+   "check": "2b no pre-login banner",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "check": "3 wrong password refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "3b root refused while it has no password",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "3c-0 deploy logs in (exec)",
+   "ok": true,
+   "detail": "APP_ENV=production\ndeploy\n"
+  },
+  {
+   "check": "3c acdf-login: root and a new user log in with the injected passwords",
+   "ok": true,
+   "detail": "('ok user=root created=no keys=0\\nok user=test created=no keys=0', True, True)"
+  },
+  {
+   "check": "4 shell: whoami / hostname / honey file",
+   "ok": true,
+   "detail": "=$PRETTY_NAME; uname -r; ps aux | head -1; uptime\r\n\u001b[?2004l\ros=Ubuntu 22.04.5 LTS\r\n6.8.0-149-generic\r\nUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\r\n 16:28:24 up 14 min,  1 user,  load average: 0.46, 0.19, 0.16\r\n\u001b[?2004hadmin@app02:~$ set +o history\r\n\u001b[?2004l\r\u001b[?2004hadm"
+  },
+  {
+   "check": "4b prompt looks like a server",
+   "ok": true,
+   "detail": "To run a command as administrator (user \"root\"), use \"sudo <command>\".\r\nSee \"man sudo_root\" for details.\r\n\r\nWelcome to Ubuntu 22.04.5 LTS (GNU/Linux 6.8.0-149-generic x86_64)\r\n\r\n * Documentation:  https://help.ubuntu.com\r\n * Management:     https://landscape.canonical.com\r\n * Support:        https:/"
+  },
+  {
+   "check": "5b /home is noexec",
+   "ok": true,
+   "detail": "=$PRETTY_NAME; uname -r; ps aux | head -1; uptime\r\n\u001b[?2004l\ros=Ubuntu 22.04.5 LTS\r\n6.8.0-149-generic\r\nUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\r\n 16:28:24 up 14 min,  1 user,  load average: 0.46, 0.19, 0.16\r\n\u001b[?2004hadmin@app02:~$ set +o history\r\n\u001b[?2004l\r\u001b[?2004hadm"
+  },
+  {
+   "check": "5c /etc not writable for a normal user",
+   "ok": true,
+   "detail": "=$PRETTY_NAME; uname -r; ps aux | head -1; uptime\r\n\u001b[?2004l\ros=Ubuntu 22.04.5 LTS\r\n6.8.0-149-generic\r\nUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\r\n 16:28:24 up 14 min,  1 user,  load average: 0.46, 0.19, 0.16\r\n\u001b[?2004hadmin@app02:~$ set +o history\r\n\u001b[?2004l\r\u001b[?2004hadm"
+  },
+  {
+   "check": "9 identity: release, host kernel, procps, identity MOTD, logged-in user",
+   "ok": true,
+   "detail": "app02:~$ echo marker-$((6*7))\r\n\u001b[?2004l\rmarker-42\r\n\u001b[?2004hadmin@app02:~$ . /etc/os-release; echo os=$PRETTY_NAME; uname -r; ps aux | head -1; uptime\r\n\u001b[?2004l\ros=Ubuntu 22.04.5 LTS\r\n6.8.0-149-generic\r\nUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\r\n 16:28:24 up 14 min,  "
+  },
+  {
+   "check": "5 root file system read-only even for root; /etc writable for root",
+   "ok": true,
+   "detail": "touch: cannot touch '/usr/acdf_probe': Read-only file system\netc-rw-ok\nsudo-id=0\nSudo version 1.9.9\nwords=0\nenv=0\n"
+  },
+  {
+   "check": "11c sudo as root runs without a password",
+   "ok": true,
+   "detail": "touch: cannot touch '/usr/acdf_probe': Read-only file system\netc-rw-ok\nsudo-id=0\nSudo version 1.9.9\nwords=0\nenv=0\n"
+  },
+  {
+   "check": "11d sudo -V = release version",
+   "ok": true,
+   "detail": "touch: cannot touch '/usr/acdf_probe': Read-only file system\netc-rw-ok\nsudo-id=0\nSudo version 1.9.9\nwords=0\nenv=0\n"
+  },
+  {
+   "check": "12 readable files do not mention the decoy; no DECOY_ env in PID 1",
+   "ok": true,
+   "detail": "touch: cannot touch '/usr/acdf_probe': Read-only file system\netc-rw-ok\nsudo-id=0\nSudo version 1.9.9\nwords=0\nenv=0\n"
+  },
+  {
+   "check": "11 decoy sudo fails like sudo",
+   "ok": true,
+   "detail": "ou can run the 'unminimize' command.\r\n\u001b[?2004hadmin@app02:~$ sudo cat /etc/shadow\r\n\u001b[?2004l\r[sudo] password for admin: \r\nSorry, try again.\r\n[sudo] password for admin: \r\nSorry, try again.\r\n[sudo] password for admin: \r\nsudo: 3 incorrect password attempts\r\n\u001b[?2004hadmin@app02:~$ exit\r\n\u001b[?2004l\rlogout\r\n"
+  },
+  {
+   "check": "7 port forwarding refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "6 commands and logins in docker logs",
+   "ok": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "12b no project name for a user: /opt empty, build dir closed, neutral helper names",
+   "ok": true,
+   "detail": "opt=[]\nls: cannot open directory '/var/lib/provision': Permission denied\nnames=0\n"
+  },
+  {
+   "check": "12c login shell like sshd's: '-bash: nosuchcmd_x: command not found', ps shows -bash",
+   "ok": true,
+   "detail": "zed by removing packages and content that are\r\nnot required on a system that users do not log into.\r\n\r\nTo restore this content, you can run the 'unminimize' command.\r\n\u001b[?2004hadmin@app02:~$ nosuchcmd_x; ps -o args= -p $$\r\n\u001b[?2004l\r-bash: nosuchcmd_x: command not found\r\n-bash\r\n\u001b[?2004hadmin@app02:~$ "
+  },
+  {
+   "check": "12d crontab like a server: 'no crontab for admin', then an installed line is listed",
+   "ok": true,
+   "detail": "no crontab for admin\nrc=0\n17 3 * * * /usr/bin/id\n"
+  },
+  {
+   "check": "6b honey history not logged as attacker input",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "6c injected hash never logged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "10 history off: command still in the keystroke log",
+   "ok": true,
+   "detail": "['Dec  6 16:28:25 app02 authpriv.info audit-ttyin: echo hidden-$((7*7))']"
+  },
+  {
+   "check": "11b sudo attempts and passwords logged",
+   "ok": true,
+   "detail": "['Dec  6 16:28:31 app02 authpriv.notice sudo: user=root args=id -u', 'Dec  6 16:28:32 app02 authpriv.notice sudo: user=admin args=cat /etc/shadow', 'Dec  6 16:28:35 app02 authpriv.notice sudo: user=admin try=1 pw=Winter2026!', 'Dec  6 16:28:38 app02 authpriv.notice sudo: user=admin try=2 pw=letmein'"
+  },
+  {
+   "check": "8 both containers present the identity (Cowrie) host keys",
+   "ok": true,
+   "detail": "({'ed25519': ['SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY', 'SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY'], 'ecdsa': ['SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4', 'SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4'], 'rsa': ['SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgN"
+  }
+ ],
+ "passed": 28,
+ "failed": 0
+}

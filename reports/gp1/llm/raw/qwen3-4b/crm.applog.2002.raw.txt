@@ -1,0 +1,23 @@
+2026-10-30 00:00:01 INFO auth user n.saleh logged in
+2026-10-30 00:00:03 INFO auth user s.wright logged in
+2026-10-30 00:00:05 WARN db failed to connect to db01.internal: timeout
+2026-10-30 00:00:07 INFO db connected to db01.internal
+2026-10-30 00:00:10 INFO auth user o.khoury logged in
+2026-10-30 00:00:12 INFO api user j.haddad requested customer list
+2026-10-30 00:00:15 INFO cron job export daily_report started
+2026-10-30 00:00:18 INFO mail sent to 10.20.1.10: invoice_12345
+2026-10-30 00:00:20 INFO auth user j.mansour logged in
+2026-10-30 00:00:22 WARN db connection pool exhausted
+2026-10-30 00:00:25 INFO auth user a.green logged in
+2026-10-30 00:00:28 INFO auth user m.khoury logged in
+2026-10-30 00:00:30 ERROR mail failed to deliver to 10.20.1.8: connection timeout
+2026-10-30 00:00:33 INFO auth user r.scott logged in
+2026-10-30 00:00:35 INFO auth user n.saleh logged out
+2026-10-30 00:00:38 INFO cron job export daily_report completed
+2026-10-30 00:00:41 INFO auth user s.wright logged out
+2026-10-30 00:00:44 INFO auth user o.khoury logged out
+2026-10-30 00:00:47 INFO auth user j.haddad logged out
+2026-10-30 00:00:50 INFO auth user j.mansour logged out
+2026-10-30 00:00:53 INFO auth user a.green logged out
+2026-10-30 00:00:56 INFO auth user m.khoury logged out
+2026-10-30 00:00:59 INFO auth user r.scott logged out

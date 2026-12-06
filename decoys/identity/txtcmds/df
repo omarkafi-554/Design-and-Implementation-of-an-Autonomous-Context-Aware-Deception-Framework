@@ -1,0 +1,12 @@
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          98G   33G   60G  36% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs            16M  1.3M   15M   9% /etc
+tmpfs            32M   60K   32M   1% /home
+tmpfs            16M  8.0K   16M   1% /root
+tmpfs           8.0M  8.0K  8.0M   1% /run
+tmpfs            32M     0   32M   0% /tmp
+/dev/sda3        98G   33G   60G  36% /etc/hosts
+tmpfs           1.0M     0  1.0M   0% /var/spool/cron
+tmpfs           4.0K     0  4.0K   0% /proc/acpi

@@ -1,0 +1,25 @@
+2026-10-31 08:15:32 INFO  [auth] User g.allen logged in successfully
+2026-10-31 08:16:11 INFO  [auth] User s.hall logged in successfully
+2026-10-31 08:20:45 INFO  [db] Established database connection to db01.internal
+2026-10-31 08:21:03 INFO  [api] User a.nasser accessed leave balance via API
+2026-10-31 08:22:10 WARN  [db] Slow query detected on hr.table_leaves, duration 12.4s
+2026-10-31 08:23:30 INFO  [auth] User a.haddad logged in successfully
+2026-10-31 08:25:01 INFO  [mail] Leave request approval email sent to j.brown via mail.internal
+2026-10-31 08:26:15 INFO  [docs] Employee document 'contract_0045' downloaded by s.hall
+2026-10-31 08:27:40 ERROR [payroll] Payroll data missing for employee f.carter, ID 1012
+2026-10-31 08:28:55 INFO  [auth] User j.brown logged in successfully
+2026-10-31 08:30:02 INFO  [cron] Daily leave summary report generated and exported
+2026-10-31 08:31:10 INFO  [export] Leave report exported to CSV for a.nasser
+2026-10-31 08:32:05 INFO  [auth] User f.brown logged in successfully
+2026-10-31 08:33:20 WARN  [db] Connection timeout to db01.internal, retrying in 5s
+2026-10-31 08:34:00 INFO  [auth] User m.nelson logged in successfully
+2026-10-31 08:35:15 INFO  [mail] Payroll update notification sent to a.haddad via mail.internal
+2026-10-31 08:36:20 INFO  [api] User g.allen updated personal information via API
+2026-10-31 08:37:30 ERROR [leave] Leave request rejected for f.carter due to invalid period
+2026-10-31 08:38:45 INFO  [auth] User s.hall logged out successfully
+2026-10-31 08:39:00 INFO  [auth] User a.nasser logged out successfully
+2026-10-31 08:40:10 INFO  [auth] User j.brown logged out successfully
+2026-10-31 08:41:20 INFO  [auth] User f.brown logged out successfully
+2026-10-31 08:42:30 INFO  [auth] User m.nelson logged out successfully
+2026-11-01 09:05:12 INFO  [cron] Monthly employee activity report generated
+2026-11-01 09:06:20 INFO  [mail] Monthly report sent to hr-team@internal via mail.internal

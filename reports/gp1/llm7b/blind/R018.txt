@@ -1,0 +1,22 @@
+### R018 | ACME Corp - Billing Portal | /logs/app.log (web server)
+
+2026-10-31 02:31:14 INFO  [auth] user e.mansour logged in
+2026-10-31 07:29:12 INFO  [mail] report sent via mail.internal
+2026-10-31 07:50:52 INFO  [mail] report sent via mail.internal
+2026-10-31 14:41:50 INFO  [cron] nightly export finished
+2026-10-31 16:13:32 INFO  [auth] user j.young logged out
+2026-10-31 17:06:11 INFO  [mail] report sent via mail.internal
+2026-10-31 20:50:55 WARN  [db] slow query on billing (2.5s)
+2026-10-31 22:27:05 INFO  [mail] report sent via mail.internal
+2026-11-01 00:16:31 INFO  [db] connected to db01.internal/billing
+2026-11-01 01:01:55 WARN  [db] slow query on billing (2.3s)
+2026-11-01 04:32:25 INFO  [auth] user f.hall logged out
+2026-11-01 08:34:07 INFO  [mail] report sent via mail.internal
+2026-11-01 11:01:45 INFO  [auth] user e.mansour logged out
+2026-11-01 19:26:06 WARN  [db] slow query on billing (2.9s)
+2026-11-02 01:20:11 WARN  [db] slow query on billing (2.8s)
+2026-11-02 10:49:42 INFO  [mail] report sent via mail.internal
+2026-11-02 17:31:06 WARN  [db] slow query on billing (2.6s)
+2026-11-02 20:10:15 INFO  [auth] user f.hall logged in
+2026-11-02 21:54:24 INFO  [db] connected to db01.internal/billing
+2026-11-02 23:27:13 INFO  [mail] report sent via mail.internal

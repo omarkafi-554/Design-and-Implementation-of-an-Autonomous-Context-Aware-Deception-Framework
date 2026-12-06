@@ -1,0 +1,94 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 01:15:30",
+   "user": "n.saleh",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the Sales CRM system."
+  },
+  {
+   "ts": "2026-10-31 09:45:12",
+   "user": "s.wright",
+   "action": "LOGIN",
+   "detail": "Sales representative s.wright accessed the CRM dashboard."
+  },
+  {
+   "ts": "2026-10-31 11:30:05",
+   "user": "o.khoury",
+   "action": "CREATE",
+   "detail": "A new lead record was created for potential client Acme Corp."
+  },
+  {
+   "ts": "2026-10-31 14:01:55",
+   "user": "j.haddad",
+   "action": "UPDATE",
+   "detail": "The status of deal #1001 was updated to 'Negotiation'."
+  },
+  {
+   "ts": "2026-10-31 16:22:40",
+   "user": "a.green",
+   "action": "EXPORT",
+   "detail": "Export of all active leads for the weekly report initiated."
+  },
+  {
+   "ts": "2026-11-01 08:05:10",
+   "user": "m.khoury",
+   "action": "LOGIN",
+   "detail": "Manager m.khoury logged in to review pipeline activity."
+  },
+  {
+   "ts": "2026-11-01 10:18:33",
+   "user": "j.mansour",
+   "action": "CREATE",
+   "detail": "A new contact record was added to the system database."
+  },
+  {
+   "ts": "2026-11-01 13:45:00",
+   "user": "r.scott",
+   "action": "UPDATE",
+   "detail": "Contact details for lead ID 55 were modified."
+  },
+  {
+   "ts": "2026-11-01 15:50:21",
+   "user": "n.saleh",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset request processed for user s.wright."
+  },
+  {
+   "ts": "2026-11-02 09:00:00",
+   "user": "o.khoury",
+   "action": "LOGOUT",
+   "detail": "User o.khoury has successfully logged out of the CRM."
+  },
+  {
+   "ts": "2026-11-02 11:25:45",
+   "user": "j.haddad",
+   "action": "DELETE",
+   "detail": "An old, inactive deal record was permanently deleted."
+  },
+  {
+   "ts": "2026-11-02 14:30:11",
+   "user": "s.wright",
+   "action": "LOGIN",
+   "detail": "Sales representative s.wright logged back into the application."
+  },
+  {
+   "ts": "2026-11-02 16:00:50",
+   "user": "a.green",
+   "action": "UPDATE",
+   "detail": "Lead status for Acme Corp was changed to 'Closed Won'."
+  },
+  {
+   "ts": "2026-11-02 20:10:00",
+   "user": "m.khoury",
+   "action": "LOGOUT",
+   "detail": "Manager m.khoury ended their session."
+  },
+  {
+   "ts": "2026-11-02 22:59:59",
+   "user": "j.mansour",
+   "action": "LOGIN",
+   "detail": "User j.mansour performed a final login before system end-of-day."
+  }
+ ]
+}

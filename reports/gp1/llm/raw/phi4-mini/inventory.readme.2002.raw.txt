@@ -1,0 +1,25 @@
+# Inventory Management
+
+Inventory Management is an internal web application used to track and manage the inventory levels, product details, and stock movements of ACME Corp.
+
+## Deployment
+
+1. Connect to the server app02 via SSH.
+2. Install the required dependencies (e.g., Node.js, Express) using the package manager.
+3. Clone the application repository from the shared storage to app02.
+4. Configure the MariaDB database "inventory" on db01.internal and create the necessary tables (products, stock_moves).
+5. Set up the database connection in the application configuration file with the host db01.internal, username app_rw, and database inventory.
+6. Start the application on app02 and test its functionality.
+
+## Maintenance
+
+- Backups: Perform weekly backups of the MariaDB database "inventory" on db01.internal.
+- Log rotation: Configure log rotation under /logs on app02 to prevent log files from consuming excessive disk space.
+- Mail: Set up mail notifications via mail.internal for inventory alerts and updates.
+
+## Changelog
+
+- 2026-05-15: Added new feature for restocking items
+- 2026-08-10: Improved stock movement tracking
+- 2026-10-20: Fixed bug causing duplicate stock entries
+- 2026-11-01: Updated application to support new database schema changes

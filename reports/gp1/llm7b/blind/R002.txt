@@ -1,0 +1,22 @@
+### R002 | ACME Corp - IT Helpdesk | docs/README.md (web server)
+
+# IT Helpdesk
+This document provides essential information for the IT Helpdesk web application used by ACME Corp. It serves as the central platform for submitting, tracking, and resolving internal IT support requests and tickets.
+
+## Deployment
+1. Ensure the application is deployed and running on the server app02.
+2. Verify connectivity to the MariaDB database helpdesk on host db01.internal.
+3. Confirm the service account app_rw has the necessary permissions for the helpdesk database.
+4. Ensure the application configuration correctly points to db01.internal for database access.
+5. Validate that all external communication routes through mail.internal are functional.
+
+## Maintenance
+* Perform database backups of helpdesk on db01.internal weekly.
+* Rotate log files located in /logs directory on app02 monthly.
+* Send critical system alerts via email to @helpdesk.internal.
+
+## Changelog
+- 2026-01-15: Initial deployment of the Helpdesk application.
+- 2026-03-22: Implemented user role management features.
+- 2026-06-10: Database schema update for ticket tracking efficiency.
+- 2026-10-30: Security patch applied to the application server on app02.

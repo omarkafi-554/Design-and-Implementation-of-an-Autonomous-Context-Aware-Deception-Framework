@@ -1,0 +1,21 @@
+nohup: ignoring input
+llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+[+] gemma4-e2b loaded in 4.7 s (sha 923c4c86177d2ee1)
+[gen] billing   readme attempt 1: OK (27.44 s)
+[gen] billing   applog attempt 1: OK (132.32 s)
+[gen] billing   audit  attempt 1: OK (113.23 s)
+[gen] crm       readme attempt 1: OK (28.56 s)
+[gen] crm       applog attempt 1: OK (146.99 s)
+[gen] crm       audit  attempt 1: OK (112.56 s)
+[gen] helpdesk  readme attempt 1: OK (26.68 s)
+[gen] helpdesk  applog attempt 1: OK (136.17 s)
+[gen] helpdesk  audit  attempt 1: OK (108.24 s)
+[gen] hr        readme attempt 1: OK (25.58 s)
+[gen] hr        applog attempt 1: OK (134.51 s)
+[gen] hr        audit  attempt 1: OK (98.73 s)
+[gen] inventory readme attempt 1: OK (27.32 s)
+[gen] inventory applog attempt 1: OK (109.86 s)
+[gen] inventory audit  attempt 1: OK (108.13 s)
+[+] 15 files, fallback rate 0.0; manifest /home/omar/deception-framework/content/llm/manifest.json

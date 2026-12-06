@@ -1,0 +1,69 @@
+{
+ "hostname": "app02",
+ "release": "22.04",
+ "pretty_name": "Ubuntu 22.04.5 LTS",
+ "kernel_release": "6.8.0-149-generic",
+ "kernel_version": "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC ",
+ "machine": "x86_64",
+ "ssh_banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18",
+ "ssh_version": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+ "sudo_version": "1.9.9",
+ "motd": "Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 6.8.0-149-generic x86_64)\n\n * Documentation:  https://help.ubuntu.com\n * Management:     https://landscape.canonical.com\n * Support:        https://ubuntu.com/pro\n\nThis system has been minimized by removing packages and content that are\nnot required on a system that users do not log into.\n\nTo restore this content, you can run the 'unminimize' command.\n",
+ "ps_rows": [
+  {
+   "USER": "root",
+   "PID": 1,
+   "CPU": 0.0,
+   "MEM": 0.1,
+   "VSZ": 15592,
+   "RSS": 9336,
+   "TTY": "?",
+   "STAT": "Ss",
+   "START": "14:11",
+   "TIME": "0:00",
+   "COMMAND": "sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups"
+  },
+  {
+   "USER": "root",
+   "PID": 33,
+   "CPU": 0.0,
+   "MEM": 0.0,
+   "VSZ": 3540,
+   "RSS": 2168,
+   "TTY": "?",
+   "STAT": "S",
+   "START": "14:11",
+   "TIME": "0:00",
+   "COMMAND": "busybox syslogd -n -O /dev/stdout"
+  }
+ ],
+ "host_key_fingerprints": {
+  "rsa": "SHA256:4/+l44Ecd0ZyfyHUGge/d1pPq85J3W/xVIftWAZcgNU",
+  "ecdsa": "SHA256:pDVEgpKkSpdaKl5sdcaIYGY3K8Q9g492fKD8/VI06D4",
+  "ed25519": "SHA256:6Mu3o6Mk9w4vMhAMy1kz80/cF4VtaSf7FNY6q03wSBY"
+ },
+ "image": "acdf/ssh:0.5-id",
+ "image_id": "sha256:b77dfd7266a15b68c2a621021fc084e926851efeabc28fd84cdcfd73e6a192f1",
+ "base_image": "ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb",
+ "identity_inputs_sha256": "b00e0cd9e250b9976e09533a2b266b11fcb41feda723d9c8c7a406ef096af913",
+ "cowrie_dir": "/home/omar/cowrie",
+ "rootfs_sha256": "61ede90018c23666e3f7f3e61a6624f7e1af0174577ba2677909a0cbda015e77",
+ "accounts": [
+  {
+   "user": "test",
+   "uid": 2668,
+   "gid": 2668,
+   "home": "/home/test",
+   "shell": "/bin/bash"
+  }
+ ],
+ "userdb": "/home/omar/cowrie/etc/userdb.txt",
+ "userdb_sha256": "dd14db778c5f9b7a46b9be9463b28024a0ef82f79e7bf9515d86e83edb048c59",
+ "proc_files": {
+  "proc/1/cgroup": "0::/\n",
+  "proc/self/status": "Name:\tcat\nUmask:\t0022\nState:\tR (running)\nTgid:\t60\nNgid:\t0\nPid:\t60\nPPid:\t0\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t60\nNSpid:\t60\nNSpgid:\t60\nNSsid:\t60\nKthread:\t0\nVmPeak:\t    2932 kB\nVmSize:\t    2932 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1524 kB\nVmRSS:\t    1524 kB\nRssAnon:\t      92 kB\nRssFile:\t    1432 kB\nRssShmem:\t       0 kB\nVmData:\t     360 kB\nVmStk:\t     132 kB\nVmExe:\t      16 kB\nVmLib:\t    1796 kB\nVmPTE:\t      48 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/31239\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t00000000200404e1\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t00000000,00000000,00000000,0000000f\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t9\nnonvoluntary_ctxt_switches:\t22\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+ },
+ "resolv_conf": "/home/omar/deception-framework/decoys/identity/build/resolv.conf",
+ "provision_dir": "/var/lib/provision",
+ "built_at": "2026-12-05T14:11:39+00:00"
+}

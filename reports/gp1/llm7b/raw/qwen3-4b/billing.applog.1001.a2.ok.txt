@@ -1,0 +1,25 @@
+2026-10-31 08:15:23 INFO  [auth] User p.taylor logged in successfully
+2026-10-31 08:16:01 INFO  [auth] User l.nasser logged in successfully
+2026-10-31 08:17:34 INFO  [auth] User l.young logged in successfully
+2026-10-31 08:18:59 INFO  [auth] User e.turner logged in successfully
+2026-10-31 08:20:12 INFO  [auth] User t.hall logged in successfully
+2026-10-31 08:21:45 INFO  [auth] User j.young logged in successfully
+2026-10-31 08:23:08 INFO  [auth] User f.hall logged in successfully
+2026-10-31 08:24:22 INFO  [auth] User e.mansour logged in successfully
+2026-10-31 08:25:37 WARN  [db] Database connection to db01.internal failed, retrying in 5s
+2026-10-31 08:26:02 INFO  [db] Established database connection to db01.internal
+2026-10-31 08:27:10 INFO  [api] Invoice API request from user p.taylor completed successfully
+2026-10-31 08:28:33 INFO  [mail] Invoice email sent to p.taylor via mail.internal
+2026-10-31 08:29:15 INFO  [auth] User l.nasser logged out successfully
+2026-10-31 08:30:01 ERROR [payments] Payment processing failed for invoice 789 due to timeout
+2026-10-31 08:31:22 INFO  [cron] Daily invoice reconciliation job started
+2026-10-31 08:32:45 INFO  [export] Monthly report exported to CSV and stored locally
+2026-10-31 08:33:59 INFO  [mail] Monthly report sent to l.young via mail.internal
+2026-10-31 08:35:10 WARN  [db] Slow query detected in billing database, duration 12.3s
+2026-10-31 08:36:21 INFO  [auth] User t.hall logged out successfully
+2026-10-31 08:37:44 INFO  [payments] Payment received for invoice 123 from e.turner
+2026-10-31 08:38:55 INFO  [invoice] New invoice generated for j.young, ID 987
+2026-10-31 08:40:11 INFO  [mail] Invoice 987 sent to j.young via mail.internal
+2026-10-31 08:41:23 INFO  [cron] Daily cleanup job completed successfully
+2026-10-31 08:42:35 ERROR [export] Failed to generate report due to missing file permissions
+2026-11-01 09:15:44 INFO  [auth] User f.hall logged in successfully

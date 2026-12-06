@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""compare7b.py - GP1 Week 7b comparison (rule: llm/SELECTION_RULE_7b.md). Same design as compare.py
+(Week 7, kept unchanged with its results); the only factor that changes is in exp7b.py.
+
+  .venv-llm/bin/python llm/compare7b.py pilot --model X   # technical check, NOT counted (seed 999, crm)
+  .venv-llm/bin/python llm/compare7b.py run               # all models, one subprocess each
+  .venv-llm/bin/python llm/compare7b.py blind             # blind rating set (only if a model is eligible)
+
+run: model x 5 personas x 3 artifacts x seeds (1001, 2002). PRIMARY = first attempt (as in Week 7).
+SECONDARY (declared before the run): when the first attempt fails, up to 2 more attempts with seeds
+seed+100 and seed+200 -> validity@3 and attempts-to-valid. Only first-attempt outputs enter the
+blind set. Output: reports/gp1/llm7b/<model>.json and raw/<model>/ (every output, also rejected)."""
 import argparse
 import datetime
 import json
@@ -8,9 +19,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import exp7b as X
-import honeyfiles as H
-import compare as C
+import exp7b as X  # noqa: E402  (applies the declared validator fix)
+import honeyfiles as H  # noqa: E402
+import compare as C  # noqa: E402  (blind() reused with OUT switched to Week 7b)
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "reports", "gp1", "llm7b")
@@ -57,7 +68,7 @@ def run_one(name):
                 item = {"persona": pn, "artifact": art, "seed": seed, "ok": ok, "problems": problems,
                         **{k: r[k] for k in ("seconds", "tokens", "tok_s", "finish")}, "retries": []}
                 tag = "OK " if ok else "BAD"
-                if not ok:
+                if not ok:                                   # secondary: up to 2 more attempts
                     for k, off in enumerate(RETRY, 2):
                         r2, shown2, ok2, pr2, norm2 = _one(b, art, F, seed + off)
                         open(os.path.join(raw_dir, f"{base}.a{k}.raw.txt"), "w").write(r2["text"])
@@ -83,6 +94,7 @@ def run_one(name):
 
 
 def pilot(name):
+    """Technical check of the grammar on one model (persona crm, seed 999): not part of the result."""
     from backend import Backend
     b = Backend(name)
     P = H.personas()
@@ -121,4 +133,4 @@ if __name__ == "__main__":
         print(f"[+] eligible: {elig or 'none (no blind rating: TEMPLATE ships)'}")
         if not elig:
             sys.exit(0)
-        C.blind(elig)
+        C.blind(elig)                       # eligible models + TEMPLATE only, first-attempt outputs

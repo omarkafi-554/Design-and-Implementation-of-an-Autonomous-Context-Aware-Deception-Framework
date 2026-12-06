@@ -1,0 +1,25 @@
+2026-10-31 08:15:23 INFO  [auth] User g.allen logged in successfully
+2026-10-31 08:16:01 INFO  [auth] User s.hall logged in successfully
+2026-10-31 08:18:34 INFO  [auth] User a.nasser logged in successfully
+2026-10-31 08:20:12 WARN  [db] Slow query detected on db01.internal, duration 12.3s
+2026-10-31 08:22:05 INFO  [api] Leave request submitted by a.haddad for 2026-11-01
+2026-10-31 08:23:40 INFO  [auth] User j.brown logged in successfully
+2026-10-31 08:25:11 INFO  [docs] Document '2026-annual-policy' downloaded by g.allen
+2026-10-31 08:26:33 INFO  [mail] Welcome email sent to s.hall via mail.internal
+2026-10-31 08:28:09 ERROR [payroll] Payroll data not found for employee f.carter
+2026-10-31 08:29:15 INFO  [auth] User f.brown logged in successfully
+2026-10-31 08:30:44 INFO  [cron] Daily leave summary job started
+2026-10-31 08:31:22 WARN  [db] Database connection timeout to db01.internal
+2026-10-31 08:32:01 INFO  [export] Export of leave records completed for a.nasser
+2026-10-31 08:33:55 INFO  [auth] User m.nelson logged in successfully
+2026-10-31 08:35:10 INFO  [mail] Leave approval notification sent to j.brown via mail.internal
+2026-10-31 08:36:48 INFO  [auth] User g.allen logged out successfully
+2026-10-31 08:37:12 INFO  [auth] User s.hall logged out successfully
+2026-10-31 08:38:05 INFO  [auth] User a.nasser logged out successfully
+2026-10-31 08:39:20 INFO  [auth] User f.brown logged out successfully
+2026-10-31 08:40:15 INFO  [auth] User m.nelson logged out successfully
+2026-10-31 08:41:30 INFO  [cron] Daily payroll sync job completed successfully
+2026-10-31 08:42:05 INFO  [db] New database connection established to db01.internal
+2026-10-31 08:43:10 WARN  [mail] Failed to deliver email to f.carter via mail.internal
+2026-10-31 08:44:00 INFO  [api] Leave balance updated for a.haddad
+2026-10-31 08:45:25 INFO  [payroll] Payroll data generated for employee j.brown

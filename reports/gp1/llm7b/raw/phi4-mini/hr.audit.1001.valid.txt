@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 08:15:23",
+   "user": "g.allen",
+   "action": "LOGIN",
+   "detail": "g.allen logged in to HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 08:16:00",
+   "user": "s.hall",
+   "action": "LOGOUT",
+   "detail": "s.hall logged out of HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 09:30:45",
+   "user": "a.nasser",
+   "action": "UPDATE",
+   "detail": "a.nasser updated employee record."
+  },
+  {
+   "ts": "2026-10-31 10:05:12",
+   "user": "a.haddad",
+   "action": "DELETE",
+   "detail": "a.haddad deleted a leave request."
+  },
+  {
+   "ts": "2026-10-31 11:00:00",
+   "user": "j.brown",
+   "action": "PASSWORD_RESET",
+   "detail": "j.brown reset their password."
+  },
+  {
+   "ts": "2026-10-31 11:15:30",
+   "user": "f.carter",
+   "action": "CREATE",
+   "detail": "f.carter created a new leave request."
+  },
+  {
+   "ts": "2026-10-31 12:45:00",
+   "user": "f.brown",
+   "action": "EXPORT",
+   "detail": "f.brown exported employee data."
+  },
+  {
+   "ts": "2026-10-31 13:20:15",
+   "user": "m.nelson",
+   "action": "UPDATE",
+   "detail": "m.nelson updated leave request."
+  },
+  {
+   "ts": "2026-10-31 14:00:00",
+   "user": "g.allen",
+   "action": "LOGIN",
+   "detail": "g.allen logged in to HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 14:30:45",
+   "user": "s.hall",
+   "action": "LOGOUT",
+   "detail": "s.hall logged out of HR Self-Service."
+  },
+  {
+   "ts": "2026-10-31 15:45:00",
+   "user": "a.nasser",
+   "action": "PASSWORD_RESET",
+   "detail": "a.nasser reset their password."
+  },
+  {
+   "ts": "2026-10-31 16:00:00",
+   "user": "a.haddad",
+   "action": "EXPORT",
+   "detail": "a.haddad exported employee data."
+  },
+  {
+   "ts": "2026-10-31 17:30:00",
+   "user": "j.brown",
+   "action": "DELETE",
+   "detail": "j.brown deleted a leave request."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+want_uid=
+if [ "${1:-}" = "-u" ]; then
+    [ $# -ge 2 ] || { echo "usage: provision-user [-u UID] USER HASH [KEY ...]" >&2; exit 2; }
+    want_uid=$2
+    shift 2
+    case "$want_uid" in ''|*[!0-9]*) echo "provision-user: invalid uid" >&2; exit 2 ;; esac
+fi
+[ $# -ge 2 ] || { echo "usage: provision-user [-u UID] USER HASH [KEY ...]" >&2; exit 2; }
+u=$1 h=$2
+shift 2
+case "$u" in ''|*[!a-z0-9_.-]*|-*) echo "provision-user: invalid user name" >&2; exit 2 ;; esac
+case "$h" in '$6$'*|'$y$'*|'$5$'*) ;; *) echo "provision-user: expected a crypt hash" >&2; exit 2 ;; esac
+umask 077
+days=$(( $(date +%s) / 86400 ))
+
+if ! getent passwd "$u" > /dev/null; then
+    if [ -n "$want_uid" ]; then
+        uid=$want_uid
+    else
+        uid=$(awk -F: '$3 >= 1000 && $3 < 60000 && $3 > m { m = $3 } END { print (m ? m + 1 : 1000) }' /etc/passwd)
+    fi
+    printf '%s:x:%s:%s::/home/%s:/bin/bash\n' "$u" "$uid" "$uid" "$u" >> /etc/passwd
+    printf '%s:x:%s:\n' "$u" "$uid" >> /etc/group
+    printf '%s:!::\n' "$u" >> /etc/gshadow
+    printf '%s:*:%s:0:99999:7:::\n' "$u" "$days" >> /etc/shadow
+    created=yes
+else
+    created=no
+fi
+
+awk -F: -v OFS=: -v u="$u" -v h="$h" -v d="$days" '$1 == u { $2 = h; $3 = d } { print }' \
+    /etc/shadow > /etc/shadow+
+cat /etc/shadow+ > /etc/shadow
+rm -f /etc/shadow+
+
+home=$(getent passwd "$u" | cut -d: -f6)
+if [ "$u" != root ] && [ ! -d "$home" ]; then
+    mkdir -p "$home"
+    cp -a /etc/skel/. "$home/"
+    chmod -R go-rwx "$home"
+    chown -R "$u:$u" "$home"
+fi
+if [ $# -gt 0 ]; then
+    mkdir -p "$home/.ssh"
+    for k in "$@"; do printf '%s\n' "$k" >> "$home/.ssh/authorized_keys"; done
+    chmod 0700 "$home/.ssh"
+    chmod 0600 "$home/.ssh/authorized_keys"
+    chown -R "$u:$u" "$home/.ssh"
+fi
+logger -t provision-user -p authpriv.notice "user=$u created=$created keys=$#"
+echo "ok user=$u created=$created keys=$#"

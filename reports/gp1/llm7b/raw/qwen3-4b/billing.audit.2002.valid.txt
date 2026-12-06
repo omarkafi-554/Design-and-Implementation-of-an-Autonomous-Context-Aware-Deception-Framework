@@ -1,0 +1,118 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 14:23:11",
+   "user": "p.taylor",
+   "action": "LOGIN",
+   "detail": "User p.taylor logged into the Billing Portal system."
+  },
+  {
+   "ts": "2026-10-31 14:25:03",
+   "user": "l.nasser",
+   "action": "UPDATE",
+   "detail": "Updated payment record ID 12345 with new due date."
+  },
+  {
+   "ts": "2026-10-31 15:10:45",
+   "user": "l.young",
+   "action": "EXPORT",
+   "detail": "Exported monthly invoice data for October 2026."
+  },
+  {
+   "ts": "2026-10-31 16:30:12",
+   "user": "e.turner",
+   "action": "CREATE",
+   "detail": "Created new account record for customer XYZ-789."
+  },
+  {
+   "ts": "2026-10-31 17:05:28",
+   "user": "t.hall",
+   "action": "DELETE",
+   "detail": "Deleted obsolete payment record ID 98765."
+  },
+  {
+   "ts": "2026-10-31 18:15:01",
+   "user": "j.young",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for account j.young."
+  },
+  {
+   "ts": "2026-10-31 19:20:33",
+   "user": "f.hall",
+   "action": "UPDATE",
+   "detail": "Modified account details for client ID 45678."
+  },
+  {
+   "ts": "2026-10-31 20:45:10",
+   "user": "e.mansour",
+   "action": "LOGOUT",
+   "detail": "User e.mansour logged out of the Billing Portal."
+  },
+  {
+   "ts": "2026-10-31 21:12:05",
+   "user": "p.taylor",
+   "action": "EXPORT",
+   "detail": "Exported quarterly payment summary for Q4 2026."
+  },
+  {
+   "ts": "2026-11-01 08:30:18",
+   "user": "l.nasser",
+   "action": "CREATE",
+   "detail": "Created new payment record for invoice ID 10203."
+  },
+  {
+   "ts": "2026-11-01 09:15:44",
+   "user": "l.young",
+   "action": "UPDATE",
+   "detail": "Updated account balance for customer ID 55555."
+  },
+  {
+   "ts": "2026-11-01 10:50:22",
+   "user": "e.turner",
+   "action": "LOGOUT",
+   "detail": "User e.turner logged out of the Billing Portal."
+  },
+  {
+   "ts": "2026-11-01 14:05:33",
+   "user": "t.hall",
+   "action": "DELETE",
+   "detail": "Deleted payment record ID 66666 associated with expired contract."
+  },
+  {
+   "ts": "2026-11-01 15:20:07",
+   "user": "j.young",
+   "action": "LOGIN",
+   "detail": "User j.young logged into the Billing Portal system."
+  },
+  {
+   "ts": "2026-11-01 16:40:11",
+   "user": "f.hall",
+   "action": "UPDATE",
+   "detail": "Updated payment status for record ID 77777 to 'paid'."
+  },
+  {
+   "ts": "2026-11-01 18:10:55",
+   "user": "e.mansour",
+   "action": "LOGIN",
+   "detail": "User e.mansour logged into the Billing Portal system."
+  },
+  {
+   "ts": "2026-11-01 20:30:44",
+   "user": "p.taylor",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for account p.taylor."
+  },
+  {
+   "ts": "2026-11-02 09:00:15",
+   "user": "l.nasser",
+   "action": "LOGOUT",
+   "detail": "User l.nasser logged out of the Billing Portal."
+  },
+  {
+   "ts": "2026-11-02 11:15:22",
+   "user": "t.hall",
+   "action": "CREATE",
+   "detail": "Created new account record for client ABC-123."
+  }
+ ]
+}

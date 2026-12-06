@@ -1,0 +1,112 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 14:32:11",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "User a.mansour logged in successfully."
+  },
+  {
+   "ts": "2026-10-31 15:10:45",
+   "user": "m.wilson",
+   "action": "UPDATE",
+   "detail": "Ticket #1023 updated with new priority set to high."
+  },
+  {
+   "ts": "2026-10-31 16:05:22",
+   "user": "n.adams",
+   "action": "CREATE",
+   "detail": "New ticket #1024 created for network connectivity issue."
+  },
+  {
+   "ts": "2026-10-31 17:45:08",
+   "user": "a.nasser",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested for user a.nasser."
+  },
+  {
+   "ts": "2026-10-31 18:20:15",
+   "user": "g.nasser",
+   "action": "LOGOUT",
+   "detail": "User g.nasser logged out from the system."
+  },
+  {
+   "ts": "2026-10-31 19:12:33",
+   "user": "f.haddad",
+   "action": "EXPORT",
+   "detail": "Exported ticket data for the last 7 days to CSV."
+  },
+  {
+   "ts": "2026-10-31 20:01:44",
+   "user": "m.scott",
+   "action": "DELETE",
+   "detail": "Deleted ticket #1025 marked as duplicate and invalid."
+  },
+  {
+   "ts": "2026-10-31 21:55:09",
+   "user": "p.clark",
+   "action": "LOGIN",
+   "detail": "User p.clark logged in successfully."
+  },
+  {
+   "ts": "2026-10-31 22:10:22",
+   "user": "a.mansour",
+   "action": "UPDATE",
+   "detail": "Updated user profile for a.mansour with new email address."
+  },
+  {
+   "ts": "2026-11-01 08:45:11",
+   "user": "m.wilson",
+   "action": "CREATE",
+   "detail": "New ticket #1026 created for software installation request."
+  },
+  {
+   "ts": "2026-11-01 10:30:05",
+   "user": "n.adams",
+   "action": "LOGOUT",
+   "detail": "User n.adams logged out from the system."
+  },
+  {
+   "ts": "2026-11-01 11:20:44",
+   "user": "a.nasser",
+   "action": "EXPORT",
+   "detail": "Exported user access logs for the month of October."
+  },
+  {
+   "ts": "2026-11-01 13:15:20",
+   "user": "g.nasser",
+   "action": "UPDATE",
+   "detail": "Updated ticket #1027 status to resolved by support team."
+  },
+  {
+   "ts": "2026-11-01 14:55:18",
+   "user": "f.haddad",
+   "action": "CREATE",
+   "detail": "New ticket #1028 created for printer malfunction issue."
+  },
+  {
+   "ts": "2026-11-01 16:00:33",
+   "user": "m.scott",
+   "action": "LOGIN",
+   "detail": "User m.scott logged in successfully."
+  },
+  {
+   "ts": "2026-11-01 17:40:01",
+   "user": "p.clark",
+   "action": "DELETE",
+   "detail": "Deleted obsolete ticket #1029 marked as closed and inactive."
+  },
+  {
+   "ts": "2026-11-01 19:30:15",
+   "user": "a.mansour",
+   "action": "LOGOUT",
+   "detail": "User a.mansour logged out from the system."
+  },
+  {
+   "ts": "2026-11-02 09:15:44",
+   "user": "m.wilson",
+   "action": "UPDATE",
+   "detail": "Ticket #1030 updated with new assignee set to p.clark."
+  }
+ ]
+}

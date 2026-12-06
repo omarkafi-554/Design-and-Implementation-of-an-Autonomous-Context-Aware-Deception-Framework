@@ -1,0 +1,88 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 01:15:30",
+   "user": "p.taylor",
+   "action": "LOGIN",
+   "detail": "User successfully logged into the Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 01:22:45",
+   "user": "l.nasser",
+   "action": "LOGIN",
+   "detail": "User l.nasser accessed the system for billing tasks."
+  },
+  {
+   "ts": "2026-10-30 09:30:05",
+   "user": "e.turner",
+   "action": "UPDATE",
+   "detail": "Updated the service tier for account 1001."
+  },
+  {
+   "ts": "2026-10-30 14:05:10",
+   "user": "t.hall",
+   "action": "CREATE",
+   "detail": "A new payment record was created for invoice INV-550."
+  },
+  {
+   "ts": "2026-10-31 08:45:20",
+   "user": "l.young",
+   "action": "EXPORT",
+   "detail": "Exported payment history for Q3."
+  },
+  {
+   "ts": "2026-10-31 11:10:00",
+   "user": "f.hall",
+   "action": "LOGIN",
+   "detail": "User f.hall initiated a login session."
+  },
+  {
+   "ts": "2026-10-31 15:55:40",
+   "user": "e.mansour",
+   "action": "UPDATE",
+   "detail": "Modified the billing address on account 1002."
+  },
+  {
+   "ts": "2026-11-01 02:00:15",
+   "user": "p.taylor",
+   "action": "LOGOUT",
+   "detail": "User p.taylor logged out of the system."
+  },
+  {
+   "ts": "2026-11-01 05:30:55",
+   "user": "j.young",
+   "action": "LOGIN",
+   "detail": "User j.young accessed the portal to check outstanding balances."
+  },
+  {
+   "ts": "2026-11-01 07:15:00",
+   "user": "l.nasser",
+   "action": "PASSWORD_RESET",
+   "detail": "Initiated a password reset request for account 1003."
+  },
+  {
+   "ts": "2026-11-01 10:00:00",
+   "user": "e.turner",
+   "action": "DELETE",
+   "detail": "Deleted an outdated payment record INV-549."
+  },
+  {
+   "ts": "2026-11-01 13:40:30",
+   "user": "t.hall",
+   "action": "CREATE",
+   "detail": "Created a new subscription for account 1004."
+  },
+  {
+   "ts": "2026-11-01 16:25:10",
+   "user": "f.hall",
+   "action": "EXPORT",
+   "detail": "Exported all payment transactions for the month."
+  },
+  {
+   "ts": "2026-11-01 21:00:00",
+   "user": "j.young",
+   "action": "LOGOUT",
+   "detail": "User j.young ended their session."
+  }
+ ]
+}

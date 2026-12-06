@@ -1,0 +1,21 @@
+# IT Helpdesk
+The IT Helpdesk application is used for managing IT support tickets, user accounts, and other related administrative tasks for ACME Corp.
+
+## Deployment
+1. Log in to the server app02 as the service account app_rw.
+2. Install the necessary software dependencies for the IT Helpdesk application.
+3. Configure the MariaDB database "helpdesk" on the host db01.internal with the required tables: users, tickets.
+4. Set up the IT Helpdesk application on app02, connecting it to the MariaDB database "helpdesk" on db01.internal.
+5. Configure the mail server settings to use mail.internal for sending and receiving emails.
+6. Test the IT Helpdesk application to ensure it is working correctly.
+
+## Maintenance
+- Perform regular backups of the IT Helpdesk application and database.
+- Rotate logs under the /logs directory on app02.
+- Configure the mail server to use mail.internal for sending and receiving emails.
+
+## Changelog
+- 2026-01-05: Initial deployment of the IT Helpdesk application.
+- 2026-03-15: Added new features for ticket prioritization and status tracking.
+- 2026-07-22: Updated the database schema to include new fields for ticket comments.
+- 2026-10-01: Improved the user interface for a better user experience.

@@ -1,0 +1,25 @@
+2026-10-30 00:00:01 INFO auth user n.saleh logged in
+2026-10-30 00:00:03 INFO auth user s.wright logged in
+2026-10-30 00:00:05 INFO auth user o.khoury logged in
+2026-10-30 00:00:07 INFO auth user j.haddad logged in
+2026-10-30 00:00:09 INFO auth user j.mansour logged in
+2026-10-30 00:00:11 INFO auth user a.green logged in
+2026-10-30 00:00:13 INFO auth user m.khoury logged in
+2026-10-30 00:00:15 INFO auth user r.scott logged in
+2026-10-30 00:00:17 INFO auth user n.saleh logged out
+2026-10-30 00:00:19 WARN db connection to db01.internal failed (timeout)
+2026-10-30 00:00:21 INFO db established connection to db01.internal
+2026-10-30 00:00:23 INFO cron scheduled export of sales data started
+2026-10-30 00:00:25 INFO mail sent to 10.20.1.10: report for Q4 2026
+2026-10-30 00:00:27 WARN mail.internal: delivery failed to 10.20.1.15 (550)
+2026-10-30 00:00:29 INFO export completed: sales data for 2026-Q4
+2026-10-30 00:00:31 INFO auth user s.wright logged out
+2026-10-30 00:00:33 ERROR db query failed on table 'leads' (record not found)
+2026-10-30 00:00:35 INFO cron job 'daily sync' completed successfully
+2026-10-30 00:00:37 INFO auth user o.khoury logged out
+2026-10-30 00:00:39 INFO api received request from 10.20.2.5 for customer list
+2026-10-30 00:00:41 INFO mail sent to 10.20.1.12: follow-up reminder for client X
+2026-10-30 00:00:43 ERROR auth failed for user m.khoury (invalid credentials)
+2026-10-30 00:00:45 INFO db connection closed to db01.internal
+2026-10-30 00:00:47 INFO auth user j.haddad logged out
+2026-10-30 00:00:49 INFO cron job 'backup' completed successfully

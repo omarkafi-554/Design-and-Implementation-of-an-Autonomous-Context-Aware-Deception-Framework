@@ -1,0 +1,25 @@
+2026-10-31 08:15:32 INFO  [auth] User n.saleh logged in successfully
+2026-10-31 08:16:11 INFO  [api] GET /api/contacts returned 200 in 125ms
+2026-10-31 08:17:45 WARN  [db] Slow query detected on db01.internal: 1500ms for SELECT * FROM contacts
+2026-10-31 08:18:03 INFO  [report] Daily sales report generated and saved to /reports/daily_20261031.csv
+2026-10-31 08:20:15 INFO  [auth] User s.wright logged in successfully
+2026-10-31 08:21:02 INFO  [export] Exported 42 contacts to CSV, saved to /exports/contacts_20261031.csv
+2026-10-31 08:22:30 ERROR [mail] Failed to send email to 10.20.1.10: Connection timeout
+2026-10-31 08:23:45 INFO  [api] POST /api/leads created new lead with ID 1005
+2026-10-31 08:24:10 INFO  [auth] User o.khoury logged in successfully
+2026-10-31 08:25:55 INFO  [pipeline] Lead validation pipeline completed for lead ID 1005
+2026-10-31 08:26:20 WARN  [db] Connection pool exhausted on db01.internal
+2026-10-31 08:27:05 INFO  [import] Imported 150 records from CSV file /imports/leads_20261031.csv
+2026-10-31 08:28:10 INFO  [auth] User j.haddad logged in successfully
+2026-10-31 08:29:30 INFO  [cron] Daily data backup scheduled for 08:30
+2026-10-31 08:30:00 INFO  [mail] Email sent via mail.internal to 10.20.2.15: lead follow-up notification
+2026-10-31 08:31:15 INFO  [auth] User j.mansour logged in successfully
+2026-10-31 08:32:40 ERROR [db] Database error on db01.internal: connection refused
+2026-10-31 08:33:50 INFO  [auth] User a.green logged in successfully
+2026-10-31 08:35:20 INFO  [report] Weekly sales summary generated and sent via mail.internal
+2026-10-31 08:36:05 INFO  [auth] User m.khoury logged in successfully
+2026-10-31 08:37:10 INFO  [cron] Cleanup job executed: removed 12 old export files
+2026-10-31 08:38:45 INFO  [auth] User r.scott logged in successfully
+2026-10-31 08:39:50 WARN  [mail] Email queue backlog exceeds threshold, 5 pending messages
+2026-10-31 08:40:10 INFO  [auth] User s.wright logged out successfully
+2026-10-31 08:40:45 INFO  [auth] User o.khoury logged out successfully

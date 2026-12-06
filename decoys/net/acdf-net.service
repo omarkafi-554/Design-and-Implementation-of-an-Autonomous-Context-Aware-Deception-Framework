@@ -1,0 +1,14 @@
+[Unit]
+Description=ACDF decoy network isolation (decoynet + iptables rules)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/acdf-net.sh up
+ExecStop=/usr/local/sbin/acdf-net.sh down
+
+[Install]
+WantedBy=multi-user.target

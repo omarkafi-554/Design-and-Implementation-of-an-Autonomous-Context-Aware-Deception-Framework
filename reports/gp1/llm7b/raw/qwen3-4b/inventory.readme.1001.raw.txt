@@ -1,0 +1,26 @@
+# Inventory Management
+
+The Inventory Management application tracks product stock levels, records stock movements, and provides real-time visibility into inventory status. It is used by warehouse and procurement teams to manage product availability, reduce overstock, and streamline reordering processes. The system ensures accurate stock records through automated updates and audit trails.
+
+## Deployment
+
+1. Start the application container on app02 using the inventory-management:latest image.  
+2. Ensure the MariaDB service at db01.internal is accessible and the inventory database is available.  
+3. Configure the application to connect to the inventory database using the service account app_rw.  
+4. Set environment variables for the database host (db01.internal), database name (inventory), and service account (app_rw).  
+5. Apply the configuration via the init script on app02.  
+6. Verify the service is running and accessible via http://inventory.internal.
+
+## Maintenance
+
+- Perform daily backups of the inventory database on db01.internal using automated scripts.  
+- Rotate application logs stored in /logs/weekly to prevent disk exhaustion.  
+- Send maintenance alerts via mail to admin@inventory.internal and ops@inventory.internal.  
+- Monitor application performance and database health every 24 hours.
+
+## Changelog
+
+- 2026-01-06: Added support for batch stock updates and improved error handling.  
+- 2026-06-14: Fixed an issue with stock move tracking during concurrent updates.  
+- 2026-08-22: Enhanced user interface for product search and filtering.  
+- 2026-11-02: Implemented role-based access control for warehouse staff and managers.

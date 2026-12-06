@@ -1,0 +1,22 @@
+2026-10-30 00:05:12 INFO auth user a.mansour login successful from 10.20.1.5
+2026-10-30 00:15:30 INFO api request received for ticket creation
+2026-10-30 00:22:45 INFO db connection established to db01.internal
+2026-10-30 00:35:01 INFO user m.wilson login successful from 10.20.1.10
+2026-10-30 00:40:15 INFO ticket TKT-001 created for user m.wilson
+2026-10-30 01:01:05 INFO user n.adams login successful from 10.20.1.11
+2026-10-30 01:10:22 WARN db query slow for ticket lookup
+2026-10-30 01:30:40 INFO user a.mansour logout
+2026-10-30 02:05:10 INFO cron job scheduled for nightly report generation
+2026-10-30 02:15:00 INFO cron job nightly report generation started
+2026-10-30 03:00:00 INFO db connection closed to db01.internal
+2026-10-30 03:15:30 INFO user g.nasser login successful from 10.20.1.12
+2026-10-30 03:30:45 INFO user f.haddad login successful from 10.20.1.13
+2026-10-30 04:00:00 ERROR api error processing ticket update for TKT-001
+2026-10-30 04:15:10 INFO user m.scott login successful from 10.20.1.14
+2026-10-30 04:30:00 INFO user n.adams logout
+2026-10-30 05:00:00 INFO user a.nasser login successful from 10.20.1.15
+2026-10-30 05:15:00 INFO mail sent via mail.internal to a.mansour regarding TKT-001
+2026-10-30 06:00:00 INFO user f.haddad logout
+2026-10-30 07:00:00 INFO user p.clark login successful from 10.20.1.16
+2026-10-30 08:00:00 INFO user m.scott logout
+2026-10-30 09:00:00 INFO user p.clark logout

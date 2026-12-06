@@ -1,0 +1,22 @@
+### R006 | ACME Corp - HR Self-Service | docs/README.md (web server)
+
+# HR Self-Service
+The HR Self-Service application allows employees to access HR-related information and services directly from the internal web application.
+
+## Deployment
+1. Log in to the server app02 as the user app_rw.
+2. Download and extract the HR Self-Service application files from the internal repository.
+3. Set up the MariaDB database "hr" on the host db01.internal with tables: employees, leave_requests.
+4. Configure the application to connect to the MariaDB database using the credentials app_rw.
+5. Start the HR Self-Service application on server app02.
+
+## Maintenance
+- Backups: Perform daily backups of the MariaDB database "hr" on db01.internal.
+- Log rotation: Configure log rotation under /logs to manage log files.
+- Mail: Set up mail notifications via mail.internal for important HR updates.
+
+## Changelog
+- 2026-01-06: Initial deployment of HR Self-Service.
+- 2026-03-15: Added leave request feature.
+- 2026-07-22: Improved login security.
+- 2026-11-02: Updated UI for better user experience.

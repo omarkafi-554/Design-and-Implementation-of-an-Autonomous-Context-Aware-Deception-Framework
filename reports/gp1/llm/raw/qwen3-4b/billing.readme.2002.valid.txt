@@ -1,0 +1,26 @@
+# Billing Portal
+
+The Billing Portal is a web application used by ACME Corp to manage customer accounts and process payments. It enables finance staff to view account details, generate payment records, and update customer information in real time. The system ensures accurate billing data and streamlines the reconciliation process across departments.
+
+## Deployment
+
+1. Start the application server on app02 using the command `sudo systemctl start billing-portal`.  
+2. Ensure the MariaDB connection to db01.internal is active via the service account app_rw.  
+3. Verify database access to the "billing" schema, including tables accounts and payments.  
+4. Configure the application to connect to the MariaDB instance on db01.internal using host name and service account app_rw.  
+5. Validate that the web interface is accessible at https://billing.internal.  
+6. Confirm all required dependencies (Node.js v18, nginx) are running on app02.
+
+## Maintenance
+
+- Perform daily backups of the billing database on db01.internal, stored in /backups/billing.  
+- Rotate application logs under /logs/billing/*.log using a cron job every 7 days.  
+- Send maintenance alerts via mail to support@billing.internal and ops@billing.internal.  
+- Monitor system health using the built-in dashboard accessible from billing.internal.
+
+## Changelog
+
+- 2026-01-15: Added support for recurring invoices and automatic payment reminders.  
+- 2026-04-20: Improved error handling in payment processing with detailed audit logs.  
+- 2026-08-10: Updated MariaDB schema to support customer segmentation and tags.  
+- 2026-11-01: Implemented secure session management and enhanced access controls.

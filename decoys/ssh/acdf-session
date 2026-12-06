@@ -1,0 +1,13 @@
+#!/bin/bash
+from="${SSH_CLIENT%% *}"
+if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
+    logger -t audit-exec -p authpriv.notice "user=$(id -un) from=$from cmd=$SSH_ORIGINAL_COMMAND"
+    exec /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+fi
+logger -t audit-shell -p authpriv.notice "user=$(id -un) from=$from tty=${SSH_TTY:-none}"
+if [ -z "${SSH_TTY:-}" ]; then
+    exec -a -bash /bin/bash
+fi
+exec script -q -f -E always \
+    --log-in >(stdbuf -oL tr '\r' '\n' | logger -t audit-ttyin -p authpriv.info --size 4096) \
+    -c "/bin/bash -c 'exec -a -bash /bin/bash'"

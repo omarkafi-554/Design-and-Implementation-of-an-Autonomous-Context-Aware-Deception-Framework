@@ -1,0 +1,20 @@
+# HR Self-Service
+This application provides employees of ACME Corp. with self-service capabilities for managing their personal information, requesting leave, and accessing company policies. It streamlines HR processes for increased efficiency.
+
+## Deployment
+1. Ensure the HR Self-Service application files are deployed to the server app02.
+2. Verify connectivity to the database server db01.internal.
+3. Confirm the MariaDB database named hr is accessible.
+4. Ensure the service account app_rw has necessary permissions on db01.internal.
+5. Start the application service on app02.
+
+## Maintenance
+* Perform daily database backups for the hr database on db01.internal.
+* Rotate log files located in /logs directory on app02 weekly.
+* Send critical system alerts via mail.internal to hr@hr.internal.
+
+## Changelog
+- 2026-01-15: Initial release of HR Self-Service v1.0.
+- 2026-03-22: Implemented new leave request submission module.
+- 2026-07-01: Security patch applied to database connection handling.
+- 2026-10-10: Updated user profile viewing interface.

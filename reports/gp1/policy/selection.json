@@ -1,0 +1,29 @@
+{
+ "chosen": "A",
+ "why": "no B candidate keeps bot->Human within the limit",
+ "rule_A": {
+  "name": "A",
+  "k_max": 3,
+  "agree": "majority",
+  "revise_to": 3,
+  "n": 143,
+  "humans": 46,
+  "bots": 97,
+  "human_to_human": 45,
+  "human_to_bot": 1,
+  "human_undecided": 0,
+  "bot_to_bot": 79,
+  "bot_to_human": 18,
+  "bot_undecided": 0,
+  "revised": 0,
+  "human_loss_rate": 0.0217,
+  "bot_to_human_rate": 0.1856,
+  "coverage": 1.0,
+  "median_decision_line": "3",
+  "MCC_operational": 0.7459,
+  "MCC_95CI": [
+   0.5864,
+   0.9611
+  ]
+ }
+}

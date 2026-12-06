@@ -1,0 +1,106 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 14:23:11",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "User a.mansour successfully logged in to the IT Helpdesk system."
+  },
+  {
+   "ts": "2026-10-30 14:25:02",
+   "user": "m.wilson",
+   "action": "UPDATE",
+   "detail": "Updated ticket #1234 with new status: 'In Progress'."
+  },
+  {
+   "ts": "2026-10-30 15:01:44",
+   "user": "n.adams",
+   "action": "CREATE",
+   "detail": "Created new ticket #1235 for network connectivity issue."
+  },
+  {
+   "ts": "2026-10-30 16:12:33",
+   "user": "a.nasser",
+   "action": "LOGOUT",
+   "detail": "User a.nasser logged out of the IT Helpdesk application."
+  },
+  {
+   "ts": "2026-10-30 17:30:08",
+   "user": "g.nasser",
+   "action": "EXPORT",
+   "detail": "Exported all open tickets to CSV file for review."
+  },
+  {
+   "ts": "2026-10-30 18:05:15",
+   "user": "f.haddad",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested by f.haddad for security compliance."
+  },
+  {
+   "ts": "2026-10-30 19:11:22",
+   "user": "m.scott",
+   "action": "DELETE",
+   "detail": "Deleted ticket #1236 as it was found to be duplicate and invalid."
+  },
+  {
+   "ts": "2026-10-30 20:45:07",
+   "user": "p.clark",
+   "action": "UPDATE",
+   "detail": "Updated user record for p.clark with new email address."
+  },
+  {
+   "ts": "2026-10-30 21:10:33",
+   "user": "a.mansour",
+   "action": "LOGIN",
+   "detail": "User a.mansour logged in to the IT Helpdesk system."
+  },
+  {
+   "ts": "2026-10-31 08:15:44",
+   "user": "m.wilson",
+   "action": "CREATE",
+   "detail": "Created new ticket #1237 for printer malfunction issue."
+  },
+  {
+   "ts": "2026-10-31 09:22:11",
+   "user": "n.adams",
+   "action": "LOGOUT",
+   "detail": "User n.adams logged out of the IT Helpdesk application."
+  },
+  {
+   "ts": "2026-10-31 11:30:55",
+   "user": "a.nasser",
+   "action": "UPDATE",
+   "detail": "Updated ticket #1235 status to 'Resolved' after troubleshooting."
+  },
+  {
+   "ts": "2026-10-31 13:45:22",
+   "user": "g.nasser",
+   "action": "LOGIN",
+   "detail": "User g.nasser logged in to the IT Helpdesk system."
+  },
+  {
+   "ts": "2026-10-31 14:08:10",
+   "user": "f.haddad",
+   "action": "EXPORT",
+   "detail": "Exported closed tickets report for monthly review."
+  },
+  {
+   "ts": "2026-10-31 15:55:03",
+   "user": "m.scott",
+   "action": "CREATE",
+   "detail": "Created new ticket #1238 for software installation request."
+  },
+  {
+   "ts": "2026-11-01 00:12:45",
+   "user": "p.clark",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested by p.clark for access renewal."
+  },
+  {
+   "ts": "2026-11-01 02:30:18",
+   "user": "a.mansour",
+   "action": "LOGOUT",
+   "detail": "User a.mansour logged out of the IT Helpdesk application."
+  }
+ ]
+}

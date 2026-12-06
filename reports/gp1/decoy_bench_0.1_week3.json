@@ -1,0 +1,326 @@
+{
+ "environment": {
+  "cpus": 4,
+  "kernel": "6.8.0-138-generic",
+  "docker": "29.9.2",
+  "images": {
+   "ssh": "sha256:3cd107ec0505ba41485c3fb84d6e6d588f8756a94d08a0b0e0594478a6e3d576",
+   "web": "sha256:aefe3bed64d1b8be8efcd7ca02a77649770e99c6ee771294ff9002b0bc54c1cd",
+   "sql": "sha256:15032c96cbc943d94fe2619cc66586ef4ceb5191c7f2542da3bc6b7b5840a2da"
+  },
+  "limits": {
+   "memory": "256m",
+   "cpus": 0.5
+  },
+  "runs": 10,
+  "warmup": 1,
+  "utc": "2026-10-21T14:22:09Z"
+ },
+ "summary": {
+  "ssh": {
+   "idle_cpu_pct": 0.0,
+   "idle_mem_mib": 1.7,
+   "load_s": 8.66,
+   "load_reps": 8,
+   "peak_cpu_pct": 26.6,
+   "peak_mem_mib": 4.2,
+   "n": 10,
+   "app_ready_median_s": 0.452,
+   "app_ready_max_s": 0.842,
+   "app_ready_min_s": 0.314,
+   "app_ready_all_s": [
+    0.47,
+    0.314,
+    0.536,
+    0.402,
+    0.477,
+    0.842,
+    0.39,
+    0.434,
+    0.641,
+    0.351
+   ]
+  },
+  "web": {
+   "idle_cpu_pct": 0.01,
+   "idle_mem_mib": 2.4,
+   "load_s": 8.02,
+   "load_reps": 132,
+   "peak_cpu_pct": 33.21,
+   "peak_mem_mib": 7.1,
+   "n": 10,
+   "app_ready_median_s": 0.232,
+   "app_ready_max_s": 0.249,
+   "app_ready_min_s": 0.218,
+   "app_ready_all_s": [
+    0.232,
+    0.241,
+    0.218,
+    0.226,
+    0.231,
+    0.232,
+    0.249,
+    0.221,
+    0.238,
+    0.231
+   ]
+  },
+  "sql": {
+   "idle_cpu_pct": 0.03,
+   "idle_mem_mib": 111.0,
+   "load_s": 8.13,
+   "load_reps": 8,
+   "peak_cpu_pct": 3.21,
+   "peak_mem_mib": 111.7,
+   "n": 10,
+   "app_ready_median_s": 0.856,
+   "app_ready_max_s": 1.812,
+   "app_ready_min_s": 0.396,
+   "app_ready_all_s": [
+    0.978,
+    0.884,
+    1.377,
+    0.396,
+    0.828,
+    1.152,
+    1.812,
+    0.689,
+    0.624,
+    0.606
+   ]
+  }
+ },
+ "runs": [
+  {
+   "svc": "ssh",
+   "run": 0,
+   "warmup": true,
+   "tcp_ready_s": 0.584,
+   "app_ready_s": 0.594
+  },
+  {
+   "svc": "ssh",
+   "run": 1,
+   "warmup": false,
+   "tcp_ready_s": 0.426,
+   "app_ready_s": 0.47
+  },
+  {
+   "svc": "ssh",
+   "run": 2,
+   "warmup": false,
+   "tcp_ready_s": 0.31,
+   "app_ready_s": 0.314
+  },
+  {
+   "svc": "ssh",
+   "run": 3,
+   "warmup": false,
+   "tcp_ready_s": 0.532,
+   "app_ready_s": 0.536
+  },
+  {
+   "svc": "ssh",
+   "run": 4,
+   "warmup": false,
+   "tcp_ready_s": 0.37,
+   "app_ready_s": 0.402
+  },
+  {
+   "svc": "ssh",
+   "run": 5,
+   "warmup": false,
+   "tcp_ready_s": 0.473,
+   "app_ready_s": 0.477
+  },
+  {
+   "svc": "ssh",
+   "run": 6,
+   "warmup": false,
+   "tcp_ready_s": 0.838,
+   "app_ready_s": 0.842
+  },
+  {
+   "svc": "ssh",
+   "run": 7,
+   "warmup": false,
+   "tcp_ready_s": 0.386,
+   "app_ready_s": 0.39
+  },
+  {
+   "svc": "ssh",
+   "run": 8,
+   "warmup": false,
+   "tcp_ready_s": 0.43,
+   "app_ready_s": 0.434
+  },
+  {
+   "svc": "ssh",
+   "run": 9,
+   "warmup": false,
+   "tcp_ready_s": 0.637,
+   "app_ready_s": 0.641
+  },
+  {
+   "svc": "ssh",
+   "run": 10,
+   "warmup": false,
+   "tcp_ready_s": 0.347,
+   "app_ready_s": 0.351
+  },
+  {
+   "svc": "web",
+   "run": 0,
+   "warmup": true,
+   "tcp_ready_s": 0.262,
+   "app_ready_s": 0.263
+  },
+  {
+   "svc": "web",
+   "run": 1,
+   "warmup": false,
+   "tcp_ready_s": 0.231,
+   "app_ready_s": 0.232
+  },
+  {
+   "svc": "web",
+   "run": 2,
+   "warmup": false,
+   "tcp_ready_s": 0.24,
+   "app_ready_s": 0.241
+  },
+  {
+   "svc": "web",
+   "run": 3,
+   "warmup": false,
+   "tcp_ready_s": 0.217,
+   "app_ready_s": 0.218
+  },
+  {
+   "svc": "web",
+   "run": 4,
+   "warmup": false,
+   "tcp_ready_s": 0.225,
+   "app_ready_s": 0.226
+  },
+  {
+   "svc": "web",
+   "run": 5,
+   "warmup": false,
+   "tcp_ready_s": 0.23,
+   "app_ready_s": 0.231
+  },
+  {
+   "svc": "web",
+   "run": 6,
+   "warmup": false,
+   "tcp_ready_s": 0.231,
+   "app_ready_s": 0.232
+  },
+  {
+   "svc": "web",
+   "run": 7,
+   "warmup": false,
+   "tcp_ready_s": 0.248,
+   "app_ready_s": 0.249
+  },
+  {
+   "svc": "web",
+   "run": 8,
+   "warmup": false,
+   "tcp_ready_s": 0.22,
+   "app_ready_s": 0.221
+  },
+  {
+   "svc": "web",
+   "run": 9,
+   "warmup": false,
+   "tcp_ready_s": 0.237,
+   "app_ready_s": 0.238
+  },
+  {
+   "svc": "web",
+   "run": 10,
+   "warmup": false,
+   "tcp_ready_s": 0.23,
+   "app_ready_s": 0.231
+  },
+  {
+   "svc": "sql",
+   "run": 0,
+   "warmup": true,
+   "tcp_ready_s": 1.386,
+   "app_ready_s": 1.386
+  },
+  {
+   "svc": "sql",
+   "run": 1,
+   "warmup": false,
+   "tcp_ready_s": 0.978,
+   "app_ready_s": 0.978
+  },
+  {
+   "svc": "sql",
+   "run": 2,
+   "warmup": false,
+   "tcp_ready_s": 0.884,
+   "app_ready_s": 0.884
+  },
+  {
+   "svc": "sql",
+   "run": 3,
+   "warmup": false,
+   "tcp_ready_s": 1.377,
+   "app_ready_s": 1.377
+  },
+  {
+   "svc": "sql",
+   "run": 4,
+   "warmup": false,
+   "tcp_ready_s": 0.396,
+   "app_ready_s": 0.396
+  },
+  {
+   "svc": "sql",
+   "run": 5,
+   "warmup": false,
+   "tcp_ready_s": 0.828,
+   "app_ready_s": 0.828
+  },
+  {
+   "svc": "sql",
+   "run": 6,
+   "warmup": false,
+   "tcp_ready_s": 1.152,
+   "app_ready_s": 1.152
+  },
+  {
+   "svc": "sql",
+   "run": 7,
+   "warmup": false,
+   "tcp_ready_s": 1.812,
+   "app_ready_s": 1.812
+  },
+  {
+   "svc": "sql",
+   "run": 8,
+   "warmup": false,
+   "tcp_ready_s": 0.689,
+   "app_ready_s": 0.689
+  },
+  {
+   "svc": "sql",
+   "run": 9,
+   "warmup": false,
+   "tcp_ready_s": 0.624,
+   "app_ready_s": 0.624
+  },
+  {
+   "svc": "sql",
+   "run": 10,
+   "warmup": false,
+   "tcp_ready_s": 0.605,
+   "app_ready_s": 0.606
+  }
+ ]
+}

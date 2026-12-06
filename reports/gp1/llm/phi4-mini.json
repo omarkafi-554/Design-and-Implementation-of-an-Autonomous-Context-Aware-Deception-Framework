@@ -1,0 +1,377 @@
+{
+ "model": "phi4-mini",
+ "sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+ "llama_cpp_python": "0.3.34",
+ "settings": {
+  "n_ctx": 4096,
+  "temperature": 0.7,
+  "top_p": 0.9
+ },
+ "load_s": 2.4,
+ "day": "2026-11-01",
+ "items": [
+  {
+   "persona": "billing",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 47.99,
+   "tokens": 313,
+   "tok_s": 6.52,
+   "finish": "stop"
+  },
+  {
+   "persona": "billing",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 33.01,
+   "tokens": 246,
+   "tok_s": 7.45,
+   "finish": "stop"
+  },
+  {
+   "persona": "billing",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "1 malformed lines"
+   ],
+   "seconds": 126.49,
+   "tokens": 900,
+   "tok_s": 7.12,
+   "finish": "length"
+  },
+  {
+   "persona": "billing",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "42 lines",
+    "1 malformed lines"
+   ],
+   "seconds": 123.31,
+   "tokens": 900,
+   "tok_s": 7.3,
+   "finish": "length"
+  },
+  {
+   "persona": "billing",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "not JSON with entries"
+   ],
+   "seconds": 191.15,
+   "tokens": 1100,
+   "tok_s": 5.75,
+   "finish": "length"
+  },
+  {
+   "persona": "billing",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 106.27,
+   "tokens": 632,
+   "tok_s": 5.95,
+   "finish": "stop"
+  },
+  {
+   "persona": "crm",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 36.0,
+   "tokens": 236,
+   "tok_s": 6.56,
+   "finish": "stop"
+  },
+  {
+   "persona": "crm",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "email domain db01.internal"
+   ],
+   "seconds": 67.78,
+   "tokens": 503,
+   "tok_s": 7.42,
+   "finish": "stop"
+  },
+  {
+   "persona": "crm",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "41 lines",
+    "1 malformed lines"
+   ],
+   "seconds": 127.59,
+   "tokens": 900,
+   "tok_s": 7.05,
+   "finish": "length"
+  },
+  {
+   "persona": "crm",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "41 lines",
+    "1 malformed lines"
+   ],
+   "seconds": 123.22,
+   "tokens": 900,
+   "tok_s": 7.3,
+   "finish": "length"
+  },
+  {
+   "persona": "crm",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "not JSON with entries"
+   ],
+   "seconds": 190.91,
+   "tokens": 1100,
+   "tok_s": 5.76,
+   "finish": "length"
+  },
+  {
+   "persona": "crm",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 179.93,
+   "tokens": 1058,
+   "tok_s": 5.88,
+   "finish": "stop"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 41.89,
+   "tokens": 276,
+   "tok_s": 6.59,
+   "finish": "stop"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 31.09,
+   "tokens": 231,
+   "tok_s": 7.43,
+   "finish": "stop"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "1 malformed lines"
+   ],
+   "seconds": 127.17,
+   "tokens": 900,
+   "tok_s": 7.08,
+   "finish": "length"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 123.42,
+   "tokens": 900,
+   "tok_s": 7.29,
+   "finish": "length"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 112.18,
+   "tokens": 632,
+   "tok_s": 5.63,
+   "finish": "stop"
+  },
+  {
+   "persona": "helpdesk",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 120.34,
+   "tokens": 695,
+   "tok_s": 5.78,
+   "finish": "stop"
+  },
+  {
+   "persona": "hr",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "giveaway: 'persona'"
+   ],
+   "seconds": 41.81,
+   "tokens": 276,
+   "tok_s": 6.6,
+   "finish": "stop"
+  },
+  {
+   "persona": "hr",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "giveaway: 'persona'"
+   ],
+   "seconds": 37.24,
+   "tokens": 277,
+   "tok_s": 7.44,
+   "finish": "stop"
+  },
+  {
+   "persona": "hr",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 126.86,
+   "tokens": 900,
+   "tok_s": 7.09,
+   "finish": "length"
+  },
+  {
+   "persona": "hr",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 122.67,
+   "tokens": 900,
+   "tok_s": 7.34,
+   "finish": "length"
+  },
+  {
+   "persona": "hr",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 101.22,
+   "tokens": 561,
+   "tok_s": 5.54,
+   "finish": "stop"
+  },
+  {
+   "persona": "hr",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 117.64,
+   "tokens": 693,
+   "tok_s": 5.89,
+   "finish": "stop"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "readme",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "date out of range 2026-11-02"
+   ],
+   "seconds": 41.33,
+   "tokens": 277,
+   "tok_s": 6.7,
+   "finish": "stop"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "readme",
+   "seed": 2002,
+   "ok": true,
+   "problems": [],
+   "seconds": 36.82,
+   "tokens": 274,
+   "tok_s": 7.44,
+   "finish": "stop"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "applog",
+   "seed": 1001,
+   "ok": false,
+   "problems": [
+    "41 lines"
+   ],
+   "seconds": 127.13,
+   "tokens": 900,
+   "tok_s": 7.08,
+   "finish": "length"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "applog",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "1 malformed lines"
+   ],
+   "seconds": 123.44,
+   "tokens": 900,
+   "tok_s": 7.29,
+   "finish": "length"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "audit",
+   "seed": 1001,
+   "ok": true,
+   "problems": [],
+   "seconds": 108.46,
+   "tokens": 623,
+   "tok_s": 5.74,
+   "finish": "stop"
+  },
+  {
+   "persona": "inventory",
+   "artifact": "audit",
+   "seed": 2002,
+   "ok": false,
+   "problems": [
+    "0 entries"
+   ],
+   "seconds": 0.89,
+   "tokens": 5,
+   "tok_s": 5.59,
+   "finish": "stop"
+  }
+ ],
+ "peak_rss_mib": 4416.7,
+ "validity": 0.533
+}

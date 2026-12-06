@@ -1,0 +1,10 @@
+name,k_max,agree,revise_to,n,humans,bots,human_to_human,human_to_bot,human_undecided,bot_to_bot,bot_to_human,bot_undecided,revised,human_loss_rate,bot_to_human_rate,coverage,median_decision_line,MCC_operational
+A,3,majority,3,143,46,97,45,1,0,79,18,0,0,0.0217,0.1856,1.0,3.0,0.7459
+B4-U,4,unanimous,4,143,46,97,46,0,0,72,25,0,0,0.0,0.2577,1.0,4.0,0.6935
+B4-U-R10,4,unanimous,10,143,46,97,46,0,0,64,33,0,8,0.0,0.3402,1.0,4.0,0.6198
+B4-M,4,majority,4,143,46,97,46,0,0,75,22,0,0,0.0,0.2268,1.0,4.0,0.7232
+B4-M-R10,4,majority,10,143,46,97,46,0,0,68,29,0,7,0.0,0.299,1.0,4.0,0.6557
+B5-U,5,unanimous,5,143,46,97,46,0,0,66,29,2,0,0.0,0.299,0.986,4.0,0.6557
+B5-U-R10,5,unanimous,10,143,46,97,46,0,0,62,33,2,4,0.0,0.3402,0.986,4.0,0.6198
+B5-M,5,majority,5,143,46,97,46,0,0,70,25,2,0,0.0,0.2577,0.986,5.0,0.6935
+B5-M-R10,5,majority,10,143,46,97,46,0,0,66,29,2,4,0.0,0.299,0.986,5.0,0.6557

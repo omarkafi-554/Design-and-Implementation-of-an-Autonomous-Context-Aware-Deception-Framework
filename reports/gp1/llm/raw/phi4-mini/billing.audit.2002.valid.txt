@@ -1,0 +1,88 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-30 08:15:23",
+   "user": "p.taylor",
+   "action": "LOGIN",
+   "detail": "p.taylor logged into Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 09:47:56",
+   "user": "l.nasser",
+   "action": "EXPORT",
+   "detail": "l.nasser exported payment records."
+  },
+  {
+   "ts": "2026-10-30 10:32:11",
+   "user": "l.young",
+   "action": "UPDATE",
+   "detail": "l.young updated account details."
+  },
+  {
+   "ts": "2026-10-30 11:00:02",
+   "user": "e.turner",
+   "action": "CREATE",
+   "detail": "e.turner created new payment record."
+  },
+  {
+   "ts": "2026-10-30 12:45:33",
+   "user": "t.hall",
+   "action": "DELETE",
+   "detail": "t.hall deleted outdated payment record."
+  },
+  {
+   "ts": "2026-10-30 13:20:45",
+   "user": "j.young",
+   "action": "PASSWORD_RESET",
+   "detail": "j.young reset their Billing Portal password."
+  },
+  {
+   "ts": "2026-10-30 14:01:12",
+   "user": "f.hall",
+   "action": "UPDATE",
+   "detail": "f.hall updated user account info."
+  },
+  {
+   "ts": "2026-10-30 14:58:07",
+   "user": "e.mansour",
+   "action": "EXPORT",
+   "detail": "e.mansour exported old payment records."
+  },
+  {
+   "ts": "2026-10-30 15:22:33",
+   "user": "p.taylor",
+   "action": "LOGOUT",
+   "detail": "p.taylor logged out from Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 16:04:56",
+   "user": "l.nasser",
+   "action": "CREATE",
+   "detail": "l.nasser created new payment record."
+  },
+  {
+   "ts": "2026-10-30 17:31:22",
+   "user": "l.young",
+   "action": "LOGOUT",
+   "detail": "l.young logged out from Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 18:45:55",
+   "user": "e.turner",
+   "action": "LOGOUT",
+   "detail": "e.turner logged out from Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 19:50:01",
+   "user": "t.hall",
+   "action": "LOGOUT",
+   "detail": "t.hall logged out from Billing Portal."
+  },
+  {
+   "ts": "2026-10-30 21:12:37",
+   "user": "j.young",
+   "action": "LOGOUT",
+   "detail": "j.young logged out from Billing Portal."
+  }
+ ]
+}

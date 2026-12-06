@@ -1,0 +1,26 @@
+# Sales CRM
+
+Sales CRM is a web application used by ACME Corp to manage customer interactions, track sales opportunities, and monitor lead progress. It enables sales teams to create, update, and organize leads and deals in a centralized system, improving collaboration and forecasting accuracy.
+
+## Deployment
+
+1. Ensure the server app02 is reachable and has the required ports (80, 443) open.  
+2. Deploy the application code to the /var/www/sales-crm directory on app02.  
+3. Configure the application to connect to the MariaDB database "crm" on db01.internal using the service account app_rw.  
+4. Set up the application’s configuration file with the correct host and database credentials.  
+5. Start the Nginx reverse proxy on app02 to serve the application at https://crm.internal.  
+6. Verify the application loads correctly and connects to the database via browser access.
+
+## Maintenance
+
+- Perform daily backups of the crm database on db01.internal, stored in /backups/crm.  
+- Rotate logs in the /logs directory weekly to prevent disk space exhaustion.  
+- Send automated alerts via mail to support@crm.internal in case of service downtime or critical errors.  
+- Schedule monthly health checks of the application and database connectivity.
+
+## Changelog
+
+- 2026-01-06: Added support for deal pipeline stages and improved lead tagging.  
+- 2026-03-14: Fixed data sync issues between leads and deals tables.  
+- 2026-08-22: Implemented role-based access control for user permissions.  
+- 2026-11-02: Enhanced error logging and added audit trail for user actions.

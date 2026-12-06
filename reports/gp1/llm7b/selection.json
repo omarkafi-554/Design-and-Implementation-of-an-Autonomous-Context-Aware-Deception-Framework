@@ -1,0 +1,80 @@
+{
+ "rule": {
+  "min_validity": 0.8,
+  "max_rss_mib": 5120,
+  "tie": 0.25
+ },
+ "models": {
+  "gemma4-e2b": {
+   "eligible": true,
+   "why": [],
+   "validity": 1.0,
+   "peak_rss_mib": 4582.6,
+   "median_s": 121.5,
+   "load_s": 5.4,
+   "sha256": "923c4c86177d2ee173a7f5b4fa3d0ac65f5962ab15e6d6a5bc250aec4fd7bf7e",
+   "realism": 3.667,
+   "distinct2": 0.271
+  },
+  "phi4-mini": {
+   "eligible": true,
+   "why": [],
+   "validity": 0.833,
+   "peak_rss_mib": 4401.2,
+   "median_s": 118.1,
+   "load_s": 6.4,
+   "sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+   "realism": 2.929,
+   "distinct2": 0.299
+  },
+  "qwen3-4b": {
+   "eligible": false,
+   "why": [
+    "validity 0.767 < 0.8"
+   ],
+   "validity": 0.767,
+   "peak_rss_mib": 4896.5,
+   "median_s": 177.8,
+   "load_s": 2.2,
+   "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+   "realism": null,
+   "distinct2": 0.382
+  }
+ },
+ "ratings": {
+  "TEMPLATE": {
+   "realism": 4.5,
+   "consistency": 4.4,
+   "enticement": 3.633,
+   "n_items": 15,
+   "missing_cells": 0
+  },
+  "gemma4-e2b": {
+   "realism": 3.667,
+   "consistency": 4.467,
+   "enticement": 3.3,
+   "n_items": 15,
+   "missing_cells": 0
+  },
+  "phi4-mini": {
+   "realism": 2.929,
+   "consistency": 3.75,
+   "enticement": 2.679,
+   "n_items": 14,
+   "missing_cells": 1
+  }
+ },
+ "agreement": {
+  "alpha_realism": 0.875,
+  "kappa_moaz_omar": 0.905
+ },
+ "selected": "gemma4-e2b",
+ "template_realism": 4.5,
+ "selected_beats_template": false,
+ "wilcoxon_vs_template": {
+  "n": 15,
+  "statistic": 0.0,
+  "p": 0.0008
+ },
+ "ships": "TEMPLATE"
+}

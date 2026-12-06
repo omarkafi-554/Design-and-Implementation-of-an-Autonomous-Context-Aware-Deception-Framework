@@ -1,0 +1,25 @@
+2026-10-31 08:45:12 INFO  [auth] User p.turner logged in
+2026-10-31 08:46:05 INFO  [auth] User k.haddad logged in
+2026-10-31 09:03:22 INFO  [db] Database connection to db01.internal established
+2026-10-31 09:04:15 INFO  [report] Daily report generated
+2026-10-31 09:15:33 INFO  [cron] Inventory sync job started
+2026-10-31 09:16:45 INFO  [sync] Inventory sync job completed
+2026-10-31 09:35:47 WARN  [stock] Low inventory alert for item 1023
+2026-10-31 09:38:21 INFO  [mail] Email sent to inventory@internal.com
+2026-10-31 10:02:10 INFO  [auth] User t.scott logged in
+2026-10-31 10:10:54 INFO  [db] Database connection to db01.internal dropped
+2026-10-31 11:01:00 INFO  [cron] Weekly report generated
+2026-10-31 11:15:45 WARN  [import] Import job failed due to timeout
+2026-10-31 11:20:10 INFO  [auth] User m.taylor logged in
+2026-10-31 11:25:30 INFO  [mail] Email sent to admin@internal.com
+2026-10-31 11:30:00 INFO  [report] Monthly report generated
+2026-11-01 09:00:00 ERROR [db] Database connection to db01.internal lost
+2026-11-01 09:05:00 INFO  [cron] Daily report generated
+2026-11-01 09:10:00 INFO  [auth] User z.turner logged in
+2026-11-01 09:15:00 INFO  [sync] Inventory sync job started
+2026-11-01 09:16:00 INFO  [sync] Inventory sync job completed
+2026-11-01 09:35:00 WARN  [stock] Low inventory alert for item 2048
+2026-11-01 09:38:00 INFO  [mail] Email sent to inventory@internal.com
+2026-11-01 10:02:00 INFO  [db] Database connection to db01.internal dropped
+2026-11-01 11:01:00 INFO  [cron] Weekly report generated
+2026-11-01 11:15:00 WARN  [import] Import job failed due to timeout

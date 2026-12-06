@@ -1,0 +1,26 @@
+# Inventory Management
+
+The Inventory Management application tracks product stock levels, records stock movements, and provides real-time visibility into inventory status. It is used by warehouse and procurement teams to manage product availability, reduce overstocking, and prevent stockouts. The system supports product entry, movement tracking, and automated alerts for low stock levels.
+
+## Deployment
+
+1. Access app02 via SSH using the service account app_rw.  
+2. Start the application container with the environment variable DB_HOST=db01.internal.  
+3. Ensure the MariaDB database "inventory" is accessible from app02 using the app_rw service account.  
+4. Verify connectivity to the database by running a test query on the products and stock_moves tables.  
+5. Confirm the web interface is accessible at http://inventory.internal:8080.  
+6. Validate that the application loads correctly and displays sample data.
+
+## Maintenance
+
+- Perform daily backups of the inventory database on db01.internal using the app_rw account.  
+- Rotate application logs stored in /logs/ every 30 days to prevent disk exhaustion.  
+- Send automated alerts via mail.internal for critical errors or failed backups.  
+- Monitor application performance and restart the service if response time exceeds 3 seconds.
+
+## Changelog
+
+- 2026-01-15: Added support for batch stock updates and improved UI responsiveness.  
+- 2026-03-22: Implemented automatic low-stock alerts and email notifications to support@inventory.internal.  
+- 2026-08-07: Fixed a bug in stock movement validation that caused double-counting of entries.  
+- 2026-11-01: Upgraded MariaDB to version 11.3 and updated connection pooling settings.

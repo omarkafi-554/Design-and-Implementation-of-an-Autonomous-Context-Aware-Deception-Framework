@@ -1,0 +1,24 @@
+### R043 | ACME Corp - Billing Portal | /logs/app.log (web server)
+
+2026-10-31 08:15:23 INFO  [auth] User p.taylor logged in.
+2026-10-31 09:00:00 INFO  [cron] Scheduled job execution started.
+2026-10-31 09:05:12 INFO  [db] Database connection to db01.internal established.
+2026-10-31 09:15:43 INFO  [mail] Mail sent via mail.internal to p.taylor.
+2026-10-31 09:17:05 INFO  [auth] User l.nasser logged in.
+2026-10-31 09:20:00 INFO  [auth] User l.young logged in.
+2026-10-31 09:30:01 INFO  [cron] Scheduled job execution finished.
+2026-10-31 10:00:00 WARN  [mail] Mail to non-existent user attempted.
+2026-10-31 10:05:00 INFO  [auth] User e.turner logged in.
+2026-10-31 10:10:00 INFO  [db] Database connection to db01.internal closed.
+2026-10-31 10:15:00 INFO  [auth] User t.hall logged in.
+2026-10-31 10:20:00 WARN  [auth] Failed login attempt detected.
+2026-10-31 10:30:00 INFO  [cron] Scheduled job execution started.
+2026-10-31 10:35:00 INFO  [auth] User j.young logged in.
+2026-10-31 11:00:00 INFO  [cron] Scheduled job execution finished.
+2026-10-31 11:05:00 INFO  [auth] User f.hall logged in.
+2026-10-31 11:10:00 WARN  [auth] Suspicious login attempt detected.
+2026-10-31 11:15:00 INFO  [cron] Scheduled job execution started.
+2026-10-31 11:20:00 INFO  [auth] User e.mansour logged in.
+2026-10-31 11:30:00 INFO  [cron] Scheduled job execution finished.
+2026-10-31 11:35:00 INFO  [auth] User t.hall logged out.
+2026-11-02 23:59:59 INFO  [auth] User f.hall logged out.

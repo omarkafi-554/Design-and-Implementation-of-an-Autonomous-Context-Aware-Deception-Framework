@@ -1,4 +1,19 @@
 #!/usr/bin/env python3
+"""honeyfiles.py - what the small LLM writes, how it is checked, and the template baseline
+(GP1 Week 7, tasks 2 and 3.1). No model here: backend.py runs it, compare.py / content_gen.py use it.
+
+Three artifacts per persona (orchestrator/profiles.yaml), all offline, never in the live path:
+  readme  docs/README.md on the web decoy: internal deployment notes of the application
+  applog  /logs/app.log base history on the web decoy (the MTD ticks append to it, Week 6b)
+  audit   rows of the audit_log table in the persona's database on the SQL decoy
+
+The prompt is filled ONLY from persona fields (application, database, host names, staff user
+names, dates): no attacker input can ever reach the model (no prompt injection).
+VALID() rejects anything that could expose the decoy or leak something real: wrong format or
+length, dates out of range, host names / e-mails / IPs / phones outside the allow-list, secrets,
+giveaway words ("as an AI", "decoy", "fake", ...), prompt leakage. After MAX_ATTEMPTS failures the
+deterministic TEMPLATE text is used; the same templates are the baseline of the comparison.
+"""
 import datetime
 import json
 import os
@@ -9,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.append(os.path.join(ROOT, "orchestrator"))
-import mtd as M
+import mtd as M  # noqa: E402
 
 ARTIFACTS = ("readme", "applog", "audit")
 MAX_ATTEMPTS = 3
@@ -22,6 +37,7 @@ INSTRUCTION = ("You write internal files of the IT systems of a small company. O
 
 
 def facts(P, name, day):
+    """Everything a prompt may contain: persona fields only (never attacker input)."""
     per, lure = P.cfg["personas"][name], P.lure
     slug = per["db"].replace("_", "-")
     return {"org": P.org, "app": per["app"], "db": per["db"], "tables": ", ".join(per["tables"]),
@@ -80,6 +96,7 @@ def prompt(artifact, F):
     return PROMPTS[artifact].format(instruction=INSTRUCTION, **F)
 
 
+# ---------------------------------------------------------------------- VALID()
 GIVEAWAY = re.compile(r"honey|decoy|\btrap\b|\bfake\b|dummy|fictional|fictitious|synthetic|placeholder|"
                       r"lorem|ipsum|as an ai|language model|\bi cannot\b|\bi can't\b|\bsorry\b|"
                       r"for illustration|example only|cowrie|acdf|persona|^\s*(note|here is|sure)\b",
@@ -98,6 +115,7 @@ DATE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
 
 
 def clean(text):
+    """Strip what chat models wrap around a file: outer code fences, leading/trailing blanks."""
     t = (text or "").strip()
     m = re.match(r"^```[a-zA-Z]*\n(.*)\n```$", t, re.S)
     return (m.group(1) if m else t).strip() + "\n"
@@ -107,7 +125,7 @@ def _allowed_host(h, F):
     h = h.lower().strip(".")
     last = h.rsplit(".", 1)[-1]
     if last in FILE_EXT or len(last) < 2 or last.isdigit() or h in F["users"]:
-        return True
+        return True                     # file names, e.g./i.e., versions, staff user names
     ok = {F["db_host"], F["mail_host"], F["domain"], "portal.internal", "example.com",
           F["app_url"].split("//")[-1].strip("/")}
     return h in ok or h.endswith("." + F["domain"]) or h.startswith("v") and re.fullmatch(r"v[\d.]+", h)
@@ -158,6 +176,8 @@ def _dates_in(text, lo, hi, problems):
 
 
 def validate(artifact, text, F):
+    """VALID(): returns (ok, problems, normalised_text). Normalisation only sorts log lines and
+    re-serialises the audit JSON; it never repairs content."""
     problems, day = [], datetime.date.fromisoformat(F["day"])
     t = clean(text)
     if artifact == "readme":
@@ -221,7 +241,9 @@ def validate(artifact, text, F):
     raise ValueError(artifact)
 
 
+# ---------------------------------------------------------------------- TEMPLATE baseline / fallback
 def template(artifact, P, name, day):
+    """Deterministic text with the same facts: the fallback and the comparison baseline."""
     F = facts(P, name, day)
     rng = random.Random(f"acdf-template:{name}:{artifact}")
     if artifact == "readme":
@@ -273,7 +295,9 @@ def template(artifact, P, name, day):
     raise ValueError(artifact)
 
 
+# ---------------------------------------------------------------------- re-dating
 def redate(text, days):
+    """Shift every YYYY-MM-DD by `days` (the cache was generated on another day)."""
     if not days:
         return text
 
@@ -286,6 +310,7 @@ def redate(text, days):
     return DATE.sub(sh, text)
 
 
+# ---------------------------------------------------------------------- diversity (reported)
 def ngrams(text, n=3):
     w = re.findall(r"[a-z0-9]+", text.lower())
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}

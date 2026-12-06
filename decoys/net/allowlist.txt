@@ -1,0 +1,9 @@
+# allowlist.txt - addresses the redirector must NEVER send to a decoy (GP1 Week 5, task 2).
+# One address or CIDR per line; everything after # is a comment.
+# The host itself, loopback and the decoy network 172.30.0.0/24 are always protected in code,
+# so they do not need to be listed here. Put your management addresses here.
+#
+# Lab (VMware): the Windows host on the host-only / NAT network, and the NAT gateway.
+192.168.71.1         # VMnet gateway / Windows host
+192.168.71.2         # VMware NAT + DNS
+# 192.168.71.0/24    # uncomment to protect the whole lab subnet (then nothing is redirected)

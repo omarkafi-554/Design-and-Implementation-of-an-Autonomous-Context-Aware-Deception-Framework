@@ -1,0 +1,40 @@
+{
+ "kali_ip": "192.168.71.129",
+ "host_ip": "192.168.71.128",
+ "user": "test",
+ "decoy": "ssh-a2c77698",
+ "checks": [
+  {
+   "check": "0 preflight: images, decoynet and firewall rules",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "check": "2 decoy with the same account deployed; temporary DNAT added",
+   "ok": true,
+   "detail": "('ssh-a2c77698', '172.30.0.2', '')"
+  },
+  {
+   "check": "4 the decoy saw Kali's real address and the login",
+   "ok": true,
+   "detail": "['Accepted password for test from 192.168.71.129 port 43556 ssh2']"
+  },
+  {
+   "check": "4b the marker command Kali typed is in the decoy's log",
+   "ok": true,
+   "detail": "e2e-marker-324152"
+  },
+  {
+   "check": "5 temporary DNAT removed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "5b decoy retired with evidence",
+   "ok": true,
+   "detail": "/home/omar/deception-framework/evidence/ssh-a2c77698"
+  }
+ ],
+ "passed": 6,
+ "failed": 0
+}

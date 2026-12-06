@@ -1,0 +1,492 @@
+diff_shell: 26/54 commands identical
+
+===== $ w
+--- cowrie
+ 11:39:45 up  1:04,  1 user,  load average: 0.04, 0.10, 0.17
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
+test     pts/0    127.0.0.1        11:39    0.00s  0.00s  0.00s w
+--- decoy
+ 11:40:46 up  1:05,  1 user,  load average: 0.01, 0.08, 0.15
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
+test     pts/0    172.17.0.1       11:40    6.00s  0.00s  0.00s /bin/bash /usr/local/sbin/acdf-session
+
+===== $ who
+--- cowrie
+test     pts/0        Oct 30 11:39 (127.0.0.1)
+--- decoy
+test     pts/0        Oct 30 11:40 (172.17.0.1)
+
+===== $ free -m
+--- cowrie
+               total        used        free      shared  buff/cache   available
+Mem:            7894        2808        2064         138        3021        4645
+Swap:           2047           0        2047
+--- decoy
+               total        used        free      shared  buff/cache   available
+Mem:            7894        2804        2066         138        3022        4649
+Swap:           2047           0        2047
+
+===== $ cat /proc/meminfo | head -3
+--- cowrie
+MemTotal:        8083876 kB
+MemFree:         2113680 kB
+MemAvailable:    4757336 kB
+--- decoy
+MemTotal:        8083876 kB
+MemFree:         2116148 kB
+MemAvailable:    4760648 kB
+
+===== $ df -h
+--- cowrie
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          98G   24G   69G  26% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs            16M  1.3M   15M   8% /etc
+tmpfs            32M   60K   32M   1% /home
+tmpfs            16M  8.0K   16M   1% /root
+tmpfs           8.0M  8.0K  8.0M   1% /run
+tmpfs            32M     0   32M   0% /tmp
+/dev/sda3        98G   24G   69G  26% /etc/hosts
+tmpfs           4.0K     0  4.0K   0% /proc/acpi
+--- decoy
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          98G   24G   69G  26% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs            16M  1.3M   15M   8% /etc
+tmpfs            32M   60K   32M   1% /home
+tmpfs            16M  8.0K   16M   1% /root
+tmpfs           8.0M   12K  8.0M   1% /run
+tmpfs            32M     0   32M   0% /tmp
+/dev/sda3        98G   24G   69G  26% /etc/hosts
+tmpfs           4.0K     0  4.0K   0% /proc/acpi
+
+===== $ ls -la /
+--- cowrie
+total 60
+drwxr-xr-x 17 root root 4096 Oct 29 20:10 .
+drwxr-xr-x 17 root root 4096 Oct 29 20:10 ..
+-rwxr-xr-x  1 root root    0 Oct 29 20:10 .dockerenv
+lrwxrwxrwx  1 root root    7 Oct 20 17:07 bin -> /usr/bin
+drwxr-xr-x  2 root root 4096 Apr 18  2022 boot
+drwxr-xr-x 14 root root 3060 Oct 29 19:59 dev
+drwxr-xr-x 39 root root 4096 Oct 29 20:10 etc
+drwxr-xr-x  5 root root 4096 Oct 29 20:10 home
+lrwxrwxrwx  1 root root    7 Oct 20 17:07 lib -> /usr/lib
+lrwxrwxrwx  1 root root    9 Oct 20 17:07 lib32 -> /usr/lib32
+lrwxrwxrwx  1 root root    9 Oct 20 17:07 lib64 -> /usr/lib64
+lrwxrwxrwx  1 root root   10 Oct 20 17:07 libx32 -> /usr/libx32
+drwxr-xr-x  2 root root 4096 Oct 20 17:07 media
+drwxr-xr-x  2 root root 4096 Oct 20 17:07 mnt
+drwxr-xr-x  4 root root 4096 Oct 29 20:10 opt
+dr-xr-xr-x 60 root root    0 Oct 29 19:59 proc
+drwx------  2 root root 4096 Oct 20 17:15 root
+drwxr-xr-x  5 root root 4096 Oct 20 17:15 run
+lrwxrwxrwx  1 root root    8 Oct 20 17:07 sbin -> /usr/sbin
+drwxr-xr-x  2 root root 4096 Oct 20 17:07 srv
+drwxr-xr-x  2 root root    0 Oct 29 19:59 sys
+drwxrwxrwt  2 root root 4096 Oct 29 20:10 tmp
+drwxr-xr-x 14 root root 4096 Oct 20 17:07 usr
+drwxr-xr-x 11 root root 4096 Oct 20 17:15 var
+--- decoy
+total 48
+drwxr-xr-x   1 root   root    4096 Oct 30 11:39 .
+drwxr-xr-x   1 root   root    4096 Oct 30 11:39 ..
+-rwxr-xr-x   1 root   root       0 Oct 30 11:39 .dockerenv
+lrwxrwxrwx   1 root   root       7 Oct 20 17:07 bin -> usr/bin
+drwxr-xr-x   2 root   root    4096 Apr 18  2022 boot
+drwxr-xr-x   5 root   root     360 Oct 30 11:39 dev
+drwxr-xr-x  39 root   root    1820 Oct 30 11:39 etc
+drwxr-xr-x   5 root   root     100 Oct 30 11:39 home
+lrwxrwxrwx   1 root   root       7 Oct 20 17:07 lib -> usr/lib
+lrwxrwxrwx   1 root   root       9 Oct 20 17:07 lib32 -> usr/lib32
+lrwxrwxrwx   1 root   root       9 Oct 20 17:07 lib64 -> usr/lib64
+lrwxrwxrwx   1 root   root      10 Oct 20 17:07 libx32 -> usr/libx32
+drwxr-xr-x   2 root   root    4096 Oct 20 17:07 media
+drwxr-xr-x   2 root   root    4096 Oct 20 17:07 mnt
+drwxr-xr-x   1 root   root    4096 Oct 29 20:10 opt
+dr-xr-xr-x 423 nobody nogroup    0 Oct 30 11:39 proc
+drwx------   2 root   root      80 Oct 20 17:15 root
+drwxr-xr-x   3 root   root     120 Oct 30 11:39 run
+lrwxrwxrwx   1 root   root       8 Oct 20 17:07 sbin -> usr/sbin
+drwxr-xr-x   2 root   root    4096 Oct 20 17:07 srv
+dr-xr-xr-x  13 nobody nogroup    0 Oct 30 11:39 sys
+drwxrwxrwt   2 root   root      40 Oct 30 11:39 tmp
+drwxr-xr-x   1 root   root    4096 Oct 20 17:07 usr
+drwxr-xr-x   1 root   root    4096 Oct 20 17:15 var
+
+===== $ ls -la ~
+--- cowrie
+total 20
+drwx------ 2 test test 4096 Oct 29 20:12 .
+drwxr-xr-x 5 root root 4096 Oct 29 20:10 ..
+-rw------- 1 test test  220 Jan  6  2022 .bash_logout
+-rw------- 1 test test 3748 Jan  6  2022 .bashrc
+-rw------- 1 test test  807 Jan  6  2022 .profile
+--- decoy
+total 12
+drwx------ 2 test test  100 Oct 29 20:10 .
+drwxr-xr-x 5 root root  100 Oct 30 11:39 ..
+-rw------- 1 test test  220 Jan  6  2022 .bash_logout
+-rw------- 1 test test 3748 Jan  6  2022 .bashrc
+-rw------- 1 test test  807 Jan  6  2022 .profile
+
+===== $ ls -la /tmp
+--- cowrie
+total 8
+drwxrwxrwt  2 root root 4096 Oct 29 20:10 .
+drwxr-xr-x 17 root root 4096 Oct 29 20:10 ..
+--- decoy
+total 4
+drwxrwxrwt 2 root root   40 Oct 30 11:39 .
+drwxr-xr-x 1 root root 4096 Oct 30 11:39 ..
+
+===== $ ls /etc | head -20
+--- cowrie
+adduser.conf           alternatives           apt                    bash.bashrc            bindresvport.blacklist ca-certificates        ca-certificates.conf   cloud
+cron.d                 cron.daily             debconf.conf           debian_version         default                deluser.conf           dpkg                   e2scrub.conf
+environment            fstab                  gai.conf               group                  group-                 gshadow                gshadow-               gss
+host.conf              hostname               hosts                  hosts.allow            hosts.deny             init.d                 insserv.conf.d         iproute2
+issue                  issue.net              kernel                 ld.so.cache            ld.so.conf             ld.so.conf.d           libaudit.conf          login.defs
+logrotate.d            lsb-release            machine-id             mke2fs.conf            motd                   netconfig              networks               nsswitch.conf
+opt                    os-release             pam.conf               pam.d                  passwd                 passwd-                profile                profile.d
+rc0.d                  rc1.d                  rc2.d                  rc3.d                  rc4.d                  rc5.d                  rc6.d                  rcS.d
+resolv.conf            rmt                    security               selinux                shadow                 shadow-                shells                 skel
+ssh                    ssl                    subgid                 subgid-                subuid                 subuid-                sysctl.conf            sysctl.d
+systemd                terminfo               ucf.conf               ufw                    update-motd.d          vim                    wgetrc                 xattr.conf
+--- decoy
+adduser.conf
+alternatives
+apt
+bash.bashrc
+bindresvport.blacklist
+ca-certificates
+ca-certificates.conf
+cloud
+cron.d
+cron.daily
+debconf.conf
+debian_version
+default
+deluser.conf
+dpkg
+e2scrub.conf
+environment
+fstab
+gai.conf
+group
+
+===== $ ls -la /var/tmp
+--- cowrie
+total 8
+drwxrwxrwt  2 root root 4096 Oct 20 17:15 .
+drwxr-xr-x 11 root root 4096 Oct 20 17:15 ..
+--- decoy
+total 12
+drwxrwxrwt 2 root root 4096 Oct 20 17:15 .
+drwxr-xr-x 1 root root 4096 Oct 20 17:15 ..
+
+===== $ ls -la /dev/shm
+--- cowrie
+total 8
+drwxrwxrwt  2 root root   40 Oct 30 11:39 .
+drwxr-xr-x 14 root root 3060 Oct 29 19:59 ..
+--- decoy
+total 0
+drwxrwxrwt 2 root root  40 Oct 30 11:39 .
+drwxr-xr-x 5 root root 360 Oct 30 11:39 ..
+
+===== $ ps aux | head -15
+--- cowrie
+USER         PID   %CPU       %MEM       VSZ       RSS       TTY     STAT  START TIME  COMMAND
+root         1     3.0        0.1        15592     9584      ?       Ss    20:10 0:00  sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups
+root         32    0.0        0.0        3540      2124      ?       S     20:10 0:00  busybox syslogd -n -O /dev/stdout
+root         7993  0.0        0.1        5416      1024      ?       Ss    Jul22 0:00  /usr/sbin/sshd: test@pts/0
+test         7998  0.0        0.1        5416      1024      pts/0   Ss    06:30 0:00  -bash
+test         8000  0.0        0.1        2435      929       pts/0   Ss    06:30 0:00  ps aux
+--- decoy
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  15592  9488 ?        Ss   11:39   0:00 sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups
+root          32  0.0  0.0   3540  2304 ?        S    11:39   0:00 busybox syslogd -n -O /dev/stdout
+root          50  0.0  0.1  15596  9668 ?        Ss   11:40   0:00 sshd: test [priv]
+test          52  0.0  0.0  15856  7144 ?        S    11:40   0:00 sshd: test@pts/0
+test          53  0.0  0.0   2808  1872 pts/0    Ss+  11:40   0:00 script -q -f -E always --log-in /dev/fd/63 -c /bin/bash -l
+test          56  0.0  0.0   4364  1632 pts/0    S+   11:40   0:00 /bin/bash /usr/local/sbin/acdf-session
+test          57  0.0  0.0   2836  1440 pts/0    S+   11:40   0:00 tr \r \n
+test          58  0.0  0.0   6200  2668 pts/0    S+   11:40   0:00 logger -t acdf-ttyin -p authpriv info --size 4096
+test          59  0.2  0.0   4612  3780 pts/1    Ss   11:40   0:00 /bin/bash -l
+test         512  0.0  0.0   7072  3072 pts/1    R+   11:41   0:00 ps aux
+test         513  0.0  0.0   2804  1540 pts/1    S+   11:41   0:00 head -15
+
+===== $ ps -ef | head -8
+--- cowrie
+PID   TTY     TIME  COMMAND
+7958  pts/0   0:00  -bash
+7960  pts/0   0:00  ps -ef
+--- decoy
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 11:39 ?        00:00:00 sshd: /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config [listener] 0 of 10-100 startups
+root          32       1  0 11:39 ?        00:00:00 busybox syslogd -n -O /dev/stdout
+root          50       1  0 11:40 ?        00:00:00 sshd: test [priv]
+test          52      50  0 11:40 ?        00:00:00 sshd: test@pts/0
+test          53      52  0 11:40 pts/0    00:00:00 script -q -f -E always --log-in /dev/fd/63 -c /bin/bash -l
+test          56      53  0 11:40 pts/0    00:00:00 /bin/bash /usr/local/sbin/acdf-session
+test          57      56  0 11:40 pts/0    00:00:00 tr \r \n
+
+===== $ top -bn1 | head -5
+--- cowrie
+E82: Cannot allocate any buffer, exiting...
+--- decoy
+top - 11:41:09 up  1:06,  1 user,  load average: 0.01, 0.07, 0.15
+Tasks:  11 total,   1 running,  10 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7894.4 total,   2065.3 free,   2806.2 used,   3022.9 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   4647.9 avail Mem
+
+===== $ ifconfig
+--- cowrie
+-bash: ifconfig: command not found
+--- decoy
+bash: ifconfig: command not found
+
+===== $ ip a
+--- cowrie
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0@if27: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 8e:73:9a:5a:1c:05 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 172.30.0.2/24 brd 172.30.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+--- decoy
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0@if57: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 52:d2:9f:c7:65:7f brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 172.17.0.2/16 brd 172.17.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+===== $ ip route
+--- cowrie
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0@if27: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 8e:73:9a:5a:1c:05 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 172.30.0.2/24 brd 172.30.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+--- decoy
+default via 172.17.0.1 dev eth0
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2
+
+===== $ netstat -tlnp
+--- cowrie
+-bash: netstat: command not found
+--- decoy
+bash: netstat: command not found
+
+===== $ ss -tlnp
+--- cowrie
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*
+LISTEN 0      4096      127.0.0.11:35503      0.0.0.0:*
+--- decoy
+State                   Recv-Q                  Send-Q                                   Local Address:Port                                   Peer Address:Port                 Process
+LISTEN                  0                       128                                            0.0.0.0:22                                          0.0.0.0:*
+
+===== $ cat /etc/resolv.conf
+--- cowrie
+
+--- decoy
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver 192.168.71.2
+search localdomain
+
+# Based on host file: '/run/systemd/resolve/resolv.conf' (legacy)
+# Overrides: []
+
+===== $ cat /etc/hosts
+--- cowrie
+127.0.0.1	localhost
+127.0.1.1	app02
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+--- decoy
+127.0.0.1	localhost
+::1	localhost ip6-localhost ip6-loopback
+fe00::	ip6-localnet
+ff00::	ip6-mcastprefix
+ff02::1	ip6-allnodes
+ff02::2	ip6-allrouters
+172.17.0.2	app02
+
+===== $ env | sort
+--- cowrie
+COLUMNS=200
+HOME=/home/test
+LINES=60
+LOGNAME=test
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+SHELL=/bin/bash
+SHLVL=1
+TERM=vt100
+TMOUT=1800
+UID=2668
+USER=test
+--- decoy
+HOME=/home/test
+LESSCLOSE=/usr/bin/lesspipe %s %s
+LESSOPEN=| /usr/bin/lesspipe %s
+LOGNAME=test
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+MAIL=/var/mail/test
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+PWD=/home/test
+SHELL=/bin/bash
+SHLVL=0
+SSH_CLIENT=172.17.0.1 60256 22
+SSH_CONNECTION=172.17.0.1 60256 172.17.0.2 22
+SSH_TTY=/dev/pts/0
+TERM=vt100
+USER=test
+_=/usr/bin/env
+
+===== $ crontab -l
+--- cowrie
+-bash: crontab: command not found
+--- decoy
+bash: crontab: command not found
+
+===== $ last | head -3
+--- cowrie
+test     pts/0        127.0.0.1        Fri Oct 30 11:39   still logged in
+
+wtmp begins Fri Oct 30 00:01:03 2026
+--- decoy
+wtmp begins Thu Oct 29 20:09:51 2026
+
+===== $ mount | head -5
+--- cowrie
+overlay on / type overlay (ro,relatime,lowerdir=/var/lib/docker/100000.100000/overlay2/l/2LTVVXN2FKJP7GMHTHI3ODLVP4:/var/lib/docker/100000.100000/overlay2/l/K6M42XBPKCOAVFFZP3N2W35ZTT:/var/lib/docker/100000.100000/overlay2/l/6XTMJ2A37WI25EGX4Q75N2A5VC:/var/lib/docker/100000.100000/overlay2/l/4ZMO5RGGWGGLWOBUMVHHNMIO5X:/var/lib/docker/100000.100000/overlay2/l/JMKU63YL3AMDSYY5UD5HCGAPGY:/var/lib/docker/100000.100000/overlay2/l/VJDZKAV47NPA56RZNZFKA4YPAP:/var/lib/docker/100000.100000/overlay2/l/72KFDVLI4E6A7S2PIGQZ6YSQ4H:/var/lib/docker/100000.100000/overlay2/l/BBCB2R2FYHLNYYUGHCEOY6BRAZ:/var/lib/docker/100000.100000/overlay2/l/HL4AIC6G6MS7V3NC4J4O5FVCJB:/var/lib/docker/100000.100000/overlay2/l/S6VH42DBIYPYL4MOQZG7QDSKKB:/var/lib/docker/100000.100000/overlay2/l/PAFZ3NKUQQM3WABEDG7E2EUYAC:/var/lib/docker/100000.100000/overlay2/l/F3ZOZVU4LJ3EC2OKCJUQKIEHI7:/var/lib/docker/100000.100000/overlay2/l/A3VPPP3FSEUEQO5LONMFZCSSSF:/var/lib/docker/100000.100000/overlay2/l/ROZL73IL2QM6GQIMT3Z77HK52Q,upperdir=/var/lib/docker/100000.100000/overlay2/8ac5f6aa10f61d175ac327227e559d44ed2a5dea1855ab2e75304ee8a04242f6/diff,workdir=/var/lib/docker/100000.100000/overlay2/8ac5f6aa10f61d175ac327227e559d44ed2a5dea1855ab2e75304ee8a04242f6/work,nouserxattr)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,uid=100000,gid=100000,inode64)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=100005,mode=620,ptmxmode=666)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+--- decoy
+overlay on / type overlay (ro,relatime,lowerdir=/var/lib/docker/100000.100000/overlay2/l/BFXAH4WWSP4STAM252R5ATRYYF:/var/lib/docker/100000.100000/overlay2/l/K6M42XBPKCOAVFFZP3N2W35ZTT:/var/lib/docker/100000.100000/overlay2/l/6XTMJ2A37WI25EGX4Q75N2A5VC:/var/lib/docker/100000.100000/overlay2/l/4ZMO5RGGWGGLWOBUMVHHNMIO5X:/var/lib/docker/100000.100000/overlay2/l/JMKU63YL3AMDSYY5UD5HCGAPGY:/var/lib/docker/100000.100000/overlay2/l/VJDZKAV47NPA56RZNZFKA4YPAP:/var/lib/docker/100000.100000/overlay2/l/72KFDVLI4E6A7S2PIGQZ6YSQ4H:/var/lib/docker/100000.100000/overlay2/l/BBCB2R2FYHLNYYUGHCEOY6BRAZ:/var/lib/docker/100000.100000/overlay2/l/HL4AIC6G6MS7V3NC4J4O5FVCJB:/var/lib/docker/100000.100000/overlay2/l/S6VH42DBIYPYL4MOQZG7QDSKKB:/var/lib/docker/100000.100000/overlay2/l/PAFZ3NKUQQM3WABEDG7E2EUYAC:/var/lib/docker/100000.100000/overlay2/l/F3ZOZVU4LJ3EC2OKCJUQKIEHI7:/var/lib/docker/100000.100000/overlay2/l/A3VPPP3FSEUEQO5LONMFZCSSSF:/var/lib/docker/100000.100000/overlay2/l/ROZL73IL2QM6GQIMT3Z77HK52Q,upperdir=/var/lib/docker/100000.100000/overlay2/09f7468c320bdc83f467892fa01576b47491672cf4426feeeadca031f9ec0f8c/diff,workdir=/var/lib/docker/100000.100000/overlay2/09f7468c320bdc83f467892fa01576b47491672cf4426feeeadca031f9ec0f8c/work,nouserxattr)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,uid=100000,gid=100000,inode64)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=100005,mode=620,ptmxmode=666)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+
+===== $ busybox
+--- cowrie
+BusyBox v1.20.2 (Debian 1:1.20.0-7) multi-call binary.
+Copyright (C) 1998-2011 Erik Andersen, Rob Landley, Denys Vlasenko
+and others. Licensed under GPLv2.
+See source distribution for full notice.
+
+Usage: busybox [function] [arguments]...
+   or: busybox --list[-full]
+   or: busybox --install [-s] [DIR]
+   or: function [arguments]...
+
+    BusyBox is a multi-call binary that combines many common Unix
+    utilities into a single executable.  Most people will create a
+    link to busybox for each function they wish to use and BusyBox
+    will act like whatever it was invoked as.
+
+Currently defined functions:
+    [, [[, adjtimex, ar, arp, arping, ash, awk, basename, blockdev, brctl,
+    bunzip2, bzcat, bzip2, cal, cat, chgrp, chmod, chown, chroot, chvt,
+    clear, cmp, cp, cpio, cttyhack, cut, date, dc, dd, deallocvt, depmod,
+    df, diff, dirname, dmesg, dnsdomainname, dos2unix, du, dumpkmap,
+    dumpleases, echo, egrep, env, expand, expr, false, fgrep, find, fold,
+    free, freeramdisk, ftpget, ftpput, getopt, getty, grep, groups, gunzip,
+    gzip, halt, head, hexdump, hostid, hostname, httpd, hwclock, id,
+    ifconfig, init, insmod, ionice, ip, ipcalc, kill, killall, klogd, last,
+    less, ln, loadfont, loadkmap, logger, login, logname, logread, losetup,
+    ls, lsmod, lzcat, lzma, md5sum, mdev, microcom, mkdir, mkfifo, mknod,
+    mkswap, mktemp, modinfo, modprobe, more, mount, mt, mv, nameif, nc,
+    netstat, nslookup, od, openvt, patch, pidof, ping, ping6, pivot_root,
+    poweroff, printf, ps, pwd, rdate, readlink, realpath, reboot, renice,
+    reset, rev, rm, rmdir, rmmod, route, rpm, rpm2cpio, run-parts, sed, seq,
+    setkeycodes, setsid, sh, sha1sum, sha256sum, sha512sum, sleep, sort,
+    start-stop-daemon, stat, strings, stty, swapoff, swapon, switch_root,
+    sync, sysctl, syslogd, tac, tail, tar, taskset, tee, telnet, test, tftp,
+    time, timeout, top, touch, tr, traceroute, traceroute6, true, tty,
+    udhcpc, udhcpd, umount, uname, uncompress, unexpand, uniq, unix2dos,
+    unlzma, unxz, unzip, uptime, usleep, uudecode, uuencode, vconfig, vi,
+    watch, watchdog, wc, wget, which, who, whoami, xargs, xz, xzcat, yes,
+    zcat
+--- decoy
+BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) multi-call binary.
+BusyBox is copyrighted by many authors between 1998-2015.
+Licensed under GPLv2. See source distribution for detailed
+copyright notices.
+
+Usage: busybox [function [arguments]...]
+   or: busybox --list[-full]
+   or: busybox --show SCRIPT
+   or: busybox --install [-s] [DIR]
+   or: function [arguments]...
+
+	BusyBox is a multi-call binary that combines many common Unix
+	utilities into a single executable.  Most people will create a
+	link to busybox for each function they wish to use and BusyBox
+	will act like whatever it was invoked as.
+
+Currently defined functions:
+	[, [[, acpid, adjtimex, ar, arch, arp, arping, ash, awk, basename, bc, blkdiscard, blockdev, brctl, bunzip2, bzcat, bzip2, cal, cat, chgrp, chmod, chown, chpasswd, chroot, chvt, clear, cmp,
+	cp, cpio, cttyhack, cut, date, dc, dd, deallocvt, depmod, devmem, df, diff, dirname, dmesg, dnsdomainname, dos2unix, du, dumpkmap, dumpleases, echo, egrep, env, expand, expr, factor,
+	fallocate, false, fatattr, fgrep, find, fold, free, freeramdisk, fsfreeze, fstrim, ftpget, ftpput, getopt, getty, grep, groups, gunzip, gzip, halt, head, hexdump, hostid, hostname, httpd,
+	hwclock, i2cdetect, i2cdump, i2cget, i2cset, id, ifconfig, ifdown, ifup, init, insmod, ionice, ip, ipcalc, ipneigh, kill, killall, klogd, last, less, link, linux32, linux64, linuxrc, ln,
+	loadfont, loadkmap, logger, login, logname, logread, losetup, ls, lsmod, lsscsi, lzcat, lzma, lzop, md5sum, mdev, microcom, mkdir, mkdosfs, mke2fs, mkfifo, mknod, mkpasswd, mkswap, mktemp,
+	modinfo, modprobe, more, mount, mt, mv, nameif, nc, netstat, nl, nologin, nproc, nsenter, nslookup, nuke, od, openvt, partprobe, paste, patch, pidof, ping, ping6, pivot_root, poweroff,
+	printf, ps, pwd, rdate, readlink, realpath, reboot, renice, reset, resume, rev, rm, rmdir, rmmod, route, rpm, rpm2cpio, run-init, run-parts, sed, seq, setkeycodes, setpriv, setsid, sh,
+	sha1sum, sha256sum, sha512sum, shred, shuf, sleep, sort, ssl_client, start-stop-daemon, stat, strings, stty, svc, svok, swapoff, swapon, switch_root, sync, sysctl, syslogd, tac, tail, tar,
+	taskset, tee, telnet, test, tftp, time, timeout, top, touch, tr, traceroute, traceroute6, true, truncate, tty, ubirename, udhcpc, udhcpd, uevent, umount, uname, uncompress, unexpand, uniq,
+	unix2dos, unlink, unlzma, unshare, unxz, unzip, uptime, usleep, uudecode, uuencode, vconfig, vi, w, watch, watchdog, wc, wget, which, who, whoami, xargs, xxd, xz, xzcat, yes, zcat
+
+===== $ ulimit -a | head -3
+--- cowrie
+
+--- decoy
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+
+===== $ ls -la /home
+--- cowrie
+total 20
+drwxr-xr-x  5 root   root   4096 Oct 29 20:10 .
+drwxr-xr-x 17 root   root   4096 Oct 29 20:10 ..
+drwx------  4 admin  admin  4096 Oct 29 20:12 admin
+drwx------  3 deploy deploy 4096 Oct 29 20:12 deploy
+drwx------  2 test   test   4096 Oct 29 20:12 test
+--- decoy
+total 4
+drwxr-xr-x 5 root   root    100 Oct 30 11:39 .
+drwxr-xr-x 1 root   root   4096 Oct 30 11:39 ..
+drwx------ 4 admin  admin   160 Oct 25 15:36 admin
+drwx------ 3 deploy deploy  140 Oct 25 15:36 deploy
+drwx------ 3 test   test    120 Oct 30 11:41 test

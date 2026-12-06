@@ -1,0 +1,64 @@
+{
+ "image": "acdf/sql:0.1",
+ "image_id": "sha256:7fc450e7948b6f88b02881f129aab211d11c46655b9a5e913a63381172218b8f",
+ "size_bytes": 359024668,
+ "checks": [
+  {
+   "check": "1 MariaDB greets within 5 s",
+   "ok": true,
+   "detail": "tmp/mysqld.sock'  port: 3306  Alpine Linux\n2026-10-22 23:51:26 0 [Note] Using PAUSE multiplier 100\n2026-10-22 23:51:26 3 [Warning] Could not read packet: fd: 48  state: 1  read_length: 4  errno: 11  vio_errno: 1158  length: 0\n2026-10-22 23:51:26 3 [Warning] Aborted connection 3 to db: 'unconnected' "
+  },
+  {
+   "check": "1b hardening: no capability at all, user mysql",
+   "ok": true,
+   "detail": "{'CapAdd': None, 'User': 'mysql'}"
+  },
+  {
+   "check": "2 greeting announces MariaDB",
+   "ok": true,
+   "detail": "11.4.13-MariaDB-log"
+  },
+  {
+   "check": "3 app_rw sees the fictitious data",
+   "ok": true,
+   "detail": "('50\\n120', '')"
+  },
+  {
+   "check": "4 wrong password and remote root refused",
+   "ok": true,
+   "detail": "(\"ERROR 1045 (28000): Access denied for user 'app_rw'@'172.17.0.1' (using password: YES)\", \"WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\\nERROR 1698 (28000): Access denied for user 'root'@'172.17.0.1'\")"
+  },
+  {
+   "check": "4b backup cannot DELETE",
+   "ok": true,
+   "detail": "--------------\nDELETE FROM customers.invoices\n--------------\n\nERROR 1142 (42000) at line 1: DELETE command denied to user 'backup'@'172.17.0.1' for table `customers`.`invoices`"
+  },
+  {
+   "check": "5 connections, queries and refused logins in docker logs",
+   "ok": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "6 mariadbd runs as mysql",
+   "ok": true,
+   "detail": "USER     COMMAND\nmysql    mariadbd --datadir=/tmp/mysql\nmysql    tail -F -n +1 /tmp/mysql/general.log\nmysql    ps -o user,args\n"
+  },
+  {
+   "check": "6b root fs read-only",
+   "ok": true,
+   "detail": "touch: /etc/acdf_probe: Read-only file system\n"
+  },
+  {
+   "check": "7 memory below the 256 MB limit",
+   "ok": true,
+   "detail": "111.5MiB / 256MiB"
+  },
+  {
+   "check": "8 restart restores the original data",
+   "ok": true,
+   "detail": "('Maya Walker', '')"
+  }
+ ],
+ "passed": 11,
+ "failed": 0
+}

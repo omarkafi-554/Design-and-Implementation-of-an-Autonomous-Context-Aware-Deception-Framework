@@ -1,0 +1,106 @@
+{
+ "entries": [
+  {
+   "ts": "2026-10-31 14:23:11",
+   "user": "p.turner",
+   "action": "LOGIN",
+   "detail": "User p.turner logged in successfully."
+  },
+  {
+   "ts": "2026-10-31 14:25:08",
+   "user": "k.haddad",
+   "action": "UPDATE",
+   "detail": "Updated stock level for product ID 1023 from 50 to 65."
+  },
+  {
+   "ts": "2026-10-31 15:10:44",
+   "user": "t.scott",
+   "action": "CREATE",
+   "detail": "Created new product record with ID 1024, name 'Wireless Mouse'."
+  },
+  {
+   "ts": "2026-10-31 16:32:01",
+   "user": "m.taylor",
+   "action": "EXPORT",
+   "detail": "Exported stock move report for October 2026."
+  },
+  {
+   "ts": "2026-10-31 17:45:22",
+   "user": "z.turner",
+   "action": "DELETE",
+   "detail": "Deleted stock move record with ID 8876 from inventory history."
+  },
+  {
+   "ts": "2026-10-31 18:11:03",
+   "user": "g.nelson",
+   "action": "PASSWORD_RESET",
+   "detail": "Password reset requested by g.nelson."
+  },
+  {
+   "ts": "2026-10-31 19:05:15",
+   "user": "p.turner",
+   "action": "LOGOUT",
+   "detail": "User p.turner logged out from the application."
+  },
+  {
+   "ts": "2026-10-31 20:12:33",
+   "user": "k.haddad",
+   "action": "UPDATE",
+   "detail": "Adjusted stock quantity for product ID 9012 from 30 to 35."
+  },
+  {
+   "ts": "2026-10-31 21:48:07",
+   "user": "t.scott",
+   "action": "CREATE",
+   "detail": "Added new product entry: ID 1025, description 'USB Hub'."
+  },
+  {
+   "ts": "2026-10-31 22:05:19",
+   "user": "m.taylor",
+   "action": "LOGOUT",
+   "detail": "User m.taylor logged out from the application."
+  },
+  {
+   "ts": "2026-11-01 08:15:44",
+   "user": "z.turner",
+   "action": "EXPORT",
+   "detail": "Generated monthly stock summary report for November 2026."
+  },
+  {
+   "ts": "2026-11-01 09:30:21",
+   "user": "g.nelson",
+   "action": "UPDATE",
+   "detail": "Modified product name for item ID 1024 from 'Wireless Mouse' to 'Wireless Mouse (Red)'."
+  },
+  {
+   "ts": "2026-11-01 11:20:55",
+   "user": "p.turner",
+   "action": "LOGIN",
+   "detail": "User p.turner logged in successfully."
+  },
+  {
+   "ts": "2026-11-01 12:15:33",
+   "user": "k.haddad",
+   "action": "DELETE",
+   "detail": "Removed stock move record with ID 8877 from the system."
+  },
+  {
+   "ts": "2026-11-01 14:00:11",
+   "user": "t.scott",
+   "action": "UPDATE",
+   "detail": "Updated product price for ID 1025 to $19.99."
+  },
+  {
+   "ts": "2026-11-01 20:45:00",
+   "user": "m.taylor",
+   "action": "LOGIN",
+   "detail": "User m.taylor logged in successfully."
+  },
+  {
+   "ts": "2026-11-02 22:33:45",
+   "user": "z.turner",
+   "action": "LOGOUT",
+   "detail": "User z.turner logged out from the application."
+  }
+ ]
+}
