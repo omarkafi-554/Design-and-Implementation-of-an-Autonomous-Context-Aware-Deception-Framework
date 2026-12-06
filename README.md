@@ -76,6 +76,7 @@ Two records do not match on purpose:
 - **External data sets.** Download them from their authors:
   - COW160x4 (Zenodo 21260400; M. Mikuláš et al., *Scientific Data*, 2026, doi: 10.1038/s41597-026-08668-0)
   - KYPO shell commands (Zenodo 8136017; V. Švábenský et al., *Data in Brief*, 2021)
+- **Session tables built from the external data sets**: `reports/diagnostics/template_sessions.csv` (made by `scripts/09b_template_labels.py`) and `campaign_sessions.csv` in `reports/v2/external_confirmatory*/` (made by `scripts/12_external_v2.py`). The hash records list them, so `sha256sum -c` reports them as missing until they are rebuilt from the downloaded data.
 - **Language-model files** (GGUF). Gemma 4 E2B-it Q4_K_M is the model that was used.
 - **The decoy root file system export and SSH host keys**, Cowrie's live configuration, the runtime database and the evidence folders.
 
