@@ -67,6 +67,10 @@ Python packages in the main environment: numpy 2.2.6, pandas 2.3.3, scikit-learn
 
 The classifier protocol, its amendments, the scripts and the models were frozen with SHA-256 hashes before the external tests (`SHA256SUMS*`, `reports/v2/*SHA256*.txt`). The files listed in these records are published unchanged.
 
+Two records do not match on purpose:
+- **Laboratory tables.** The two tables in `data/processed/` were rebuilt after the first model freeze to add the fresh and red-team sessions, so their hashes in `reports/v2/MODELS_SHA256.txt` no longer match. `docs/PREREG_AMENDMENT_2.md` records this and the check used instead: refitting the frozen configuration on the rebuilt rows gives the frozen model.
+- **Protocol document.** The root `SHA256SUMS` and `PREREG_SHA256_superseded_2026-10-11.txt` hold an earlier version of `docs/PREREGISTRATION_v2.md`. The current record is `reports/v2/PREREG_SHA256.txt`.
+
 ## Not in this repository
 
 - **External data sets.** Download them from their authors:
