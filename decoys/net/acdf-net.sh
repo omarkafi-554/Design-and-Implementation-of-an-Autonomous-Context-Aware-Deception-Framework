@@ -37,7 +37,7 @@ up)
     $IPT -I INPUT 1 -s "$SUBNET" -m conntrack --ctstate ESTABLISHED,RELATED -m comment --comment acdf:in-reply -j ACCEPT
     $IPT -I INPUT 2 -s "$SUBNET" -m pkttype --pkt-type unicast -m limit --limit 6/min -m comment --comment acdf:in-log -j LOG --log-prefix "acdf-host-drop "
     $IPT -I INPUT 3 -s "$SUBNET" -m comment --comment acdf:in-drop -j DROP
-    $IPT -I INPUT 4 -i "$EXT_IF" -p tcp -m multiport --dports 2222,2223 -m conntrack ! --ctstate DNAT -m comment --comment acdf:cowrie-direct -j DROP
+    $IPT -I INPUT 4 -i "$EXT_IF" -p tcp -m multiport --dports 2222,2223 -m conntrack ! --ctstate DNAT -m comment --comment acdf:cowrie-direct -j REJECT --reject-with tcp-reset
     for m in $SHARED; do
         hp=${m%%=*} dst=${m#*=}
         case "$dst" in 172.30.0.*:*) ;; *) echo "[-] ACDF_SHARED $m: target must be in $SUBNET" >&2; continue ;; esac

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+NFT=/usr/sbin/nft; T="bridge acdf_iso"; NET=172.30.0.0/24
+ip_ok()  { [[ $1 =~ ^172\.30\.0\.([0-9]{1,3})$ ]] && (( BASH_REMATCH[1] >= 2 && BASH_REMATCH[1] <= 254 )); }
+id_ok()  { [[ $1 =~ ^[a-z]+-[0-9a-f]{4,16}$ ]]; }
+tag_ok() { [[ $1 =~ ^[a-z0-9:-]{3,80}$ ]]; }
+die()    { echo "acdf-peer: $*" >&2; exit 2; }
+case "${1:-}" in
+  init)
+    modprobe nf_conntrack_bridge 2>/dev/null || true
+    $NFT delete table $T 2>/dev/null || true
+    $NFT -f - <<NFT
+table $T {
+  chain acdf_allow { }
+  chain acdf_fwd {
+    type filter hook forward priority -200; policy accept;
+    ct state established,related accept
+    ether type arp accept
+    ip saddr $NET ip daddr $NET jump acdf_allow
+    ip saddr $NET ip daddr $NET counter drop comment "acdf:peer-drop"
+  }
+}
+NFT
+    echo "acdf-peer: table ready" ;;
+  allow)
+    [ $# -eq 4 ] || die "usage: allow SRC DST TAG"
+    ip_ok "$2" && ip_ok "$3" && tag_ok "$4" || die "bad argument"
+    $NFT add rule $T acdf_allow ip saddr "$2" ip daddr "$3" accept comment "\"acdf:peer:$4:\"" ;;
+  remove)
+    [ $# -eq 2 ] && id_ok "$2" || die "usage: remove DECOY_ID"
+    $NFT -a list chain $T acdf_allow 2>/dev/null | grep -F "acdf:peer:" | grep -F ":$2:" \
+      | sed -n 's/.*# handle \([0-9]\+\)$/\1/p' | while read -r h; do $NFT delete rule $T acdf_allow handle "$h"; done ;;
+  flush) $NFT flush chain $T acdf_allow ;;
+  list)  $NFT list table $T ;;
+  check) $NFT list chain $T acdf_fwd >/dev/null 2>&1 && echo ok || { echo "acdf-peer: table missing"; exit 1; } ;;
+  *) die "usage: init | allow SRC DST TAG | remove ID | flush | list | check" ;;
+esac
