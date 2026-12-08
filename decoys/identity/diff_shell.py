@@ -8,7 +8,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from test_identity import HARDEN, IDENT, cowrie_uid, login, sh, version_line
+from test_identity import HARDEN, IDENT, cowrie_uid, login, require_local, sh, version_line
 
 CMDS = [
     "uname -a", "uname -m", "uname -o", "hostname", "whoami", "id", "w", "who", "uptime", "date",
@@ -80,6 +80,7 @@ def main():
     ap.add_argument("--password", default="Cont1nuity-check")
     ap.add_argument("--wait", type=float, default=0.8, help="seconds per command")
     a = ap.parse_args()
+    require_local(a.cowrie_port)
     name = "acdf-diff-shell"
     out = {}
     try:

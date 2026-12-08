@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 MAX_FILE = 1 << 20
 MAX_TOTAL = 4 << 20
 MAX_HISTORY = 1000
+MAX_PENDING = 50
+MAX_ACCOUNTS = 2000
 KEY_RE = re.compile(r"((?:ssh-(?:rsa|ed25519|dss)|ecdsa-sha2-nistp(?:256|384|521)|sk-ssh-ed25519@openssh\.com)"
                     r"\s+[A-Za-z0-9+/]{40,}={0,3}(?:\s+[^\s'\";|&<>]+)?)")
 SEPARATORS = {";", "&&", "||", "|", "&"}
@@ -16,26 +18,34 @@ def home_of(user):
     return "/root" if user == "root" else f"/home/{user}"
 
 
-def split_commands(line):
+def split_with_separators(line):
     lex = shlex.shlex(line, posix=True, punctuation_chars=True)
     lex.whitespace_split = True
-    cmds, cur = [], []
+    cmds, cur, sep = [], [], None
     try:
         for tok in lex:
             if tok in SEPARATORS:
                 if cur:
-                    cmds.append(cur)
-                cur = []
+                    cmds.append((sep, cur))
+                cur, sep = [], tok
             else:
                 cur.append(tok)
     except ValueError:
         return []
     if cur:
-        cmds.append(cur)
+        cmds.append((sep, cur))
     return cmds
 
 
+def split_commands(line):
+    return [argv for _, argv in split_with_separators(line)]
+
+
 def resolve(cwd, path, home):
+    for var in ("${HOME}", "$HOME"):
+        if path == var or path.startswith(var + "/"):
+            path = home + path[len(var):]
+            break
     if path == "~" or path.startswith("~/"):
         path = home + path[1:]
     return posixpath.normpath(path if path.startswith("/") else posixpath.join(cwd, path))
@@ -103,7 +113,10 @@ class HandoverState:
         self.acc = {}
 
     def _acc(self, ip, user):
-        return self.acc.setdefault((ip, user), {"history": [], "keys": [], "files": {}, "bytes": 0})
+        key = (ip, user)
+        if key not in self.acc and len(self.acc) >= MAX_ACCOUNTS:
+            del self.acc[next(iter(self.acc))]
+        return self.acc.setdefault(key, {"history": [], "keys": [], "files": {}, "bytes": 0})
 
     def on_login(self, sid, ip, user):
         if sid not in self.sessions and ip and user:
@@ -119,10 +132,14 @@ class HandoverState:
             a["history"].append(line)
             del a["history"][:-MAX_HISTORY]
         home = home_of(s.user)
-        for argv in split_commands(line):
+        prev = None
+        for sep, argv in split_with_separators(line):
             if not argv:
                 continue
             prog = posixpath.basename(argv[0])
+            if prog == "tee" and sep == "|" and prev and posixpath.basename(prev[0]) in KEY_WRITERS:
+                self._key_tee(a, s, prev, argv, home)
+            prev = argv
             if prog == "mkdir":
                 for x in argv[1:]:
                     if not x.startswith("-"):
@@ -144,21 +161,34 @@ class HandoverState:
                 t = download_target(argv, s.cwd, home)
                 if t:
                     s.pending.append(t)
+                    del s.pending[:-MAX_PENDING]
 
     @staticmethod
-    def _key_write(a, s, argv, home):
+    def _add_keys(a, s, target, text):
+        if posixpath.basename(target) not in ("authorized_keys", "authorized_keys2"):
+            return
+        if posixpath.dirname(target) not in s.dirs:
+            return
+        for k in KEY_RE.findall(text):
+            k = " ".join(k.split())
+            if k not in a["keys"]:
+                a["keys"].append(k)
+
+    @classmethod
+    def _key_write(cls, a, s, argv, home):
         for i, tok in enumerate(argv[:-1]):
             if tok in REDIRECTS:
-                target = resolve(s.cwd, argv[i + 1], home)
-                if posixpath.basename(target) not in ("authorized_keys", "authorized_keys2"):
-                    return
-                if posixpath.dirname(target) not in s.dirs:
-                    return
-                for k in KEY_RE.findall(" ".join(argv[1:i])):
-                    k = " ".join(k.split())
-                    if k not in a["keys"]:
-                        a["keys"].append(k)
+                cls._add_keys(a, s, resolve(s.cwd, argv[i + 1], home), " ".join(argv[1:i]))
                 return
+
+    @classmethod
+    def _key_tee(cls, a, s, writer, tee, home):
+        text = " ".join(writer[1:])
+        for x in tee[1:]:
+            if x in REDIRECTS:
+                break
+            if not x.startswith("-"):
+                cls._add_keys(a, s, resolve(s.cwd, x, home), text)
 
     def on_file(self, sid, ev):
         s = self.sessions.get(sid)
@@ -173,10 +203,10 @@ class HandoverState:
             s.pending.remove(hit)
             dest = hit[1]
         else:
-            name = posixpath.basename(ev.get("filename") or "")
-            if not name:
+            name = ev.get("filename") or ""
+            if not posixpath.basename(name):
                 return
-            dest = posixpath.join(s.cwd, name)
+            dest = resolve(s.cwd, name, home)
         if not (dest.startswith(home + "/") or dest.startswith("/tmp/")):
             return
         self._acc(s.ip, s.user)["files"][dest] = ev["outfile"]

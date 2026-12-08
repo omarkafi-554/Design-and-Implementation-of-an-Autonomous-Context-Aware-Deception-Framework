@@ -23,7 +23,8 @@ class StateDB:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.executescript(open(SCHEMA).read())
+        with open(SCHEMA) as f:
+            self.db.executescript(f.read())
         for f in (path, path + "-wal", path + "-shm"):
             try:
                 os.chmod(f, 0o600)
@@ -91,6 +92,10 @@ class StateDB:
     def set_decoy_status(self, decoy_id, status):
         self._tx(lambda c: c.execute("UPDATE decoys SET status = ? WHERE decoy_id = ?",
                                      (status, decoy_id)))
+
+    def set_decoy_profile(self, decoy_id, profile):
+        self._tx(lambda c: c.execute("UPDATE decoys SET profile_json = ? WHERE decoy_id = ?",
+                                     (_j(profile), decoy_id)))
 
     def assign_decoy(self, decoy_id, attacker_ip, profile=None):
         def fn(c):

@@ -79,7 +79,8 @@ class Personas:
     def _load_llm(d):
         out = {}
         try:
-            man = json.load(open(os.path.join(d, "manifest.json")))
+            with open(os.path.join(d, "manifest.json")) as f:
+                man = json.load(f)
             out["_day"] = datetime.date.fromisoformat(man["generated_day"])
         except (OSError, ValueError, KeyError):
             return {}
@@ -87,7 +88,8 @@ class Personas:
             for art, fn in (("readme", "readme.md"), ("applog", "applog.log"), ("audit", "audit.json")):
                 f = os.path.join(d, name, fn)
                 if os.path.isfile(f):
-                    out.setdefault(name, {})[art] = open(f).read()
+                    with open(f) as fh:
+                        out.setdefault(name, {})[art] = fh.read()
         return out
 
     @staticmethod

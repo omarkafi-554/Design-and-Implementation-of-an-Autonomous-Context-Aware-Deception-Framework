@@ -19,7 +19,7 @@ class ZeekConnReader:
     def __init__(self, q, path=DEFAULT_PATH, from_start=False):
         self.q, self.path = q, path
         self.fields, self.sep = None, "\t"
-        self.n_events, self.n_bad = 0, 0
+        self.n_events, self.n_bad, self.n_early = 0, 0, 0
         self._read_header()
         self.tail = Tail(path, from_start=from_start)
 
@@ -41,7 +41,10 @@ class ZeekConnReader:
             elif line.startswith("#fields"):
                 self.fields = line.split(self.sep)[1:]
             return None
-        if not line.strip() or self.fields is None:
+        if not line.strip():
+            return None
+        if self.fields is None:
+            self.n_early += 1
             return None
         vals = line.split(self.sep)
         if len(vals) != len(self.fields):
@@ -99,4 +102,5 @@ if __name__ == "__main__":
                   f"  {c['proto']}  {c['conn_state']}")
     except KeyboardInterrupt:
         stop.set()
-        print(f"\n[+] events {r.n_events}, malformed {r.n_bad}, rotations {r.tail.rotations}")
+        print(f"\n[+] events {r.n_events}, malformed {r.n_bad}, before the header {r.n_early}, "
+              f"rotations {r.tail.rotations}")

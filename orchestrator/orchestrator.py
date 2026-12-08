@@ -88,6 +88,12 @@ class NoExecutor:
     def ssh_decoy_of(self, ip):
         return None
 
+    def request_deploy(self, *a, **k):
+        return None
+
+    def add_logins(self, *a, **k):
+        return None
+
 
 class Orchestrator:
     def __init__(self, classifier, db, runtime=None, executor=None, real_ports=(), out=print, mtd=None):
@@ -188,7 +194,8 @@ class Orchestrator:
                                    session={"src_ip": s.src_ip, "username": s.username,
                                             "started": s.started, "n_lines": r["n_lines"],
                                             "verdict": r["verdict"], "p_human": r["p_human"],
-                                            "model_name": r["model"]})
+                                            "model_name": r["model"],
+                                            "features_json": r.get("features")})
         self.stats["decisions"] += 1
         self.out(f"[decision] {s.sid} {s.src_ip} user={s.username} -> {r['verdict']} "
                  f"(p={r['p_human']}) -> {d['action']} ({latency_ms:.1f} ms)")
@@ -361,10 +368,10 @@ def main():
             print(f"[+] MTD: {len(personas.names)} personas, alias ports {sorted(mtd.alias_ports())}, "
                   f"persona every {m.get('persona_period_s', 7 * 86400)} +- {m.get('persona_jitter_s', 86400)} s, "
                   f"tick every {m.get('tick_s', 1800)} +- {m.get('tick_jitter_s', 600)} s")
-        from peer_guard import PeerGuard, NoPeerGuard, HELPER as PEER_HELPER
-        peer = PeerGuard() if os.path.exists(PEER_HELPER) else NoPeerGuard()
-        if not peer.active:
-            print(f"[!] {PEER_HELPER} missing: decoys on decoynet can reach each other (Week 9 isolation off)")
+        from peer_guard import PeerGuard, HELPER as PEER_HELPER
+        if not os.path.exists(PEER_HELPER):
+            sys.exit(f"[-] {PEER_HELPER} missing: decoys on decoynet could reach each other, refusing deploy mode")
+        peer = PeerGuard()
         executor = Executor(dm, db, rt["decoys"]["standby"], rt["decoys"]["test_retire_after_s"],
                             redirector=rd, idle_s=rexp.get("idle_s", 600),
                             max_s=rexp.get("max_s", 3600), monitor_s=rexp.get("monitor_s", 60),

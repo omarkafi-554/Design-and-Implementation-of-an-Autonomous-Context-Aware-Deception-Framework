@@ -29,14 +29,21 @@ class PeerGuard:
 
     def link(self, decoy_id, addr, own, shared):
         n = 0
-        for d2, a2 in own:
-            tag = f"{decoy_id}:{d2}"
-            self._call("allow", addr, a2, tag)
-            self._call("allow", a2, addr, tag)
-            n += 2
-        for a2 in shared:
-            self._call("allow", addr, a2, f"{decoy_id}:shared")
-            n += 1
+        try:
+            for d2, a2 in own:
+                tag = f"{decoy_id}:{d2}"
+                self._call("allow", addr, a2, tag)
+                self._call("allow", a2, addr, tag)
+                n += 2
+            for a2 in shared:
+                self._call("allow", addr, a2, f"{decoy_id}:shared")
+                n += 1
+        except Exception:
+            try:
+                self.remove(decoy_id)
+            except Exception:
+                pass
+            raise
         return n
 
     def remove(self, decoy_id):

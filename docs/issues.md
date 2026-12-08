@@ -54,3 +54,27 @@ Status: **closed** = fixed and verified on the VM; **documented** = known limit,
 | 39 | 10 | t_bot_mimic listed in Cowrie's /etc/passwd to later logins | ACDF-4b kept every login account in the process-wide passwd | accounts of other logins hidden (ACDF-10); test 12a/12b | closed |
 | 40 | 10 | `wc -l FILE` printed nothing in Cowrie | upstream bug (first file skipped) | ACDF-10 wc fix | closed |
 | 41 | 10 | Wilson lower bound printed as -0.000 when k = 0 | floating-point rounding | clamp to [0, 1] in eval/analysis.py | closed |
+
+## Code review before the code committee (Dec 2026)
+| # | Week | Symptom | Cause | Fix | Status |
+|---|---|---|---|---|---|
+| 42 | CR | files the attacker downloaded or uploaded in Cowrie never reached his SSH decoy (keys and history did) | `cowrie.session.file_download` / `file_upload` were not in the reader's WANTED list; the test fed events past the reader | both events read; Cowrie's relative `outfile` resolved against the Cowrie home; test through `CowrieReader.parse` | closed |
+| 43 | CR | the features behind each verdict were not stored (`sessions.features_json` always empty) | the classifier did not return them | classifier returns them, stored with the session | closed |
+| 44 | CR | an error while copying evidence left the decoy running and untracked | `collect_evidence` raised before stop/remove | decoy paused (memory kept), marked `evidence_failed`, collected again at the next start-up | closed |
+| 45 | CR | SQL decoys kept no database evidence; the shared SQL persona was dropped at every rotation | evidence list empty for sql | `mariadb-dump` into the evidence folder at retire and before each epoch change (`MTD_SNAPSHOT`) | closed |
+| 46 | CR | a failed redirect left a decoy counted against the caps but unreachable | error only printed | decoy retired, `REDIRECT_FAILED` logged | closed |
+| 47 | CR | an allow-listed address could still get a decoy (only the redirect was refused) | protection checked after deploy | checked before deploy, `DEPLOY_SKIPPED` | closed |
+| 48 | CR | a failed standby was never refilled | no retry | retried every monitor period, `STANDBY_FAILED` | closed |
+| 49 | CR | deploy mode started without decoy isolation when acdf-peer was missing (warning only) | fail-open | refuses to start, like the preflight | closed |
+| 50 | CR | a failed `acdf-peer allow` left half of a decoy's rules | no roll-back | rules of that decoy removed, error raised | closed |
+| 51 | CR | keys written with `echo ... \| tee` or `$HOME/...` were not handed over; per-address memory grew without bound | parser covered `echo >` and `~` only | tee, `$HOME`, `${HOME}`; caps on pending downloads and accounts | closed |
+| 52 | CR | minor: probe de-duplication memory grew without bound and the source filter was written twice; Zeek lines before the header were dropped uncounted; NoExecutor lacked two methods; truncation of a followed log was untested | - | fixed; tests in test_review_fixes.py (a dead IP check in llm/honeyfiles.py is left unchanged: the file is frozen by the Week 7 SHA-256 records) | closed |
+| 53 | CR | every Human SSH session gets the rich profile; `theta_high` / `p_human` never change the decision for SSH; Uncertain stays in Cowrie | rule rich = HIGH risk or p >= theta, and ssh is HIGH | by design (logged for analysis) | documented |
+| 54 | CR | redirection is IPv4 only and keyed on the source address (a shared NAT address moves everyone behind it); a failed baseline check runs without redirection | design | kept | documented |
+| 55 | CR | MTD pins are not saved across restarts (see #17); an epoch may open no alias port | design | kept | documented |
+| 56 | CR | one SQLite connection and lock; no retention or archiving | sized for the lab | kept | documented |
+| 57 | CR | every interactive logout from the SSH decoy hung after `logout` (an attacker would notice); `script` kept spinning one CPU | the keystroke logger was a process substitution, so it was a child of `script`, which waited for it while holding its input open | logger reads a FIFO and is detached (double fork, no terminal); test runs a session in a pseudo-terminal | closed |
+| 58 | CR | a file uploaded to `/tmp/x` reached the decoy as `~/x` | only the base name of Cowrie's `filename` was used | path resolved against the session's directory; still limited to home and /tmp | closed |
+| 59 | CR | Cowrie (Kali OpenSSH 10) warns about a non post-quantum key exchange; the SSH decoy (OpenSSH 8.9) does not, so the two look different before login | Cowrie's SSH library has no sntrup761/mlkem key exchange | Cowrie limitation | documented |
+| 60 | CR | `wget`/`curl` to a private address fail inside Cowrie, so file downloads cannot be tested in the lab (uploads can) | Cowrie blocks private, loopback and link-local destinations in its source (no setting) | lab test uses scp upload | documented |
+| 61 | CR | `test_identity.py` / `diff_shell.py` stopped with ConnectionRefused | the host firewall (/etc/iptables/rules.v4, loaded at boot) accepts port 2222 only through the 22 redirect; the tests connect to 127.0.0.1:2222 directly | the tests check first and print the temporary loopback rule (acdf:test-local) to add and remove; 19/19 identity checks pass with it after the session-audit rebuild | closed |

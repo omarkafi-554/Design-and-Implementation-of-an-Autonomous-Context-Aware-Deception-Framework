@@ -425,21 +425,47 @@ class DecoyManager:
         return self.retire(cont.labels["acdf.decoy_id"]) if cont is not None else None
 
     def _set_status(self, decoy_id, status):
-        def fn(cur):
-            cur.execute("UPDATE decoys SET status = ? WHERE decoy_id = ?", (status, decoy_id))
-        if hasattr(self.db, "_tx"):
-            self.db._tx(fn)
+        fn = getattr(self.db, "set_decoy_status", None)
+        if fn is not None:
+            fn(decoy_id, status)
 
     def _set_profile(self, decoy_id, profile):
-        def fn(cur):
-            cur.execute("UPDATE decoys SET profile_json = ? WHERE decoy_id = ?",
-                        (json.dumps(profile, sort_keys=True), decoy_id))
-        if hasattr(self.db, "_tx"):
-            self.db._tx(fn)
+        fn = getattr(self.db, "set_decoy_profile", None)
+        if fn is not None:
+            fn(decoy_id, profile)
 
     def _container(self, decoy_id):
         found = self.client.containers.list(all=True, filters={"label": f"acdf.decoy_id={decoy_id}"})
         return found[0] if found else None
+
+    @staticmethod
+    def _write_sums(d):
+        files = sorted(x for x in os.listdir(d) if x != "SHA256SUMS")
+        with open(os.path.join(d, "SHA256SUMS"), "w") as f:
+            for x in files:
+                f.write(f"{_sha256(os.path.join(d, x))}  {x}\n")
+
+    def _dump_sql(self, cont):
+        err = b""
+        for os_user, db_user in (("mysql", "mysql"), ("0", "root")):
+            rc, out = cont.exec_run(["mariadb-dump", "-u", db_user, "--all-databases"], user=os_user,
+                                    stdout=True, stderr=False)
+            if rc == 0:
+                return out or b""
+            err = out or b""
+        raise DecoyError(f"mariadb-dump failed: {err.decode(errors='replace').strip()[:200]}")
+
+    def snapshot_sql(self, decoy_id, tag):
+        cont = self._container(decoy_id)
+        if cont is None:
+            raise DecoyError(f"{decoy_id}: no such decoy")
+        d = os.path.join(self.evidence_dir, decoy_id)
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, f"{tag}.sql")
+        with open(path, "wb") as f:
+            f.write(self._dump_sql(cont))
+        self._write_sums(d)
+        return path
 
     def collect_evidence(self, cont, decoy_id, svc):
         d = os.path.join(self.evidence_dir, decoy_id)
@@ -469,10 +495,15 @@ class DecoyManager:
                 if rc != 0:
                     with open(os.path.join(d, "notes.txt"), "a") as f:
                         f.write(f"tar {path} as {user}: exit {rc}\n")
-        files = sorted(x for x in os.listdir(d) if x != "SHA256SUMS")
-        with open(os.path.join(d, "SHA256SUMS"), "w") as f:
-            for x in files:
-                f.write(f"{_sha256(os.path.join(d, x))}  {x}\n")
+            if svc == "sql":
+                try:
+                    data = self._dump_sql(cont)
+                    with open(os.path.join(d, "mysql_dump.sql"), "wb") as f:
+                        f.write(data)
+                except (DecoyError, DockerException) as e:
+                    with open(os.path.join(d, "notes.txt"), "a") as f:
+                        f.write(f"mysql dump: {e}\n")
+        self._write_sums(d)
         return d
 
     def retire(self, decoy_id, status="retired"):
@@ -482,8 +513,22 @@ class DecoyManager:
         ev = None
         if cont is not None:
             cont.reload()
+            if cont.status == "paused":
+                cont.unpause()
+                cont.reload()
             svc = cont.labels.get("acdf.svc", decoy_id.split("-")[0])
-            ev = self.collect_evidence(cont, decoy_id, svc)
+            try:
+                ev = self.collect_evidence(cont, decoy_id, svc)
+            except Exception as e:
+                try:
+                    cont.pause()
+                except DockerException:
+                    pass
+                if self.db is not None:
+                    _call(self.db.close_decoy, decoy_id, status="evidence_failed", stopped=time.time())
+                self.out(f"[decoy] {decoy_id} paused, NOT removed: evidence failed ({type(e).__name__}: {e}); "
+                         f"it is retried at the next start-up")
+                return None
             try:
                 cont.stop(timeout=3)
             except DockerException:
@@ -507,10 +552,8 @@ class DecoyManager:
         return out
 
     def status(self, decoy_id):
-        try:
-            return self.client.containers.get(f"acdf-{decoy_id}").status
-        except NotFound:
-            return "gone"
+        cont = self._container(decoy_id)
+        return cont.status if cont is not None else "gone"
 
     def retire_all(self, status="retired"):
         for d in self.list():
@@ -518,6 +561,8 @@ class DecoyManager:
 
     def stats(self, decoy_id):
         cont = self._container(decoy_id)
+        if cont is None:
+            raise DecoyError(f"{decoy_id}: no such decoy")
         s = cont.stats(stream=False)
         mem = s["memory_stats"].get("usage", 0) - s["memory_stats"].get("stats", {}).get("inactive_file", 0)
         return {"mem_mib": round(mem / 2 ** 20, 1),
@@ -528,7 +573,8 @@ class DecoyManager:
 def load_shared(path=os.path.join(HERE, "runtime.yaml")):
     try:
         import yaml
-        got = (yaml.safe_load(open(path)) or {}).get("shared")
+        with open(path) as f:
+            got = (yaml.safe_load(f) or {}).get("shared")
     except (OSError, ImportError):
         got = None
     return {k: dict(v) for k, v in (got or DEFAULT_SHARED).items()}

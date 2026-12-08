@@ -149,6 +149,18 @@ def sh(*cmd, inp=None, check_rc=True):
     return p.stdout
 
 
+def require_local(port):
+    try:
+        socket.create_connection(("127.0.0.1", port), timeout=3).close()
+    except ConnectionRefusedError:
+        rule = f"INPUT -i lo -p tcp --dport {port} -m comment --comment acdf:test-local -j ACCEPT"
+        sys.exit(f"[-] 127.0.0.1:{port} refused: the host firewall (/etc/iptables/rules.v4) lets this port in "
+                 f"only through the 22 redirect. Open it on loopback for the test only:\n"
+                 f"    sudo iptables -I {rule.replace('INPUT', 'INPUT 1', 1)}\n"
+                 f"    (run the test again)\n"
+                 f"    sudo iptables -D {rule}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cowrie-port", type=int, default=2222)
@@ -156,6 +168,7 @@ def main():
     ap.add_argument("--password", default="Cont1nuity-check")
     ap.add_argument("--cowrie-only", action="store_true")
     a = ap.parse_args()
+    require_local(a.cowrie_port)
     want_keys = IDENT.get("host_key_fingerprints", {})
     kernel = (IDENT["kernel_release"], IDENT["kernel_version"])
     name = "acdf-identity-test"

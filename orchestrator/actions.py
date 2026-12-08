@@ -111,6 +111,13 @@ class Executor:
 
     def _job_deploy(self, ip, svc, profile, logins, trigger):
         t0 = time.time()
+        why = getattr(self.redir, "protected", lambda _ip: None)(ip)
+        if why is not None:
+            self._release(ip, svc)
+            self._log("DEPLOY_SKIPPED", ip, {"svc": svc, "why": f"address is protected: {why}",
+                                             "trigger_id": trigger.get("id")})
+            self.out(f"[executor] no {svc} decoy for {ip}: {why}")
+            return
         logins, skipped = valid_logins(logins) if svc == "ssh" else ([], [])
         sb = self.standby.pop(svc, None)
         try:
@@ -153,7 +160,7 @@ class Executor:
                     self.out(f"[executor] {info['decoy_id']}: persona not applied, retired: {e}")
                     return
         done = time.time()
-        now = time.time()
+        now = done
         with self.lock:
             self.assigned[info["decoy_id"]] = {"ip": ip, "svc": svc, "info": info,
                                                "deployed_at": now, "last_active": now}
@@ -168,6 +175,14 @@ class Executor:
         self._log("DEPLOYED", ip, reason)
         try:
             self.redir.add(ip, info["port"], info["addr"], info["port"], info["decoy_id"])
+        except Exception as e:
+            self.out(f"[redirect] add failed for {info['decoy_id']}: {type(e).__name__}: {e}")
+            self._log("REDIRECT_FAILED", ip, {"decoy_id": info["decoy_id"], "svc": svc, "error": str(e)})
+            self._job_retire(info["decoy_id"], f"redirect failed: {e}")
+            if svc in self.standby_svcs:
+                self.q.put(("REFILL", svc))
+            return
+        try:
             if pin is not None and svc in self.mtd.pool:
                 mine = set(pin["view"].get(svc, []))
                 for p in self.mtd.pool[svc]:
@@ -176,7 +191,7 @@ class Executor:
                     else:
                         self.redir.hide(ip, p, info["decoy_id"])
         except Exception as e:
-            self.out(f"[redirect] add failed for {info['decoy_id']}: {type(e).__name__}: {e}")
+            self.out(f"[redirect] alias ports failed for {info['decoy_id']}: {type(e).__name__}: {e}")
         self._peer_link(info["decoy_id"], ip, info.get("addr"))
         self.out(f"[executor] {info['decoy_id']} for {ip} ready "
                  f"({'standby' if sb else 'cold start'}, {reason['deploy_s']} s; "
@@ -275,6 +290,22 @@ class Executor:
                 self.shared_seen[svc] = (did, started)
         return done
 
+    def _snapshot_shared(self, old):
+        snap = getattr(self.dm, "snapshot_sql", None)
+        if old is None or snap is None or "sql" not in self.mtd.pool:
+            return
+        ids = self.dm.shared_ids(self.shared)
+        if "sql" not in ids:
+            return
+        tag = f"epoch{old['id']}-{old['persona']}"
+        try:
+            path = snap(ids["sql"][0], tag)
+            self._log("MTD_SNAPSHOT", None, {"decoy_id": ids["sql"][0], "epoch": old["id"], "file": path})
+        except Exception as e:
+            self.out(f"[mtd] shared sql not saved before epoch {old['id']} ended: {type(e).__name__}: {e}")
+            self._log("MTD_SNAPSHOT_FAILED", None, {"decoy_id": ids["sql"][0], "epoch": old["id"],
+                                                    "error": str(e)})
+
     def _job_mtd_rotate(self, first=False):
         busy = [] if first else [f"pinned {ip}" for ip in self.mtd.engaged()] + self._shared_busy()
         go, forced = self.mtd.may_rotate(busy)
@@ -288,6 +319,7 @@ class Executor:
         self._defer_logged = False
         ep = self.mtd.plan()
         old = self.mtd.epoch
+        self._snapshot_shared(old)
         t0 = time.time()
         ep["started"] = self.mtd.clock()
         try:
@@ -390,7 +422,13 @@ class Executor:
     def _job_refill(self, svc):
         if svc in self.standby:
             return
-        info = self.dm.deploy(svc, attacker_ip=None, profile={"name": "default", "standby": True})
+        try:
+            info = self.dm.deploy(svc, attacker_ip=None, profile={"name": "default", "standby": True})
+        except Exception as e:
+            self.out(f"[executor] standby {svc} failed, retry in {int(self.monitor_s)} s: {type(e).__name__}: {e}")
+            self._log("STANDBY_FAILED", None, {"svc": svc, "error": str(e), "retry_s": self.monitor_s})
+            self._later(self.monitor_s, ("REFILL", svc))
+            return
         self.db.set_decoy_status(info["decoy_id"], "standby")
         self.standby[svc] = info
         self.out(f"[executor] standby {svc} ready: {info['decoy_id']}")

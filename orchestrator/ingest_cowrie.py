@@ -10,12 +10,19 @@ from tail import Tail, ts
 DEFAULT_PATH = os.path.expanduser("~/cowrie/var/log/cowrie/cowrie.json")
 WANTED = {"cowrie.session.connect", "cowrie.login.success", "cowrie.login.failed",
           "cowrie.command.input", "cowrie.session.closed", "cowrie.log.closed",
-          "cowrie.client.version", "cowrie.direct-tcpip.request"}
+          "cowrie.client.version", "cowrie.direct-tcpip.request",
+          "cowrie.session.file_download", "cowrie.session.file_upload"}
+FILE_EVENTS = {"cowrie.session.file_download", "cowrie.session.file_upload"}
+
+
+def cowrie_home(path):
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(path)))))
 
 
 class CowrieReader:
-    def __init__(self, q, path=DEFAULT_PATH, from_start=False):
+    def __init__(self, q, path=DEFAULT_PATH, from_start=False, home=None):
         self.q, self.path = q, path
+        self.home = home or cowrie_home(path)
         self.tail = Tail(path, from_start=from_start)
         self.n_events, self.n_bad, self.n_skipped = 0, 0, 0
 
@@ -27,6 +34,8 @@ class CowrieReader:
             if ev.get("eventid") not in WANTED or not ev.get("session"):
                 self.n_skipped += 1
                 return None
+            if ev["eventid"] in FILE_EVENTS and ev.get("outfile") and not os.path.isabs(ev["outfile"]):
+                ev["outfile"] = os.path.join(self.home, ev["outfile"])
             return ("COWRIE_EVENT", ts(ev["timestamp"]), ev)
         except (ValueError, KeyError, TypeError):
             self.n_bad += 1

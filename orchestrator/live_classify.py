@@ -82,8 +82,9 @@ class Classifier:
                                     "score": m.score, "sha256": m.sha} for m in ms}}
 
     @staticmethod
-    def _out(verdict, p, model, n_lines, reason):
-        return {"verdict": verdict, "p_human": p, "model": model, "n_lines": n_lines, "reason": reason}
+    def _out(verdict, p, model, n_lines, reason, features=None):
+        return {"verdict": verdict, "p_human": p, "model": model, "n_lines": n_lines, "reason": reason,
+                "features": features}
 
     def classify(self, cmd_events, login_ts=None, tty_records=None):
         lines, _, _ = fv2.input_lines(cmd_events)
@@ -102,8 +103,9 @@ class Classifier:
             f.update(tty)
         x = [f.get(name, float("nan")) for name in model.features]
         missing = [nm for nm, v in zip(model.features, x) if v is None or math.isnan(v)]
+        feats = {nm: (None if nm in missing else float(v)) for nm, v in zip(model.features, x)}
         if missing:
-            return self._out("Uncertain", None, model.name, n, "missing: " + ", ".join(missing))
+            return self._out("Uncertain", None, model.name, n, "missing: " + ", ".join(missing), feats)
 
         X = np.array([x], dtype=float)
         p = model.p_human(X)
@@ -112,7 +114,7 @@ class Classifier:
         else:
             human = p >= self.theta
         return self._out("Human" if human else "Bot", round(p, 4), model.name, n,
-                         f"{model.name} at line {self.k}")
+                         f"{model.name} at line {self.k}", feats)
 
 
 if __name__ == "__main__":
